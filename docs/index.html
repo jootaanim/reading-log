@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>초간단독서기록 — 광고·구독 없이 1탭 완독 기록과 독서 타이머</title>
+<meta name="description" content="초간단독서기록은 로그인·구독 없이 책을 읽는 중·완독·읽고 싶은 책으로 관리하고, 1탭 완독 기록, 독서 타이머, 메모·인용구, 월별·연별 독서 통계, 무료 CSV·JSON 백업을 제공하는 안드로이드 독서기록 어플입니다.">
+<style>
+  :root { --ground:#F2F4F6; --card:#FFFFFF; --text:#191F28; --sub:#6B7684; --muted:#8B95A1; --brand:#3182F6; --brand-deep:#1B64DA; --brand-soft:#E8F3FF; --line:#E5E8EB; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ground); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif; line-height:1.7; word-break:keep-all; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 40px 20px 72px; }
+  .hero { background:var(--card); border-radius:28px; padding:36px 30px; box-shadow:0 2px 10px rgba(25,31,40,.04); display:flex; gap:26px; align-items:center; flex-wrap:wrap; }
+  .hero img { width:96px; height:96px; border-radius:22px; }
+  .hero h1 { font-size:30px; margin:0 0 6px; letter-spacing:-.02em; }
+  .hero p { margin:0; color:var(--sub); font-size:15px; }
+  .pill { display:inline-block; background:var(--brand-soft); color:var(--brand-deep); font-weight:700; font-size:13px; padding:6px 12px; border-radius:999px; margin-bottom:14px; }
+  .card { background:var(--card); border-radius:24px; padding:28px 28px; box-shadow:0 2px 10px rgba(25,31,40,.04); margin-top:18px; }
+  h2 { font-size:20px; margin:0 0 12px; letter-spacing:-.01em; }
+  p, li { font-size:15px; color:#333D4B; }
+  ul { margin:8px 0 0; padding-left:20px; }
+  li { margin:5px 0; }
+  a { color:var(--brand-deep); text-decoration:none; font-weight:600; }
+  a:hover { text-decoration:underline; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-top:14px; }
+  .feat { background:var(--ground); border-radius:16px; padding:16px 16px; }
+  .feat strong { display:block; font-size:15px; margin-bottom:4px; }
+  .feat span { font-size:13.5px; color:var(--sub); }
+  .links { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+  .btn { display:inline-block; background:var(--brand); color:#fff; font-weight:700; font-size:14px; padding:12px 18px; border-radius:14px; }
+  .btn.ghost { background:var(--brand-soft); color:var(--brand-deep); }
+  footer { color:var(--muted); font-size:13px; text-align:center; margin-top:26px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <img src="./icon-512.png" alt="초간단독서기록 아이콘">
+    <div>
+      <div class="pill">독서기록 어플 · 독서노트 · 독서 기록장</div>
+      <h1>초간단독서기록</h1>
+      <p>전면광고·구독 없이, 1탭 완독 기록과 독서 타이머. 모든 기록은 내 기기에만 안전하게.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>왜 초간단독서기록인가요?</h2>
+    <p>초간단독서기록은 <strong>독서기록</strong>을 가장 가볍게 남기는 안드로이드 앱입니다. 로그인·회원가입·구독이 없고, 책을 읽는 중·완독·읽고 싶은 책으로 정리하며 한 번의 누름으로 완독을 기록합니다. 기록은 기기 안 SQLite 데이터베이스에만 영구 보관되어 구독 만료로 데이터가 사라지는 일이 없습니다.</p>
+    <div class="grid">
+      <div class="feat"><strong>1탭 완독 기록</strong><span>읽던 책에서 ‘완독 기록’ 버튼 한 번으로 완독 날짜와 함께 정리</span></div>
+      <div class="feat"><strong>독서 타이머</strong><span>시작·일시정지·저장으로 오늘 읽은 시간이 자동으로 쌓이는 독서 타이머</span></div>
+      <div class="feat"><strong>책별 메모·인용구</strong><span>짧은 한줄평과 마음에 남은 문장을 페이지 번호와 함께 기록</span></div>
+      <div class="feat"><strong>월별·연별 독서 통계</strong><span>완독 권수·총 페이지·독서 시간을 막대 그래프로 한눈에</span></div>
+      <div class="feat"><strong>무료 CSV·JSON 백업</strong><span>내보내기·가져오기·복원을 모두 무료로, 기기 파일 선택기로 안전하게</span></div>
+      <div class="feat"><strong>10개 언어·다크 모드</strong><span>한국어·영어·일본어·중국어 번체 등 10개 언어, 라이트·다크 지원</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>수집하지 않는 정보</h2>
+    <p>책 정보·메모·독서 시간은 이용자의 기기 안에만 저장되며 개발자 서버로 전송되지 않습니다. 로그인·계정이 없습니다. 앱은 무료 제공을 위해 하단에 Google AdMob 배너 광고를 표시하며, 더보기의 <strong>광고 제거</strong>(1회성 인앱 결제 <code>remove_ads</code>, ₩2,900)로 영구히 없앨 수 있습니다. 전면광고·구독·자동결제는 없습니다.</p>
+    <div class="links">
+      <a class="btn ghost" href="./privacy-policy.html">개인정보처리방침</a>
+      <a class="btn ghost" href="./contact.html">문의하기 · 앱 정보</a>
+      <a class="btn" href="mailto:psdus0331@gmail.com">메일 보내기</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>앱 정보</h2>
+    <ul>
+      <li>이름: 초간단독서기록 (영문: Simple Reading Log)</li>
+      <li>패키지명: com.jootaanim.readinglog · 버전 1.0.0</li>
+      <li>운영자: psdus · 이메일: <a href="mailto:psdus0331@gmail.com">psdus0331@gmail.com</a></li>
+      <li>지원 OS: Android 8.0 (API 26) 이상</li>
+    </ul>
+  </div>
+  <footer>© 2026 초간단독서기록 v1.0.0</footer>
+</div>
+</body>
+</html>
