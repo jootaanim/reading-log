@@ -70,5 +70,6 @@
 
 ### GitHub · CI · Pages
 - 저장소(공개): https://github.com/jootaanim/reading-log — 커밋 `faef95d`(v1.0.0 소스·리소스·테스트·docs·아이콘·도구 79파일) → `cc7033c`(ci: `.github/workflows/android.yml` 웹 커밋, 로컬 `reading-workflow.yml`과 동일·YAML 파싱 OK — job 1개·step 6개).
-- Pages: `main` /docs, https://jootaanim.github.io/reading-log/ · `/privacy-policy.html` · `/contact.html` (HTTP 200 확인).
+- Pages: `main` /docs (`docs/.nojekyll`), https://jootaanim.github.io/reading-log/ · `/privacy-policy.html` · `/contact.html` · `/icon-512.png` → **모두 HTTP 200**, 내용에 앱 이름·AdMob 고지·`remove_ads`·`com.android.vending.BILLING`·운영자/이메일 포함, 금지 브랜드명 0건.
+- **Android CI run `52518360338` → `success`** (2026-12-29 21:20 KST, `test-and-build`): 테스트(debug 100 + release 100) → assembleDebug → assembleRelease/bundleRelease 전부 성공.
 - Play Console 앱 생성·AAB 업로드·심사 제출은 하지 않음(브리프 지시). 실기기 동작 미검증(에뮬레이터 없음).
