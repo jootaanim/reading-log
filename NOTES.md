@@ -49,3 +49,26 @@
 ## 7. 저장소 · CI · Pages (배포 후 채움)
 - GitHub: https://github.com/jootaanim/reading-log
 - CI: GitHub Actions `android.yml` — `testDebugUnitTest testReleaseUnitTest` → `assembleDebug` → `assembleRelease bundleRelease`
+
+## 8. 최종 반영값 (2026-12-29)
+- AdMob 앱 `Simple Reading Log` (ID `9545147943`) · 앱 ID `ca-app-pub-4656291081553950~9545147943` · 배너 `banner_main` `ca-app-pub-4656291081553950/5561194574` → 소스·리소스·매니페스트 반영 완료(placeholder 0건, 릴리스 산출물에 Google 테스트 ID 0건).
+- Robolectric API 35 테스트: **debug 100건 · release 100건 전부 통과**(실패 0·건너뜀 0). `BillingTest`가 DEX 안 `billing@@8.3.0` 포함·`7.1.1` 0건을 확인.
+- 고정 업로드 키: `downloads/reading-log-keystore/reading-log-upload.jks` (alias `reading-log-upload`, PKCS12, RSA 2048, ~2054-05-16)
+  - SHA-256 `21:E0:36:B0:6E:B1:C3:39:AC:9D:79:22:2E:EA:99:C8:55:E2:27:CB:22:79:72:CB:37:04:31:85:36:BB:79:B2`
+  - SHA-1 `25:E7:C3:86:97:02:C3:34:AE:DB:9F:25:DE:65:E9:AD:B6:BF:69:80`
+
+### 산출물
+| 구분 | 파일 | 크기 | MD5 | SHA-256 |
+|---|---|---|---|---|
+| APK | `downloads/reading-log-v1.0.0.apk` | 9,547,846 B | `ad7e828be62b5b596510b5a7b7b0674a` | `3d72a2f548213c7dd377506034a85594c375a2c404a33fa9a21796a9bb16ad4a` |
+| AAB | `downloads/reading-log-v1.0.0.aab` | 8,587,322 B | `8b04bea70a243bd935b00f547ca60d85` | `6cca69adf687e7e6798bd11518999589476a781712d6b7cc3825a7485b806537` |
+
+- 검증: `apksigner verify` — Verifies (v1 true[min-sdk 21 기준] / v2 true / v3 true), `zipalign -c -p 4` OK, `jarsigner -verify` AAB `jar verified.`, `aapt2 dump badging` `com.jootaanim.readinglog` vc1/vn1.0.0 · minSdk 26/target 36 · 권한 INTERNET·ACCESS_NETWORK_STATE·AD_ID·BILLING(+AdMob 병합) · APPLICATION_ID `…~9545147943` · 리소스 `…/5561194574`·`v1.0.0`.
+- Drive `apps` 폴더(`1m373pkIvKEvweg5TpLSdfMegD_zxqo8k`) 업로드 → 재다운로드 **MD5·바이트 완전 일치**:
+  - APK ID `1NyEFkOpvW6yFn_DkRMUYlPwztIjSfaAJ` — https://drive.google.com/file/d/1NyEFkOpvW6yFn_DkRMUYlPwztIjSfaAJ/view?usp=drivesdk
+  - AAB ID `1RoDrnH5fIW-NdKmRIflsGriCRJplTPlP` — https://drive.google.com/file/d/1RoDrnH5fIW-NdKmRIflsGriCRJplTPlP/view?usp=drivesdk
+
+### GitHub · CI · Pages
+- 저장소(공개): https://github.com/jootaanim/reading-log — 커밋 `faef95d`(v1.0.0 소스·리소스·테스트·docs·아이콘·도구 79파일) → `cc7033c`(ci: `.github/workflows/android.yml` 웹 커밋, 로컬 `reading-workflow.yml`과 동일·YAML 파싱 OK — job 1개·step 6개).
+- Pages: `main` /docs, https://jootaanim.github.io/reading-log/ · `/privacy-policy.html` · `/contact.html` (HTTP 200 확인).
+- Play Console 앱 생성·AAB 업로드·심사 제출은 하지 않음(브리프 지시). 실기기 동작 미검증(에뮬레이터 없음).

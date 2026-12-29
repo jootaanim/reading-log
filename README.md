@@ -90,3 +90,9 @@ export GRADLE_USER_HOME=/workspace/tools/gradle-home
 ./gradlew assembleRelease bundleRelease --no-daemon
 ```
 서명은 `RELEASE_SIGNING_PROPERTIES`(또는 환경 변수 `RELEASE_KEYSTORE_FILE`, `RELEASE_KEYSTORE_PASSWORD`, `RELEASE_KEY_ALIAS`, `RELEASE_KEY_PASSWORD`)로만 주입하며 키·비밀번호는 저장소에 커밋하지 않습니다.
+
+## 배포 정보 (v1.0.0)
+- GitHub: https://github.com/jootaanim/reading-log · Actions CI(`android.yml`) + GitHub Pages(`/docs`)
+- Pages: https://jootaanim.github.io/reading-log/ · [개인정보처리방침](https://jootaanim.github.io/reading-log/privacy-policy.html) · [문의하기](https://jootaanim.github.io/reading-log/contact.html)
+- Drive `apps` 폴더: APK https://drive.google.com/file/d/1NyEFkOpvW6yFn_DkRMUYlPwztIjSfaAJ/view · AAB https://drive.google.com/file/d/1RoDrnH5fIW-NdKmRIflsGriCRJplTPlP/view
+- MD5: APK `ad7e828be62b5b596510b5a7b7b0674a` · AAB `8b04bea70a243bd935b00f547ca60d85`
