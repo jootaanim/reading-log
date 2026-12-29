@@ -6,9 +6,6 @@ import android.graphics.Canvas
 import android.os.Looper
 import android.view.View
 import androidx.test.core.app.ApplicationProvider
-import com.android.billingclient.api.BillingClient
-import com.android.billingclient.api.BillingResult
-import com.android.billingclient.api.Purchase
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -24,13 +21,11 @@ import java.io.File
 import java.io.FileOutputStream
 
 /**
- * Robolectric API 35 · 360×640dp xxhdpi(1080×1920) 환경에서 핵심 화면 5장을 실제로 렌더해 PNG 로 저장한다.
+ * Robolectric API 35 · 360×640dp xxhdpi(1080×1920) 환경에서 핵심 화면 3장을 실제로 렌더해 PNG 로 저장한다.
  * 저장 위치: downloads/reading-log-store-v1.0.0/screenshots/ (광고 없음 — 테스트에서는 배너 슬롯 GONE)
  *  01_bookshelf.png  책장(읽는 중/완독/읽고 싶은 + 진행률 카드 + 1탭 완독)
  *  02_timer.png      독서 타이머(오늘 읽은 시간 · 타이머 · 최근 기록)
  *  03_stats.png      월별/연별 독서 통계 막대 그래프
- *  04_settings_remove_ads.png  더보기 — 광고 제거 카드(₩2,900 · 구매 복원)
- *  05_ad_removed.png           광고 제거 완료 ✓ 배지
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "ko-w360dp-h640dp-xxhdpi")
@@ -58,14 +53,12 @@ class ScreenshotRenderTest {
     fun setUp() {
         ctx.getSharedPreferences(SettingsStore.PREFS_NAME, Context.MODE_PRIVATE).edit().clear()
             .putString(SettingsStore.KEY_LANGUAGE, "ko").commit()
-        ctx.getSharedPreferences("billing_prefs", Context.MODE_PRIVATE).edit().clear().commit()
         ctx.deleteDatabase(ReadingDatabase.DB_NAME)
     }
 
     @After
     fun tearDown() {
         ctx.getSharedPreferences(SettingsStore.PREFS_NAME, Context.MODE_PRIVATE).edit().clear().commit()
-        ctx.getSharedPreferences("billing_prefs", Context.MODE_PRIVATE).edit().clear().commit()
         ctx.deleteDatabase(ReadingDatabase.DB_NAME)
     }
 
@@ -152,32 +145,6 @@ class ScreenshotRenderTest {
         // 배너 슬롯은 테스트(광고 없음)에서 GONE → 스크린샷에 광고 없음
         assertEquals(View.GONE, act.bannerSlot.visibility)
         act.timerAccumulated = 0
-        act.finish()
-    }
-
-    @Test
-    fun renderRemoveAdsScreens() {
-        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
-        idle()
-        val act = controller.get()
-        seed(act)
-        findTagIn(act.window.decorView, "tab_more")!!.performClick()
-        idle()
-        layoutFull(act)
-        // Play 연결 + 실시간 가격(₩2,900) 상태
-        act.billing.simulateConnectedForTest("₩2,900")
-        idle()
-        save(captureBase(act), "04_settings_remove_ads.png")
-
-        // 구매 완료 — '광고 제거 완료 ✓' 배지 + 가격 버튼 숨김
-        val json = "{\"orderId\":\"GPA.0000-0000-0000-00000\",\"packageName\":\"com.jootaanim.readinglog\"," +
-            "\"productId\":\"remove_ads\",\"purchaseTime\":1767000000000,\"purchaseState\":0," +
-            "\"purchaseToken\":\"tok-screenshot\",\"acknowledged\":false,\"quantity\":1}"
-        val purchase = Purchase(json, "test-signature")
-        val result = BillingResult.newBuilder().setResponseCode(BillingClient.BillingResponseCode.OK).build()
-        act.billing.simulatePurchasesUpdatedForTest(result, listOf(purchase))
-        idle()
-        save(captureBase(act), "05_ad_removed.png")
         act.finish()
     }
 }

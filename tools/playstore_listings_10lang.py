@@ -62,13 +62,12 @@ add("ko-KR", "ko", "초간단독서기록 - 독서노트, 독서기록 어플",
 
 ■ 광고와 개인정보
 • 전면광고·구독·자동결제가 없습니다. 하단에 Google AdMob 배너 광고만 표시합니다
-• 더보기의 ‘광고 제거’(1회성 인앱 결제 remove_ads, ₩2,900, 자동 갱신 없음)로 배너를 영구히 없앨 수 있습니다
 • 모든 기록은 기기 내 SQLite에만 저장되며 서버로 전송하지 않습니다
 • 개인정보처리방침: {privacy}
 • 문의: psdus0331@gmail.com (운영자 psdus)
 
 독서기록 어플, 독서노트, 독서 기록장을 찾고 있다면 가장 가볍고 빠른 초간단독서기록으로 시작해 보세요.""",
-    "초간단독서기록 v1.0.0 첫 출시 — 1탭 완독 기록, 독서 타이머, 메모·인용구, 월별·연별 통계, 무료 CSV·JSON 백업, 광고 제거(₩2,900).")
+    "초간단독서기록 v1.0.1 — 1탭 완독 기록, 독서 타이머, 메모·인용구, 월별·연별 통계, 무료 CSV·JSON 백업, 하단 AdMob 배너 광고.")
 
 add("en-US", "en", "Simple Reading Log - Book Log",
     "No ads wall, no subscription: 1-tap finish, timer, notes, stats, free backup.",
@@ -111,13 +110,12 @@ No login, no account, no subscription. Every book, note and reading session is s
 
 ■ Ads & privacy
 • No full-screen ads, no subscription, no auto-renewal. Only a bottom Google AdMob banner
-• Remove ads permanently with a one-time purchase (remove_ads, ₩2,900, non-recurring) in More
 • Everything is stored only on this device; nothing is sent to a server
 • Privacy policy: {privacy}
 • Contact: psdus0331@gmail.com (operator psdus)
 
 If you were looking for a simple reading log, reading note or book log app, start with Simple Reading Log.""",
-    "First release of Simple Reading Log v1.0.0 — 1-tap finish, reading timer, notes & quotes, monthly/yearly stats, free CSV/JSON backup, Remove ads (₩2,900).")
+    "Simple Reading Log v1.0.1 — 1-tap finish, reading timer, notes & quotes, monthly/yearly stats, free CSV/JSON backup, bottom AdMob banner ads.")
 
 add("ja-JP", "ja", "シンプル読書記録 - 読書ノート・管理",
     "全画面広告・サブスクなし。ワンタップ読了記録、読書タイマー、メモ、統計、無料バックアップ。",
@@ -160,11 +158,10 @@ add("ja-JP", "ja", "シンプル読書記録 - 読書ノート・管理",
 
 ■ 広告とプライバシー
 • 全画面広告・サブスク・自動更新はありません。下部にGoogle AdMobバナー広告のみ表示します
-• その他の「広告を削除」（買い切り remove_ads、₩2,900）でバナーを永久に非表示にできます
 • 記録は端末内にのみ保存され、サーバーには送信しません
 • プライバシーポリシー: {privacy}
 • お問い合わせ: psdus0331@gmail.com（運営者 psdus）""",
-    "シンプル読書記録 v1.0.0 初回リリース — ワンタップ読了記録、読書タイマー、メモ・引用、月別・年別統計、無料CSV・JSONバックアップ、広告削除（₩2,900）。")
+    "シンプル読書記録 v1.0.1 — ワンタップ読了記録、読書タイマー、メモ・引用、月別・年別統計、無料CSV・JSONバックアップ、下部AdMobバナー広告。")
 
 add("zh-TW", "zh-TW", "簡易閱讀紀錄 - 閱讀記錄與筆記",
     "無全螢幕廣告、無訂閱。一鍵完讀紀錄、閱讀計時、筆記、統計與免費備份。",
@@ -207,11 +204,10 @@ add("zh-TW", "zh-TW", "簡易閱讀紀錄 - 閱讀記錄與筆記",
 
 ■ 廣告與隱私
 • 沒有全螢幕廣告、訂閱或自動續訂，僅在底部顯示 Google AdMob 橫幅廣告
-• 可在「更多」以一次購買（remove_ads，₩2,900）永久移除廣告
 • 所有紀錄只儲存在本裝置，不會傳送到伺服器
 • 隱私權政策：{privacy}
 • 聯絡我們：psdus0331@gmail.com（營運者 psdus）""",
-    "簡易閱讀紀錄 v1.0.0 首次推出 — 一鍵完讀紀錄、閱讀計時器、筆記與金句、按月／按年統計、免費 CSV／JSON 備份、移除廣告（₩2,900）。")
+    "簡易閱讀紀錄 v1.0.1 — 一鍵完讀紀錄、閱讀計時器、筆記與金句、按月／按年統計、免費 CSV／JSON 備份、底部 AdMob 橫幅廣告。")
 
 add("es-ES", "es", "Registro de Lectura Simple",
     "Sin anuncios a pantalla completa: 1 toque para terminar, cronómetro y backup.",
@@ -254,11 +250,10 @@ Sin inicio de sesión, sin cuenta y sin suscripción. Todos los libros, notas y 
 
 ■ Anuncios y privacidad
 • Sin anuncios a pantalla completa, suscripción ni renovación automática. Solo un banner de Google AdMob abajo
-• Elimina los anuncios para siempre con una compra única (remove_ads, ₩2,900) en Más
 • Todo se guarda solo en este dispositivo; nada se envía a un servidor
 • Política de privacidad: {privacy}
 • Contacto: psdus0331@gmail.com (operador psdus)""",
-    "Primera versión de Registro de Lectura Simple v1.0.0: fin en 1 toque, temporizador, notas y citas, estadísticas mensuales/anuales, copia CSV/JSON gratis y eliminar anuncios (₩2,900).")
+    "Registro de Lectura Simple v1.0.1: fin en 1 toque, temporizador, notas y citas, estadísticas mensuales/anuales, copia CSV/JSON gratis y banner de AdMob abajo.")
 
 add("pt-BR", "pt-BR", "Registro de Leitura Simples",
     "Sem anúncios em tela cheia: 1 toque para concluir, cronômetro e backup grátis.",
@@ -301,11 +296,10 @@ Sem login, sem conta e sem assinatura. Todos os livros, notas e sessões de leit
 
 ■ Anúncios e privacidade
 • Sem anúncios em tela cheia, assinatura ou renovação automática. Só um banner do Google AdMob na parte inferior
-• Remova os anúncios para sempre com uma compra única (remove_ads, ₩2,900) em Mais
 • Tudo fica só neste aparelho; nada é enviado a servidores
 • Política de privacidade: {privacy}
 • Contato: psdus0331@gmail.com (operador psdus)""",
-    "Primeira versão do Registro de Leitura Simples v1.0.0 — conclusão em 1 toque, cronômetro, notas e citações, estatísticas mensais/anuais, backup CSV/JSON grátis e remover anúncios (₩2,900).")
+    "Registro de Leitura Simples v1.0.1 — conclusão em 1 toque, cronômetro, notas e citações, estatísticas mensais/anuais, backup CSV/JSON grátis e banner do AdMob na parte inferior.")
 
 add("de-DE", "de", "Einfaches Lesetagebuch",
     "Keine Vollbildwerbung: 1-Tipp-Fertiglesen, Lesetimer, Statistik, Backup gratis.",
@@ -348,11 +342,10 @@ Kein Login, kein Konto, kein Abo. Alle Bücher, Notizen und Lesezeiten werden nu
 
 ■ Werbung & Datenschutz
 • Keine Vollbildwerbung, kein Abo, keine automatische Verlängerung. Nur ein Google-AdMob-Banner unten
-• Werbung dauerhaft mit einem Einmalkauf entfernen (remove_ads, ₩2.900) unter Mehr
 • Alles bleibt nur auf diesem Gerät; nichts wird an einen Server gesendet
 • Datenschutzerklärung: {privacy}
 • Kontakt: psdus0331@gmail.com (Betreiber psdus)""",
-    "Erste Version Einfaches Lesetagebuch v1.0.0 – 1-Tipp-Fertiglesen, Lesetimer, Notizen & Zitate, Monats-/Jahresstatistik, kostenloses CSV-/JSON-Backup, Werbung entfernen (₩2.900).")
+    "Einfaches Lesetagebuch v1.0.1 – 1-Tipp-Fertiglesen, Lesetimer, Notizen & Zitate, Monats-/Jahresstatistik, kostenloses CSV-/JSON-Backup, AdMob-Banner unten.")
 
 add("fr-FR", "fr", "Journal de Lecture Simple",
     "Sans pub plein écran : 1 tap pour finir, minuteur, stats, sauvegarde gratuite.",
@@ -395,11 +388,10 @@ Sans compte, sans connexion et sans abonnement. Tous les livres, notes et temps 
 
 ■ Pubs et confidentialité
 • Aucune pub plein écran, aucun abonnement, aucun renouvellement automatique. Seule une bannière Google AdMob en bas
-• Supprimez les pubs définitivement par un achat unique (remove_ads, ₩2 900) dans Plus
 • Tout reste sur cet appareil ; rien n’est envoyé à un serveur
 • Politique de confidentialité : {privacy}
 • Contact : psdus0331@gmail.com (exploitant psdus)""",
-    "Première version Journal de Lecture Simple v1.0.0 — fin en 1 tap, minuteur, notes et citations, statistiques mensuelles/annuelles, sauvegarde CSV/JSON gratuite, suppression des pubs (₩2 900).")
+    "Journal de Lecture Simple v1.0.1 — fin en 1 tap, minuteur, notes et citations, statistiques mensuelles/annuelles, sauvegarde CSV/JSON gratuite, bannière AdMob en bas.")
 
 add("id-ID", "id", "Catatan Baca Sederhana",
     "Tanpa iklan layar penuh: 1 ketuk selesai, timer, statistik, cadangan gratis.",
@@ -442,11 +434,10 @@ Tanpa login, akun, atau langganan. Semua buku, catatan, dan waktu baca disimpan 
 
 ■ Iklan & privasi
 • Tanpa iklan layar penuh, langganan, atau perpanjangan otomatis. Hanya banner Google AdMob di bawah
-• Hapus iklan selamanya dengan sekali pembelian (remove_ads, ₩2.900) di Lainnya
 • Semua tersimpan hanya di perangkat ini; tidak ada yang dikirim ke server
 • Kebijakan Privasi: {privacy}
 • Kontak: psdus0331@gmail.com (operator psdus)""",
-    "Rilis pertama Catatan Baca Sederhana v1.0.0 — selesai 1 ketuk, pengatur waktu baca, catatan & kutipan, statistik bulanan/tahunan, cadangan CSV/JSON gratis, hapus iklan (₩2.900).")
+    "Catatan Baca Sederhana v1.0.1 — selesai 1 ketuk, pengatur waktu baca, catatan & kutipan, statistik bulanan/tahunan, cadangan CSV/JSON gratis, banner AdMob di bawah.")
 
 add("vi-VN", "vi", "Sổ Đọc Sách Đơn Giản",
     "Xong 1 chạm, đồng hồ đọc, ghi chú, thống kê, sao lưu miễn phí.",
@@ -489,11 +480,10 @@ Không cần đăng nhập, tài khoản hay đăng ký. Mọi sách, ghi chú v
 
 ■ Quảng cáo & quyền riêng tư
 • Không quảng cáo toàn màn hình, không đăng ký, không tự động gia hạn. Chỉ có biểu ngữ Google AdMob ở dưới cùng
-• Xóa quảng cáo vĩnh viễn bằng một lần mua (remove_ads, ₩2.900) trong Thêm
 • Mọi thứ chỉ lưu trên thiết bị này; không gửi gì lên máy chủ
 • Chính sách quyền riêng tư: {privacy}
 • Liên hệ: psdus0331@gmail.com (người vận hành psdus)""",
-    "Bản phát hành đầu tiên Sổ Đọc Sách Đơn Giản v1.0.0 — đánh dấu xong 1 chạm, đồng hồ đọc, ghi chú & trích dẫn, thống kê tháng/năm, sao lưu CSV/JSON miễn phí, xóa quảng cáo (₩2.900).")
+    "Sổ Đọc Sách Đơn Giản v1.0.1 — đánh dấu xong 1 chạm, đồng hồ đọc, ghi chú & trích dẫn, thống kê tháng/năm, sao lưu CSV/JSON miễn phí, biểu ngữ AdMob ở dưới.")
 
 
 def main():
@@ -517,9 +507,9 @@ def main():
     doc = {
         "app": "초간단독서기록 (Simple Reading Log)",
         "package": "com.jootaanim.readinglog",
-        "version_name": "1.0.0",
-        "version_code": 1,
-        "generated_on": "2026-12-29",
+        "version_name": "1.0.1",
+        "version_code": 2,
+        "generated_on": "2026-12-30",
         "primary_language": "ko-KR",
         "privacy_policy_url": PRIVACY,
         "contact_page_url": CONTACT,
@@ -531,8 +521,8 @@ def main():
     with open(os.path.join(OUT_DIR, "playstore_listings_10lang.json"), "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, indent=2)
 
-    md = ["# 초간단독서기록 v1.0.0 — Play Store 등록 문구 (10개 언어)", ""]
-    md.append("- 패키지명: `com.jootaanim.readinglog` · 버전 `1.0.0` (versionCode 1)")
+    md = ["# 초간단독서기록 v1.0.1 — Play Store 등록 문구 (10개 언어)", ""]
+    md.append("- 패키지명: `com.jootaanim.readinglog` · 버전 `1.0.1` (versionCode 2)")
     md.append(f"- 개인정보처리방침: {PRIVACY}")
     md.append(f"- 문의 페이지: {CONTACT}")
     md.append("- 문의: psdus0331@gmail.com")

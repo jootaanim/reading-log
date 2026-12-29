@@ -1,75 +1,61 @@
-# 초간단독서기록 v1.0.0 — Play Console 입력값 · 산출물 노트
+# 초간단독서기록 v1.0.1 (광고 전용) — Play Console 입력값 · 산출물 노트
 
 ## 1. 앱 정보
 - 앱 이름: 초간단독서기록 (영문: Simple Reading Log)
 - 패키지명: `com.jootaanim.readinglog`
-- 버전: `1.0.0` (versionCode 1)
+- 버전: **`1.0.1` (versionCode 2)** — 무료 + AdMob 배너 광고 전용 (인앱 결제 없음)
 - minSdk 26 / targetSdk 36 / compileSdk 36
 - 카테고리 제안: **도서/참고자료** · 타깃 연령: 만 18세 이상(계정·소셜 없음, 3세 이상 등급 가능)
-- 스토어 문구: `playstore_listings_10lang.json` / `.md` (10개 언어, 제목 ≤30 · 간단 설명 ≤80 · 전체 설명 ≤4000 · 출시 노트 ≤500 검증 통과)
+- 스토어 문구: `playstore_listings_10lang.json` / `.md` (10개 언어 — `downloads/reading-log-store-v1.0.0/`)
+- 개인정보처리방침: https://jootaanim.github.io/reading-log/privacy-policy.html
+- 문의 페이지: https://jootaanim.github.io/reading-log/contact.html
+- 앱 홈: https://jootaanim.github.io/reading-log/
 
-## 2. AdMob (계정 `psdus0331@gmail.com`, 퍼블리셔 `pub-4656291081553950`)
+## 2. AdMob (계정 `psdus0331@gmail.com`, 퍼블리셔 `pub-4656291081553950`) — 유지
 - AdMob 앱: **Simple Reading Log** (Android, 스토어 미등록) · 내부 ID `9545147943`
 - **앱 ID**: `ca-app-pub-4656291081553950~9545147943` → `app/build.gradle.kts` `manifestPlaceholders["admobAppId"]`
 - **배너 `banner_main`**: `ca-app-pub-4656291081553950/5561194574` → `res/values*/strings.xml` `admob_banner_unit_id`
 - 증빙: `downloads/reading-log-admob-v1.0.0-evidence/` (앱 이름·생성 완료·앱 설정(앱 ID)·배너 이름·배너 생성 ID 스크린샷 5장 + `IDS.txt`)
 - 디버그 빌드: Google 공식 테스트 배너(`…/6300978111`)·테스트 앱 ID(`…~3347511713`)로 덮어쓰기. 릴리스 산출물에 테스트 ID 0건.
 
-## 3. 인앱 결제 (광고 제거)
-- 라이브러리: `com.android.billingclient:billing-ktx:8.3.0` (7.1.1 미사용)
-- 상품 ID: `remove_ads` (Google Play 1회성 비소모성, **₩2,900**)
-- Play Console 인앱 상품 생성·가격 활성화는 결제 프로필·정산 계좌·세무 정보 등록 후 진행합니다.
+## 3. 인앱 결제 — 완전 제거 (v1.0.1)
+- 개인 계정의 결제 프로필·주소 공개 정책 때문에 사용자가 **"인앱 빼고 광고로만"**을 확정(2026-12-29 21:43).
+- v1.0.0(versionCode 1)에 포함됐던 Google Play Billing(`billing-ktx:8.3.0`), `BillingManager`, `AdFreeStore`, `remove_ads` 상품·UI·문자열(10개 언어 19키), `com.android.vending.BILLING` 권한, `billing_enabled` bool, 광고 제거 스크린샷 2장(`04_settings_remove_ads.png`, `05_ad_removed.png`)을 모두 제거.
+- v1.0.1 산출물에서 `BILLING` · `billingclient` · `remove_ads` · `BillingManager` · `AdFreeStore` **0건** 검증.
 
 ## 4. 개인 계정 정책 체크
-- 권한: `INTERNET`, `ACCESS_NETWORK_STATE`, `com.google.android.gms.permission.AD_ID` (+ Google Play 앱이 병합하는 `com.android.vending.BILLING`)
+- 권한: `INTERNET`, `ACCESS_NETWORK_STATE`, `com.google.android.gms.permission.AD_ID` (+ AdMob SDK가 병합하는 `ACCESS_ADSERVICES_AD_ID`·`ACCESS_ADSERVICES_ATTRIBUTION`·`ACCESS_ADSERVICES_TOPICS`·`WAKE_LOCK`·`FOREGROUND_SERVICE`, `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`) — **BILLING 0건**
 - 카메라·연락처·위치·저장소 전체 권한 없음 (백업은 SAF 파일 선택기)
 - 데이터 보안: 책·메모·독서 시간은 기기 내 저장 → 수집하지 않음. AdMob `기기 또는 기타 ID`(광고) 신고, **광고 ID: 예**
 - 문의하기 · 앱 정보: 헤더 ⓘ + 더보기 (`psdus`, `psdus0331@gmail.com`)
-- 개인정보처리방침: https://jootaanim.github.io/reading-log/privacy-policy.html
-- 문의 페이지: https://jootaanim.github.io/reading-log/contact.html
-- 앱 홈: https://jootaanim.github.io/reading-log/
-- Play Console 등록·업로드·심사 제출은 **하지 않음** (브리프 지시).
+- 앱 소스·공개 문서에 개인정보(이름·전화번호·개인 이메일·주소) 0건, 운영자명 `psdus`·`psdus0331@gmail.com`만.
 
 ## 5. 스토어 등록 세트 — `downloads/reading-log-store-v1.0.0/`
 - `icon-512.png` (512×512 RGB, 확정 1번 아이콘 `downloads/reading-icons/01-blue-open-book.png`)
 - `feature-graphic-1024x500.png` (1024×500 RGB, 실제 플레이 화면 목업)
-- `screenshots/` — **광고 없는 1080×1920 PNG 5장** (Robolectric NATIVE 렌더 후 시각 검수):
+- `screenshots/` — **광고·결제 UI 없는 1080×1920 PNG 3장** (Robolectric NATIVE 렌더 후 시각 검수):
   - `01_bookshelf.png` — 책장(읽는 중 3권 + 진입률 막대 + 1탭 완독 버튼, 완독 2 · 읽고 싶은 2)
   - `02_timer.png` — 독서 타이머(오늘 38분 · 해리 포터 00:12:34 일시정지 · 최근 기록)
   - `03_stats.png` — 월별 통계(이번 달 완독 2권 · 1024페이지 · 1시간 22분 + 최근 6개월 막대 그래프)
-  - `04_settings_remove_ads.png` — 더보기: 광고 제거 카드(₩2,900 · 구매 복원 · Play 연결됨) + 백업·복원
-  - `05_ad_removed.png` — 구매 완료: `광고 제거 완료 ✓` 배지 + 가격 버튼 숨김
-- `playstore_listings_10lang.json` / `.md`
+  - v1.0.0의 `04_settings_remove_ads.png` · `05_ad_removed.png` 삭제(광고 제거 스크린샷 0건)
+- `playstore_listings_10lang.json` / `.md` — v1.0.1, 광고 제거·가격 문구 제거
+- `NOTES.md` — 이 파일 복사본
 
-## 6. 빌드 산출물 · 검증 (빌드 후 채움)
-- APK: `downloads/reading-log-v1.0.0.apk`
-- AAB: `downloads/reading-log-v1.0.0.aab`
-- 키스토어: `downloads/reading-log-keystore/reading-log-upload.jks` (alias `reading-log-upload`, 비밀번호 같은 폴더 `keystore.properties`, chmod 600 — Git 미커밋)
-
-## 7. 저장소 · CI · Pages (배포 후 채움)
-- GitHub: https://github.com/jootaanim/reading-log
-- CI: GitHub Actions `android.yml` — `testDebugUnitTest testReleaseUnitTest` → `assembleDebug` → `assembleRelease bundleRelease`
-
-## 8. 최종 반영값 (2026-12-29)
-- AdMob 앱 `Simple Reading Log` (ID `9545147943`) · 앱 ID `ca-app-pub-4656291081553950~9545147943` · 배너 `banner_main` `ca-app-pub-4656291081553950/5561194574` → 소스·리소스·매니페스트 반영 완료(placeholder 0건, 릴리스 산출물에 Google 테스트 ID 0건).
-- Robolectric API 35 테스트: **debug 100건 · release 100건 전부 통과**(실패 0·건너뜀 0). `BillingTest`가 DEX 안 `billing@@8.3.0` 포함·`7.1.1` 0건을 확인.
-- 고정 업로드 키: `downloads/reading-log-keystore/reading-log-upload.jks` (alias `reading-log-upload`, PKCS12, RSA 2048, ~2054-05-16)
+## 6. 빌드 산출물 · 검증
+- APK: `downloads/reading-log-v1.0.1-adonly.apk` (9,219,071 B · MD5 `0f78f3b6af2033d1302c7a780df33df3` · SHA-256 `058e684e0cdfba7ff9d0179ad0f4720af611186e1553754ce6bd74115b41454a`)
+- AAB: `downloads/reading-log-v1.0.1-adonly.aab` (8,272,533 B · MD5 `035e906f033a8c7b0efdc766c2a97e44` · SHA-256 `6aac2b00dc6e1ae78ef6acabeffe7eb8b0225244e0ab27b3fa59aec5b6f95357`)
+- 키스토어: `downloads/reading-log-keystore/reading-log-upload.jks` (alias `reading-log-upload`, 비밀번호 같은 폴더 `keystore.properties`, chmod 600 — Git 미커밋). v1.0.0과 **동일한 고정 키**.
   - SHA-256 `21:E0:36:B0:6E:B1:C3:39:AC:9D:79:22:2E:EA:99:C8:55:E2:27:CB:22:79:72:CB:37:04:31:85:36:BB:79:B2`
   - SHA-1 `25:E7:C3:86:97:02:C3:34:AE:DB:9F:25:DE:65:E9:AD:B6:BF:69:80`
+- 서명 검증: `apksigner verify` — Verifies(v2 true / v3 true, signer SHA-256 동일), `zipalign -c -p 4` OK, `jarsigner -verify` AAB `jar verified.`
+- `aapt2 dump badging` — `com.jootaanim.readinglog` **versionCode 2 / versionName 1.0.1** · minSdk 26 / targetSdk 36 · `uses-permission`에 BILLING 없음
+- 0건 검증: APK(987 엔트리)·AAB(991 엔트리) 모든 엔트리에서 `com.android.vending.BILLING`, `com.android.billingclient`, `billingclient`, `remove_ads`, `BillingManager`, `AdFreeStore` **0건**. AdMob 앱 ID `…~9545147943` · 배너 ID `…/5561194574` 포함 확인.
+- Robolectric API 35 테스트: **debug 78건 · release 78건 전부 통과**(실패 0·건너뜀 0). `AdOnlyTest` 10건이 소스·리소스·매니페스트·10개 언어 공지·배너 동작·APK/AAB/DEX 0건·AdMob ID·공개 문서를 검사.
 
-### 산출물
-| 구분 | 파일 | 크기 | MD5 | SHA-256 |
-|---|---|---|---|---|
-| APK | `downloads/reading-log-v1.0.0.apk` | 9,547,846 B | `ad7e828be62b5b596510b5a7b7b0674a` | `3d72a2f548213c7dd377506034a85594c375a2c404a33fa9a21796a9bb16ad4a` |
-| AAB | `downloads/reading-log-v1.0.0.aab` | 8,587,322 B | `8b04bea70a243bd935b00f547ca60d85` | `6cca69adf687e7e6798bd11518999589476a781712d6b7cc3825a7485b806537` |
+## 7. 저장소 · CI · Pages
+- GitHub: https://github.com/jootaanim/reading-log
+- CI: GitHub Actions `android.yml` — `testDebugUnitTest testReleaseUnitTest` → `assembleDebug` → `assembleRelease bundleRelease`
+- (CI run ID·Drive ID는 아래에 후속 기록)
 
-- 검증: `apksigner verify` — Verifies (v1 true[min-sdk 21 기준] / v2 true / v3 true), `zipalign -c -p 4` OK, `jarsigner -verify` AAB `jar verified.`, `aapt2 dump badging` `com.jootaanim.readinglog` vc1/vn1.0.0 · minSdk 26/target 36 · 권한 INTERNET·ACCESS_NETWORK_STATE·AD_ID·BILLING(+AdMob 병합) · APPLICATION_ID `…~9545147943` · 리소스 `…/5561194574`·`v1.0.0`.
-- Drive `apps` 폴더(`1m373pkIvKEvweg5TpLSdfMegD_zxqo8k`) 업로드 → 재다운로드 **MD5·바이트 완전 일치**:
-  - APK ID `1NyEFkOpvW6yFn_DkRMUYlPwztIjSfaAJ` — https://drive.google.com/file/d/1NyEFkOpvW6yFn_DkRMUYlPwztIjSfaAJ/view?usp=drivesdk
-  - AAB ID `1RoDrnH5fIW-NdKmRIflsGriCRJplTPlP` — https://drive.google.com/file/d/1RoDrnH5fIW-NdKmRIflsGriCRJplTPlP/view?usp=drivesdk
-
-### GitHub · CI · Pages
-- 저장소(공개): https://github.com/jootaanim/reading-log — 커밋 `faef95d`(v1.0.0 소스·리소스·테스트·docs·아이콘·도구 79파일) → `cc7033c`(ci: `.github/workflows/android.yml` 웹 커밋, 로컬 `reading-workflow.yml`과 동일·YAML 파싱 OK — job 1개·step 6개).
-- Pages: `main` /docs (`docs/.nojekyll`), https://jootaanim.github.io/reading-log/ · `/privacy-policy.html` · `/contact.html` · `/icon-512.png` → **모두 HTTP 200**, 내용에 앱 이름·AdMob 고지·`remove_ads`·`com.android.vending.BILLING`·운영자/이메일 포함, 금지 브랜드명 0건.
-- **Android CI run `52518360338` → `success`** (2026-12-29 21:20 KST, `test-and-build`): 테스트(debug 100 + release 100) → assembleDebug → assembleRelease/bundleRelease 전부 성공.
-- Play Console 앱 생성·AAB 업로드·심사 제출은 하지 않음(브리프 지시). 실기기 동작 미검증(에뮬레이터 없음).
+## 8. 최종 반영값 (2026-12-30)
+- v1.0.1 광고 전용 재빌드 완료.

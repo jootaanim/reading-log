@@ -42,8 +42,6 @@ class MainActivityTest {
     fun setUp() {
         resetPrefs()
         ctx.deleteDatabase(ReadingDatabase.DB_NAME)
-        BillingManager.latestForTest?.destroy()
-        BillingManager.latestForTest = null
     }
 
     @After
@@ -52,8 +50,6 @@ class MainActivityTest {
             ShadowDialog.getLatestDialog()?.dismiss()
         } catch (_: Throwable) {
         }
-        BillingManager.latestForTest?.destroy()
-        BillingManager.latestForTest = null
         resetPrefs()
         ctx.deleteDatabase(ReadingDatabase.DB_NAME)
     }
@@ -61,7 +57,6 @@ class MainActivityTest {
     private fun resetPrefs() {
         ctx.getSharedPreferences(SettingsStore.PREFS_NAME, Context.MODE_PRIVATE).edit().clear()
             .putString(SettingsStore.KEY_LANGUAGE, "ko").commit()
-        ctx.getSharedPreferences("billing_prefs", Context.MODE_PRIVATE).edit().clear().commit()
     }
 
     private fun idle(rounds: Int = 3) {
@@ -685,7 +680,7 @@ class MainActivityTest {
         val act = launch().get()
         clickTag(act.window.decorView, "tab_more")
         val texts = textsOf(act.window.decorView)
-        assertTrue(texts.contains("v1.0.0"))
+        assertTrue(texts.contains("v1.0.1"))
         assertTrue(texts.any { it.contains("이 기기에만 저장") })
         assertTrue(texts.any { it.contains("Google AdMob") })
         assertTrue(texts.contains("psdus"))
