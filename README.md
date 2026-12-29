@@ -87,8 +87,10 @@ export GRADLE_USER_HOME=/workspace/tools/gradle-home
 ```
 서명은 `RELEASE_SIGNING_PROPERTIES`(또는 환경 변수 `RELEASE_KEYSTORE_FILE`, `RELEASE_KEYSTORE_PASSWORD`, `RELEASE_KEY_ALIAS`, `RELEASE_KEY_PASSWORD`)로만 주입하며 키·비밀번호는 저장소에 커밋하지 않습니다.
 
-## 배포 정보 (v1.0.1)
+## 배포 정보 (v1.0.1 · 광고 전용)
 - GitHub: https://github.com/jootaanim/reading-log · Actions CI(`android.yml`) + GitHub Pages(`/docs`)
 - Pages: https://jootaanim.github.io/reading-log/ · [개인정보처리방침](https://jootaanim.github.io/reading-log/privacy-policy.html) · [문의하기](https://jootaanim.github.io/reading-log/contact.html)
-- Drive `apps` 폴더: APK https://drive.google.com/file/d/1NyEFkOpvW6yFn_DkRMUYlPwztIjSfaAJ/view · AAB https://drive.google.com/file/d/1RoDrnH5fIW-NdKmRIflsGriCRJplTPlP/view
-- MD5: APK `ad7e828be62b5b596510b5a7b7b0674a` · AAB `8b04bea70a243bd935b00f547ca60d85`
+- Drive `apps`: APK https://drive.google.com/file/d/1ODOKfWre3oTmob6U-VojiLO-v4tNzUwN/view · AAB https://drive.google.com/file/d/1_MphtTOO5CtzBJPwvu_mmaTmVsuOLtc4/view
+- MD5: APK `0f78f3b6af2033d1302c7a780df33df3` (9,219,071 B) · AAB `035e906f033a8c7b0efdc766c2a97e44` (8,272,533 B)
+- 파일: `downloads/reading-log-v1.0.1-adonly.apk` / `downloads/reading-log-v1.0.1-adonly.aab`
+- v1.0.0(versionCode 1, 인앱 결제 포함)의 구 산출물은 `downloads/reading-log-v1.0.0.apk` / `.aab`에 그대로 남아 있으며 Play Console에는 등록하지 않았다.

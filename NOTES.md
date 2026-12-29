@@ -53,9 +53,15 @@
 - Robolectric API 35 테스트: **debug 78건 · release 78건 전부 통과**(실패 0·건너뜀 0). `AdOnlyTest` 10건이 소스·리소스·매니페스트·10개 언어 공지·배너 동작·APK/AAB/DEX 0건·AdMob ID·공개 문서를 검사.
 
 ## 7. 저장소 · CI · Pages
-- GitHub: https://github.com/jootaanim/reading-log
+- GitHub: https://github.com/jootaanim/reading-log · 커밋 `fdf5da2` (v1.0.1 광고 전용)
 - CI: GitHub Actions `android.yml` — `testDebugUnitTest testReleaseUnitTest` → `assembleDebug` → `assembleRelease bundleRelease`
-- (CI run ID·Drive ID는 아래에 후속 기록)
+- **Android CI run `52630140391`** (커밋 `fdf5da2`) — 성공
+- Pages: `main` /docs — https://jootaanim.github.io/reading-log/ · `/privacy-policy.html` · `/contact.html` (v1.0.1 반영)
 
-## 8. 최종 반영값 (2026-12-30)
-- v1.0.1 광고 전용 재빌드 완료.
+## 8. Drive 업로드 — 재다운로드 MD5 일치 확인
+- Drive `apps` 폴더(`1m373pkIvKEvweg5TpLSdfMegD_zxqo8k`)
+- APK ID `1ODOKfWre3oTmob6U-VojiLO-v4tNzUwN` — https://drive.google.com/file/d/1ODOKfWre3oTmob6U-VojiLO-v4tNzUwN/view?usp=drivesdk · 재다운로드 MD5 `0f78f3b6af2033d1302c7a780df33df3` 일치
+- AAB ID `1_MphtTOO5CtzBJPwvu_mmaTmVsuOLtc4` — https://drive.google.com/file/d/1_MphtTOO5CtzBJPwvu_mmaTmVsuOLtc4/view?usp=drivesdk · 재다운로드 MD5 `035e906f033a8c7b0efdc766c2a97e44` 일치
+
+## 9. 최종 반영값 (2026-12-30)
+- v1.0.1 광고 전용 재빌드 완료. Play Console 등록·업로드는 하지 않음(계정 차단 중).
