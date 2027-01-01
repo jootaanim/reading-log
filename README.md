@@ -4,19 +4,23 @@
 로그인·회원가입·구독 없이 모든 책·메모·독서 시간을 **기기 내 SQLite 데이터베이스(`reading_log.db`)에만 영구 보관**합니다. CSV·JSON 백업과 복원은 무료입니다.
 
 - 패키지명: `com.jootaanim.readinglog`
-- 버전: `1.0.1` (versionCode 2) — 무료 · AdMob 광고 전용(인앱 결제 없음)
+- 버전: `1.0.2` (versionCode 3) — 무료 · AdMob 광고 전용(인앱 결제 없음)
 - 최소 지원: Android 8.0 (API 26) / targetSdk 36
 - 언어: 한국어·영어·일본어·중국어 번체·스페인어·포르투갈어(브라질)·독일어·프랑스어·인도네시아어·베트남어 (10개 언어 + 영어 폴백)
 - 광고: 하단 **Google AdMob 배너**만 표시 (릴리스 앱 ID `ca-app-pub-4656291081553950~9545147943` · `banner_main` `ca-app-pub-4656291081553950/5561194574` / 디버그 빌드는 Google 공식 테스트 ID). **인앱 결제·구독·광고 제거 상품이 없습니다** — `com.android.vending.BILLING` 권한, `billingclient`, `remove_ads`는 소스·리소스·APK/AAB 어디에도 없습니다.
-- 저장: 책·메모·독서 세션·설정은 **기기 내부에만 저장** — 계정·로그인·서버 없음
+- 저장: 책·메모·독서 세션·설정·표지 사진은 **기기 내부에만 저장** — 계정·로그인·서버 없음
+- 권한: `INTERNET` · `ACCESS_NETWORK_STATE` · `AD_ID` · `CAMERA`(표지 촬영·ISBN 바코드 스캔에만 · 런타임 요청) — 카메라 권한이 없어도 앨범 선택·ISBN 직접 입력으로 모든 기능 사용 가능
 
 ## 주요 기능
 
 ### 1) 책장 (`책장` 탭)
 - 상태 필터 칩 **읽는 중 / 완독 / 읽고 싶은** (권수 표시), 검색(제목·저자·메모)
 - **1탭 완독 기록**: 읽는 중인 책 카드의 `완독 기록` 버튼 한 번으로 완독 날짜 저장 + 총 페이지가 있으면 현재 페이지를 끝까지 채움
-- 직접 입력(제목·저자·총 페이지·현재 페이지·상태·별점 ★1~5·표지 색상 8종·한줄평) — 외부 도서 DB 없이도 어떤 책이든 등록
-- 책 상세 다이얼로그: 수정·상태 변경·별점·한줄평, **메모·인용구**(페이지 번호와 함께 추가·삭제), 삭제(확인)
+- 직접 입력(제목·저자·출판사·ISBN·총 페이지·현재 페이지·상태·별점 ★1~5·표지 색상 8종·한줄평) — 외부 도서 DB 없이도 어떤 책이든 등록
+- **표지 사진**: `표지 사진 찍기`(카메라) · `앨범에서 선택`(갤러리) — 고른 사진은 최대 1000px JPEG 로 줄여 앱 내부 저장소(`files/covers`)에만 보관하고, 서재 카드·상세 화면에 썸네일로 표시(사진이 없으면 색상+첫 글자 표지). `표지 지우기`로 색상 표지로 되돌릴 수 있음
+- **표지 사진으로 책 정보 찾기**: 찍은/고른 표지 사진에서 **온디바이스 OCR**(Google ML Kit Text Recognition 한국어+라틴, 번들 모델)로 글자를 읽어 **글자 높이가 큰 상위 줄**을 검색어로 만들고, 키 없는 공개 도서 API — 1차 **Google Books API**, 2차 **Open Library API** — 로 후보를 찾음. 후보 다이얼로그에서 검색어를 직접 고쳐 재검색할 수 있고, 후보를 고르면 제목·저자·출판사·총 페이지·ISBN·책 소개가 자동 입력되며 **공식 표지 사용 / 내 사진 유지** 중 선택
+- **ISBN 바코드 스캔**: CameraX + ML Kit Barcode Scanning(EAN-13 · EAN-8 · CODE-128) 실시간 스캔 화면(`BarcodeScanActivity`) — ISBN 인식 즉시 Google Books `isbn:` 검색 → Open Library `api/books` 순으로 책 정보와 공식 표지를 자동 입력. 카메라 권한이 없거나 카메라를 열 수 없으면 ISBN 숫자 직접 입력으로 진행. 일치하는 책이 없으면 안내 문구 표시
+- 책 상세 다이얼로그: 수정·상태 변경·별점·한줄평·표지 편집, **메모·인용구**(페이지 번호와 함께 추가·삭제), 삭제(확인)
 - 진행률 막대와 `120 / 320쪽 · 37%` 표시
 
 ### 2) 독서 타이머 (`타이머` 탭)
@@ -56,10 +60,15 @@ app/src/main/java/com/jootaanim/readinglog/
   TimerScreen.kt        타이머 탭(오늘 읽은 시간·타이머 카드·책 선택·최근 기록)
   StatsScreen.kt        통계 탭(월별/연별·지표 선택·요약) + BarChartView
   MoreScreen.kt         더보기 탭(백업/복원·화면·안내) + 문의하기 다이얼로그
-  ReadingModels.kt      Book·BookNote·ReadingSession·BookStatus·BookCovers·Readings(날짜/시간 형식)
-  ReadingStore.kt       ReadingDatabase(SQLiteOpenHelper: books·notes·sessions) · SettingsStore
+  ReadingModels.kt      Book(출판사·ISBN·소개·표지 경로 포함)·BookNote·ReadingSession·BookStatus·BookCovers·Readings
+  ReadingStore.kt       ReadingDatabase(SQLiteOpenHelper v2: books·notes·sessions · v1→v2 마이그레이션) · SettingsStore
   ReadingStats.kt       월별·연별 통계 계산(순수 함수)
   BackupCodec.kt        CSV·JSON 백업/복원 변환기
+  CoverStore.kt         표지 사진 내부 저장소(filesDir/covers) — 축소·EXIF 회전·저장·불러오기·삭제
+  CoverUi.kt            표지 편집 영역(촬영·앨범·바코드·표지로 검색)·후보 선택 다이얼로그·표지 선택·ISBN 조회 흐름
+  BookLookup.kt         Google Books·Open Library JSON 파서/요청 URL, ISBN 조회·검색, OCR 검색어 추출, ML Kit OCR 엔진
+  IsbnUtils.kt          ISBN-10/13 검증·정규화·ISBN-13 변환·문자열에서 ISBN 추출
+  BarcodeScanActivity.kt  CameraX + ML Kit 바코드 스캔 화면(ISBN 직접 입력 폴백 포함)
   Ui.kt                 디자인 헬퍼(둥근 카드·pill 버튼·findTagIn …)
 app/src/test/java/com/jootaanim/readinglog/
   ReadingStoreTest.kt       SQLite CRUD·검색·정렬·1탭 완독·메모 cascade·세션·replaceAll·설정
@@ -67,10 +76,13 @@ app/src/test/java/com/jootaanim/readinglog/
   BackupCodecTest.kt        CSV 이스케이프/파싱·JSON 왕복·잘못된 파일 처리
   MainActivityTest.kt       3단 비겹침·4탭·책장(추가/완독/검색/필터/상세·메모/삭제)·타이머(취소 가드·저장)·통계·백업·문의·다크
   BrandingAndLocaleTest.kt  10개 언어 앱 이름·키 완전성·locales_config·브랜드 표기 0건·언어별 화면
-  AdOnlyTest.kt             광고 전용 검증 — BILLING·billingclient·remove_ads 0건(소스·리소스·APK/AAB/DEX), AdMob ID 유지, 배너 동작, 10개 언어 공지, 버전 1.0.1
+  AdOnlyTest.kt             광고 전용 검증 — BILLING·billingclient·remove_ads 0건(소스·리소스·APK/AAB/DEX), AdMob ID 유지, 배너 동작, 10개 언어 공지, 버전 1.0.2
   ScreenshotRenderTest.kt   1080×1920 스토어 스크린샷 3장 실제 렌더
+  BookLookupTest.kt         ISBN 검증·정규화·추출, Google Books/Open Library 파싱·폴백, OCR 검색어 추출, 표지 저장소, DB v2 마이그레이션
+  CoverLookupFlowTest.kt    표지 OCR→후보 선택→자동 입력, ISBN 스캔→자동 입력·결과 없음·네트워크 오류 안내, 카메라 권한 다이얼로그, 매니페스트/개인정보처리방침
+  CoverScreenshotTest.kt    v1.0.2 검수 스크린샷 4장 실제 렌더(책 추가·후보 선택·ISBN 자동 입력·표지 적용 서재)
 tools/
-  gen_strings.py            10개 언어 문자열 리소스 생성기(131키)
+  gen_strings.py            10개 언어 문자열 리소스 생성기(171키)
   gen_assets.py             런처 아이콘·적응형 아이콘·스토어 512 아이콘 생성
   gen_feature.py            피처 그래픽(1024×500) 생성
   playstore_listings_10lang.py  10개 언어 스토어 등록 문구 생성·검증
@@ -87,10 +99,10 @@ export GRADLE_USER_HOME=/workspace/tools/gradle-home
 ```
 서명은 `RELEASE_SIGNING_PROPERTIES`(또는 환경 변수 `RELEASE_KEYSTORE_FILE`, `RELEASE_KEYSTORE_PASSWORD`, `RELEASE_KEY_ALIAS`, `RELEASE_KEY_PASSWORD`)로만 주입하며 키·비밀번호는 저장소에 커밋하지 않습니다.
 
-## 배포 정보 (v1.0.1 · 광고 전용)
+## 배포 정보 (v1.0.2 · 광고 전용)
 - GitHub: https://github.com/jootaanim/reading-log · Actions CI(`android.yml`) + GitHub Pages(`/docs`)
 - Pages: https://jootaanim.github.io/reading-log/ · [개인정보처리방침](https://jootaanim.github.io/reading-log/privacy-policy.html) · [문의하기](https://jootaanim.github.io/reading-log/contact.html)
-- Drive `apps`: APK https://drive.google.com/file/d/1ODOKfWre3oTmob6U-VojiLO-v4tNzUwN/view · AAB https://drive.google.com/file/d/1_MphtTOO5CtzBJPwvu_mmaTmVsuOLtc4/view
-- MD5: APK `0f78f3b6af2033d1302c7a780df33df3` (9,219,071 B) · AAB `035e906f033a8c7b0efdc766c2a97e44` (8,272,533 B)
-- 파일: `downloads/reading-log-v1.0.1-adonly.apk` / `downloads/reading-log-v1.0.1-adonly.aab`
-- v1.0.0(versionCode 1, 인앱 결제 포함)의 구 산출물은 `downloads/reading-log-v1.0.0.apk` / `.aab`에 그대로 남아 있으며 Play Console에는 등록하지 않았다.
+- Drive `apps`: APK https://drive.google.com/file/d/1ct6u5m9LpsKDjBOc_z32tfw_mHOrtwb-/view · AAB https://drive.google.com/file/d/13kcwmQL8avwBurmmP8rOCsSigEGMaqEv/view
+- MD5: APK `a06dc69bdeb7eac372a0fd19a8c3cde5` (74,794,769 B) · AAB `bb9785bebc00ae14cb6f576e2285d42e` (37,703,183 B)
+- 파일: `downloads/reading-log-v1.0.2.apk` / `downloads/reading-log-v1.0.2.aab`
+- v1.0.1(versionCode 2)은 Drive `apps` 폴더에서 휴지통으로 이동(규칙 #11). v1.0.0(versionCode 1, 인앱 결제 포함)의 구 산출물은 `downloads/reading-log-v1.0.0.apk` / `.aab`에 그대로 남아 있으며 Play Console에는 등록하지 않았다.
