@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Sổ Đọc Sách Đơn Giản</string>
-    <string name="header_tagline">Không quảng cáo toàn màn hình, không đăng ký: đánh dấu xong 1 chạm và đồng hồ đọc</string>
+    <string name="header_tagline">Đánh dấu xong 1 chạm và đồng hồ đọc</string>
     <string name="header_info_desc">Liên hệ &amp; thông tin</string>
     <string name="tab_shelf">Giá sách</string>
     <string name="tab_timer">Hẹn giờ</string>
@@ -116,8 +116,8 @@
     <string name="settings_privacy">Chính sách quyền riêng tư</string>
     <string name="privacy_policy">Chính sách quyền riêng tư</string>
     <string name="settings_version">Phiên bản</string>
-    <string name="app_version_label">v1.0.3</string>
-    <string name="settings_local_only">Toàn bộ sách, ghi chú và thời gian đọc chỉ lưu trên thiết bị này. Không cần đăng nhập hay đăng ký. Chỉ khi tìm bằng ảnh bìa hoặc ISBN, từ khóa hoặc ISBN mới được gửi đến dịch vụ sách công khai (Google Books, Open Library).</string>
+    <string name="app_version_label">v1.0.4</string>
+    <string name="settings_local_only">Toàn bộ sách, ghi chú và thời gian đọc chỉ lưu trên thiết bị này. Không cần đăng nhập hay đăng ký. Chỉ khi tìm bằng ảnh bìa hoặc ISBN, từ khóa hoặc ISBN mới được gửi đến dịch vụ sách công khai (Google Books, Open Library, Aladin, National Library of Korea).</string>
     <string name="settings_admob_notice">Ứng dụng hiển thị biểu ngữ dưới cùng qua Google AdMob. Mọi tính năng đều miễn phí — không cần đăng nhập hay đăng ký.</string>
     <string name="contact_title">Liên hệ · Thông tin ứng dụng</string>
     <string name="contact_operator">Người vận hành</string>
@@ -188,4 +188,15 @@
     <string name="share_app_text">%1$s — ứng dụng ghi chép đọc sách đơn giản, không cần đăng ký.\n%2$s</string>
     <string name="settings_more_apps">Xem các ứng dụng khác của nhà phát triển</string>
     <string name="settings_more_apps_desc">Khám phá các ứng dụng khác của nhà phát triển</string>
+    <string name="isbn_korean_not_found">Không tìm thấy thông tin sách tiếng Hàn. Hãy kiểm tra chữ trên bìa hoặc nhập thủ công.</string>
+    <string name="settings_section_book_search">Tìm sách</string>
+    <string name="settings_nl_key">Khóa API ISBN Thư viện Quốc gia Hàn Quốc</string>
+    <string name="settings_nl_key_set">Đã đặt</string>
+    <string name="settings_nl_key_unset">Chưa đặt</string>
+    <string name="settings_nl_key_desc">Tùy chọn · Chỉ lưu trên thiết bị này. Khi đặt, tra cứu sách tiếng Hàn sẽ xem mục lục ISBN của Thư viện Quốc gia Hàn Quốc trước.</string>
+    <string name="settings_nl_key_dialog_title">Khóa API Thư viện Quốc gia Hàn Quốc</string>
+    <string name="settings_nl_key_hint">Dán khóa API của bạn</string>
+    <string name="settings_nl_key_clear">Xóa khóa</string>
+    <string name="toast_nl_key_saved">Đã lưu khóa API</string>
+    <string name="toast_nl_key_cleared">Đã xóa khóa API</string>
 </resources>

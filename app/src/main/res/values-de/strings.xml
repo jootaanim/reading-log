@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Einfaches Lesetagebuch</string>
-    <string name="header_tagline">Keine Vollbildwerbung, kein Abo – 1-Tipp-Fertiglesen und Lesetimer</string>
+    <string name="header_tagline">1-Tipp-Fertiglesen und Lesetimer</string>
     <string name="header_info_desc">Kontakt &amp; App-Info</string>
     <string name="tab_shelf">Bücherregal</string>
     <string name="tab_timer">Timer</string>
@@ -116,8 +116,8 @@
     <string name="settings_privacy">Datenschutzerklärung</string>
     <string name="privacy_policy">Datenschutzerklärung</string>
     <string name="settings_version">Version</string>
-    <string name="app_version_label">v1.0.3</string>
-    <string name="settings_local_only">Alle Bücher, Notizen und Lesezeiten werden nur auf diesem Gerät gespeichert. Kein Login, kein Abo. Nur bei einer Cover- oder ISBN-Suche werden Suchbegriff oder ISBN an öffentliche Buchdienste (Google Books, Open Library) gesendet.</string>
+    <string name="app_version_label">v1.0.4</string>
+    <string name="settings_local_only">Alle Bücher, Notizen und Lesezeiten werden nur auf diesem Gerät gespeichert. Kein Login, kein Abo. Nur bei einer Cover- oder ISBN-Suche werden Suchbegriff oder ISBN an öffentliche Buchdienste (Google Books, Open Library, Aladin, National Library of Korea) gesendet.</string>
     <string name="settings_admob_notice">Diese App zeigt ein unteres Banner über Google AdMob. Alle Funktionen sind kostenlos – kein Login, kein Abo.</string>
     <string name="contact_title">Kontakt · App-Info</string>
     <string name="contact_operator">Betreiber</string>
@@ -188,4 +188,15 @@
     <string name="share_app_text">%1$s – eine einfache Lesetagebuch-App ohne Anmeldung.\n%2$s</string>
     <string name="settings_more_apps">Weitere Apps des Entwicklers</string>
     <string name="settings_more_apps_desc">Andere Apps des Entwicklers entdecken</string>
+    <string name="isbn_korean_not_found">Koreanische Buchdaten wurden nicht gefunden. Bitte prüfe den Text auf dem Cover oder gib die Daten manuell ein.</string>
+    <string name="settings_section_book_search">Buchsuche</string>
+    <string name="settings_nl_key">ISBN-API-Schlüssel der Nationalbibliothek Korea</string>
+    <string name="settings_nl_key_set">Gesetzt</string>
+    <string name="settings_nl_key_unset">Nicht gesetzt</string>
+    <string name="settings_nl_key_desc">Optional · Wird nur auf diesem Gerät gespeichert. Wenn gesetzt, prüft die koreanische Buchsuche zuerst den ISBN-Katalog der Nationalbibliothek Korea.</string>
+    <string name="settings_nl_key_dialog_title">API-Schlüssel der Nationalbibliothek Korea</string>
+    <string name="settings_nl_key_hint">API-Schlüssel einfügen</string>
+    <string name="settings_nl_key_clear">Schlüssel löschen</string>
+    <string name="toast_nl_key_saved">API-Schlüssel gespeichert</string>
+    <string name="toast_nl_key_cleared">API-Schlüssel gelöscht</string>
 </resources>

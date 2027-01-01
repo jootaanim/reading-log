@@ -201,9 +201,12 @@ class BookLookupTest {
         val res = api.search("아주 작은 습관의 힘")
         assertEquals(1, res.size)
         assertEquals("아주 작은 습관의 힘", res[0].title)
-        assertEquals(1, calls.size)
-        assertTrue(calls[0].contains("googleapis.com/books/v1/volumes"))
-        assertTrue(calls[0].contains("maxResults=8"))
+        // v1.0.4 — 한글 검색어는 공개 한국 도서 검색(알라딘) 1차 → Google Books(langRestrict=ko) 2차.
+        assertEquals(2, calls.size)
+        assertTrue("1차 알라딘 공개 검색", calls[0].contains("aladin.co.kr"))
+        assertTrue(calls[1].contains("googleapis.com/books/v1/volumes"))
+        assertTrue(calls[1].contains("maxResults=8"))
+        assertTrue(calls[1].contains("langRestrict=ko"))
 
         val fallbackCalls = ArrayList<String>()
         val fallback = RemoteBookApi(
@@ -214,12 +217,13 @@ class BookLookupTest {
         )
         val fb = fallback.search("사피엔스")
         assertEquals("사피엔스", fb.single().title)
-        // v1.0.3 — 한글 검색어는 Google langRestrict=ko 1차 → 제한 해제 2차 → Open Library 순으로 시도한다.
-        assertEquals(3, fallbackCalls.size)
-        assertTrue("1차 langRestrict=ko", fallbackCalls[0].contains("langRestrict=ko"))
-        assertFalse("2차 언어 제한 없음", fallbackCalls[1].contains("langRestrict"))
-        assertTrue(fallbackCalls[2].contains("openlibrary.org/search.json"))
-        assertTrue(fallbackCalls[2].contains("limit=5"))
+        // v1.0.4 — 알라딘 → Google langRestrict=ko → 제한 해제 → Open Library(마지막) 순으로 시도한다.
+        assertEquals(4, fallbackCalls.size)
+        assertTrue("1차 알라딘", fallbackCalls[0].contains("aladin.co.kr"))
+        assertTrue("2차 langRestrict=ko", fallbackCalls[1].contains("langRestrict=ko"))
+        assertFalse("3차 언어 제한 없음", fallbackCalls[2].contains("langRestrict"))
+        assertTrue(fallbackCalls[3].contains("openlibrary.org/search.json"))
+        assertTrue(fallbackCalls[3].contains("limit=5"))
     }
 
     @Test
@@ -256,7 +260,11 @@ class BookLookupTest {
         assertNotNull(g)
         assertEquals("아주 작은 습관의 힘", g!!.title)
         assertEquals("9791162540640", g.isbn)
-        assertTrue(googleCalls.single().contains("q=isbn:9791162540640"))
+        // v1.0.4 — 한국 ISBN 은 알라딘 공개 검색 1차 → Google langRestrict=ko 2차.
+        assertEquals(2, googleCalls.size)
+        assertTrue(googleCalls[0].contains("aladin.co.kr"))
+        assertTrue(googleCalls[1].contains("q=isbn:9791162540640"))
+        assertTrue(googleCalls[1].contains("langRestrict=ko"))
 
         val olCalls = ArrayList<String>()
         val olApi = RemoteBookApi(
@@ -268,11 +276,12 @@ class BookLookupTest {
         val o = olApi.lookupByIsbn("9788934972464")
         assertEquals("사피엔스", o!!.title)
         assertEquals(636, o.totalPages)
-        // v1.0.3 — 한국 ISBN(97889…)은 Google langRestrict=ko → 제한 없음 → Open Library 순.
-        assertEquals(3, olCalls.size)
-        assertTrue("1차 langRestrict=ko", olCalls[0].contains("langRestrict=ko"))
-        assertFalse("2차 언어 제한 없음", olCalls[1].contains("langRestrict"))
-        assertTrue(olCalls[2].contains("bibkeys=ISBN:9788934972464"))
+        // v1.0.4 — 한국 ISBN(97889…)은 알라딘 → Google langRestrict=ko → 제한 없음 → Open Library 순.
+        assertEquals(4, olCalls.size)
+        assertTrue("1차 알라딘", olCalls[0].contains("aladin.co.kr"))
+        assertTrue("2차 langRestrict=ko", olCalls[1].contains("langRestrict=ko"))
+        assertFalse("3차 언어 제한 없음", olCalls[2].contains("langRestrict"))
+        assertTrue(olCalls[3].contains("bibkeys=ISBN:9788934972464"))
 
         val none = RemoteBookApi(HttpTextFetcher { """{"totalItems":0}""" })
         assertNull(none.lookupByIsbn("9788934972464"))
@@ -338,6 +347,7 @@ class BookLookupTest {
             HttpTextFetcher { url ->
                 calls.add(url)
                 when {
+                    url.contains("aladin.co.kr") -> "<html></html>"
                     url.contains("langRestrict=ko") -> googleKorean
                     else -> googleVolumes(googleVolume("Atomic Habits", "James Clear", "en"))
                 }
@@ -346,8 +356,9 @@ class BookLookupTest {
         )
         val res = api.search("아주 작은 습관의 힘")
         assertEquals("아주 작은 습관의 힘", res.first().title)
-        assertEquals("한국어 판본이 나오면 1차에서 끝난다", 1, calls.size)
-        assertTrue(calls[0].contains("langRestrict=ko"))
+        assertEquals("알라딘에 없으면 Google 한국어 제한 1차에서 끝난다", 2, calls.size)
+        assertTrue(calls[0].contains("aladin.co.kr"))
+        assertTrue(calls[1].contains("langRestrict=ko"))
     }
 
     @Test
@@ -397,6 +408,7 @@ class BookLookupTest {
             HttpTextFetcher { url ->
                 calls.add(url)
                 when {
+                    url.contains("aladin.co.kr") -> "<html></html>"
                     url.contains("intitle") -> """{"totalItems":0}"""
                     url.contains("langRestrict=ko") -> googleKorean
                     else -> """{"totalItems":0}"""
@@ -406,10 +418,11 @@ class BookLookupTest {
         )
         val res = api.search("아주 작은 습관의 힘", SearchScope.TITLE)
         assertEquals("아주 작은 습관의 힘", res.single().title)
-        assertEquals(3, calls.size)
-        assertTrue(calls[0].contains("intitle") && calls[0].contains("langRestrict=ko"))
-        assertTrue(calls[1].contains("intitle") && !calls[1].contains("langRestrict"))
-        assertTrue("연산자로 결과가 없으면 일반 검색어로 재시도", calls[2].contains("langRestrict=ko") && !calls[2].contains("intitle"))
+        assertEquals(4, calls.size)
+        assertTrue("1차 알라딘", calls[0].contains("aladin.co.kr"))
+        assertTrue(calls[1].contains("intitle") && calls[1].contains("langRestrict=ko"))
+        assertTrue(calls[2].contains("intitle") && !calls[2].contains("langRestrict"))
+        assertTrue("연산자로 결과가 없으면 일반 검색어로 재시도", calls[3].contains("langRestrict=ko") && !calls[3].contains("intitle"))
     }
 
     @Test
@@ -443,8 +456,9 @@ class BookLookupTest {
         assertNotNull(info)
         assertEquals("아주 작은 습관의 힘", info!!.title)
         assertEquals("ko", info.language)
-        assertEquals("한국어 판본을 찾으면 추가 조회 없이 끝낸다", 1, calls.size)
-        assertTrue(calls[0].contains("langRestrict=ko"))
+        assertEquals("알라딘(빈 결과) → Google 한국어 판본을 찾으면 더 조회하지 않는다", 2, calls.size)
+        assertTrue(calls[0].contains("aladin.co.kr"))
+        assertTrue(calls[1].contains("langRestrict=ko"))
     }
 
     @Test
@@ -692,4 +706,302 @@ class BookLookupTest {
             db.close()
         }
     }
+    private val aladinBlockOld = """
+<div class="browse_list_box " style="background:#fff;" itemId="49481412">
+    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+    <tr>
+        
+        <td width="110" align="left" class="hide" style='' valign="top"><div style="float:left;width:100px;position:relative;"><div class="cover_area"><a href="https://www.aladin.co.kr/m/mproduct.aspx?ItemId=49481412"><div class="flipcover_out" style="height:135px;"><div class="flipcover_in"><img src="https://image.aladin.co.kr/product/4948/14/SpineShelf/8994120963_d.jpg" alt="" class="left_cover" style="height: 135px; left: -7px; transform: rotateY(-90deg) translate3d(-5px, 0px, 0px);"><img src="https://image.aladin.co.kr/product/4948/14/cover200/8994120963_1.jpg" class="front_cover" style="height: 135px;"></div></div></a></div><div class="viewbtn bookview"><a href="/m/mletslooks.aspx?ISBN=8994120963">미리보기</a></div></div></td>
+        <td align="left" valign="top">
+            <ul class="b_list2" onclick="location.href='https://www.aladin.co.kr/m/mproduct.aspx?ItemId=49481412';"><li><span class="b_book_t" style="line-height:120%;">지적 대화를 위한 넓고 얕은 지식 : 현실 세계 편 (반양장)</span><span class="nm_book_title_a"> - 역사,경제,정치,사회,윤리 편</span> - <a href="/m/mseriesitem.aspx?srid=86460" class="nm_book_title_a ">지적 대화를 위한 넓고 얕은 지식 1</a></li><li><a class="nm_book_title_a" href="/m/msearch.aspx?AuthorSearch=채사장@3725641&BranchType=1">채사장</a> (지은이)</li><li><a class="nm_book_title_a" href="/m/msearch.aspx?PublisherSearch=%ed%95%9c%eb%b9%9b%eb%b9%84%ec%a6%88@32437">한빛비즈</a><span class="show" style='display:none;'> | <span class="nm_book_title_a">2014년 11월</span></span><span class="hide" > | <span class="nm_book_title_a">2014년 11월</span></span></li><li><span class="b_price">14,400</span>원 (10% 할인 / 800원) <span class="star_score">8.5</span></li><li><span class="stock_f">구판절판</span></li><li></li></ul>
+            
+            
+        </td>
+    <td width="25" align="center" valign="middle"><img class='ItemFooterToggleButton' src='https://image.aladin.co.kr/img/shop/m/icon_arrow1_4.png' width='22' isbn='8994120963' /></td>
+    </tr>
+    
+    
+    </table>
+    
+    <div id="saveBasketInfo_8994120963" class="popup_box1"></div>
+    
+    <div class='ItemListFooterTool Listslidebtn ' isbn='8994120963' style='display: none;'><div class="btn_box"><a href="javascript:AddSaveBasket('8994120963');"><div class="bk_btn_keep">보관함</div></a></div></div>
+</div>
+    """.trimIndent()
+
+    private val aladinBlockNew = """
+<div class="browse_list_box " style="background:#fff;" itemId="228727924">
+    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+    <tr>
+        
+        <td width="110" align="left" class="hide" style='' valign="top"><div style="float:left;width:100px;position:relative;"><div class="cover_area"><a href="https://www.aladin.co.kr/m/mproduct.aspx?ItemId=228727924"><div class="flipcover_out" style="height:138px;"><div class="flipcover_in lcover_none"><img src="https://image.aladin.co.kr/product/22872/79/cover200/k992636841_3.jpg" class="front_cover i_cover"></div></div></a></div><div class="viewbtn bookview"><a href="/m/mletslooks.aspx?ISBN=K992636841">미리보기</a></div></div></td>
+        <td align="left" valign="top">
+            <ul class="b_list2" onclick="location.href='https://www.aladin.co.kr/m/mproduct.aspx?ItemId=228727924';"><li class="title-porm"><a href="/events/wevent_redirect.aspx?eventid=282808">화제의 책 + 알라딘 굿즈 (이벤트 도서 포함, 국내도서 3만원 이상)</a></li><li><span class="b_book_t" style="line-height:120%;">지적 대화를 위한 넓고 얕은 지식 1</span><span class="nm_book_title_a"> - 현실 편 : 역사 / 경제 / 정치 / 사회 / 윤리</span> - <a href="/m/mseriesitem.aspx?srid=850698" class="nm_book_title_a ">지적 대화를 위한 넓고 얕은 지식 (개정판) 1</a></li><li><a class="nm_book_title_a" href="/m/msearch.aspx?AuthorSearch=채사장@3725641&BranchType=1">채사장</a> (지은이)</li><li><a class="nm_book_title_a" href="/m/msearch.aspx?PublisherSearch=%ec%9b%a8%ec%9d%bc%eb%b6%81@225695">웨일북</a><span class="show" style='display:none;'> | <span class="nm_book_title_a">2020년 02월</span></span><span class="hide" > | <span class="nm_book_title_a">2020년 02월</span></span></li><li><span class="b_price">17,100</span>원 (10% 할인 / 950원) <span class="star_score">9.6</span></li><li><a href="/events/wevent.aspx?EventId=211729"><div class="mb_ytz_delivery">양탄자배송</div></a> <span class="a_black">밤 11시 <strong>잠들기전 배송</strong></span> <a href="/m/mAddrSearch.aspx?returnUrl=%2fm%2fmsearch.aspx%3fsearchtarget%3dbook%26searchword%3d9791190313186" class="change_btn">변경</a></li></ul>
+            
+            
+        </td>
+    <td width="25" align="center" valign="middle"><img class='ItemFooterToggleButton' src='https://image.aladin.co.kr/img/shop/m/icon_arrow1_4.png' width='22' isbn='K992636841' /></td>
+    </tr>
+    
+    
+    </table>
+    
+    <div id="saveBasketInfo_K992636841" class="popup_box1"></div>
+    
+    <div class='ItemListFooterTool Listslidebtn ' isbn='K992636841' style='display: none;'><div class="btn_box"><a href="javascript:fn_addbasket_v1('K992636841');"><div class='bk_btn_basket'>장바구니</div></a><a href="https://www.aladin.co.kr/order/worder_chk_order.aspx?CartType=4&ISBN=K992636841" onclick="return QuickBuyCheck('K992636841');"><div class='bk_btn_buy'>바로구매</div></a><a href="javascript:AddSaveBasket('K992636841');"><div class="bk_btn_keep">보관함</div></a></div></div>
+</div>
+    """.trimIndent()
+
+
+    private val nlJson = """
+        {"PAGE_NO":"1","TOTAL_COUNT":"1","docs":[{
+          "TITLE":"지적 대화를 위한 넓고 얕은 지식 : 현실 세계 편",
+          "AUTHOR":"채사장 지음","PUBLISHER":"한빛비즈","EA_ISBN":"9788994120966","PAGE":"376 p.",
+          "TITLE_URL":"https://image.aladin.co.kr/product/4948/14/cover500/8994120963_1.jpg",
+          "BOOK_INTRODUCTION":"<p>힘 있는 지식인이 되기 위한 필수 기초 교양!</p>","PUBLISH_PREDATE":"20141124"
+        }]}
+    """.trimIndent()
+
+    private val nlErrorJson = """{"RESULT":"ERROR","ERR_CODE":"011","ERR_MESSAGE":"유효하지 않은 인증키 값입니다."}"""
+
+    private val openLibraryRomanizedIsbn = """
+        {"ISBN:9788994120966":{"title":"Chichŏk taehwa rŭl wihan nŏlko yat'ŭn chisik",
+          "subtitle":"yŏksa, kyŏngje, chŏngch'i, sahoe, yulli p'yŏn",
+          "authors":[{"name":"Sa-jang Ch'ae"}],"number_of_pages":375,
+          "languages":[{"key":"/languages/kor"}],
+          "identifiers":{"isbn_13":["9788994120997"]}}}
+    """.trimIndent()
+
+    private val openLibraryRomanizedSearch = """
+        {"numFound":1,"docs":[{"title":"Chichŏk taehwa rŭl wihan nŏlko","author_name":["Sa-jang Ch'ae"],
+          "language":["kor"],"isbn":["9788994120966"]}]}
+    """.trimIndent()
+
+    // ───────────── v1.0.4: 한글 우선 · 로마자 차단 · 알라딘/국립중앙도서관 파싱 ─────────────
+
+    @Test
+    fun v104_isRomanizedKoreanText_detectsMcCuneReischauerDiacritics() {
+        assertTrue(BookApi.hasRomanizationDiacritics("Chichŏk taehwa rŭl wihan nŏlko"))
+        assertTrue(BookApi.isRomanizedKoreanText("Chichŏk taehwa rŭl wihan nŏlko"))
+        assertTrue(BookApi.isRomanizedKoreanText("Ch'ŏrhak kwahak yesul"))
+        assertFalse("한글 제목은 로마자로 보지 않는다", BookApi.isRomanizedKoreanText("지적 대화를 위한 넓고 얕은 지식"))
+        assertFalse("일반 영어", BookApi.isRomanizedKoreanText("Sapiens"))
+        assertFalse("빈 문자열", BookApi.isRomanizedKoreanText(""))
+
+        val olRecord = BookApi.parseOpenLibraryIsbn(openLibraryRomanizedIsbn, "9788994120966")
+        assertNotNull(olRecord)
+        assertTrue("language=ko 라도 한글이 없으면 로마자 한국 도서로 판별", BookApi.isRomanizedKorean(olRecord!!))
+        assertFalse("로마자 레코드는 한국어 후보가 아니다", BookApi.isKoreanCandidate(olRecord))
+    }
+
+    @Test
+    fun v104_koreanFirst_ranksHangulStrictlyAboveRomanizedOpenLibrary() {
+        val hangul = BookInfo(
+            title = "지적 대화를 위한 넓고 얕은 지식", author = "채사장", publisher = "한빛비즈",
+            isbn = "9788994120966", language = "ko", source = BookApi.SOURCE_ALADIN,
+        )
+        val romanized = BookInfo(
+            title = "Chichŏk taehwa rŭl wihan nŏlko yat'ŭn chisik", author = "Sa-jang Ch'ae",
+            publisher = "Hanbit Bijŭ", isbn = "9788994120997", language = "ko", source = BookApi.SOURCE_OPENLIBRARY,
+        )
+        assertTrue(BookApi.candidateRank(hangul) > BookApi.candidateRank(romanized))
+        assertEquals(
+            listOf("지적 대화를 위한 넓고 얕은 지식", "Chichŏk taehwa rŭl wihan nŏlko yat'ŭn chisik"),
+            BookApi.koreanFirst(listOf(romanized, hangul)).map { it.title },
+        )
+        // 같은 ISBN 에 한글·로마자 레코드가 섞이면 한글 레코드를 남긴다
+        val sameIsbn = BookApi.koreanFirst(listOf(romanized.copy(isbn = "9788994120966", identifiers = listOf("9788994120966")), hangul))
+        assertEquals("지적 대화를 위한 넓고 얕은 지식", sameIsbn.single().title)
+        assertTrue("한국어 질의에서는 로마자 레코드를 결과에서 제외", BookApi.filterForQuery(listOf(romanized), koreanContext = true).isEmpty())
+    }
+
+    @Test
+    fun v104_lookupByIsbn_koreanIsbn_neverReturnsRomanizedOpenLibrary() {
+        val calls = ArrayList<String>()
+        val api = RemoteBookApi(
+            HttpTextFetcher { url ->
+                calls.add(url)
+                when {
+                    url.contains("aladin.co.kr") -> "<html><body>no result</body></html>"
+                    url.contains("googleapis.com") -> """{"totalItems":0}"""
+                    url.contains("openlibrary.org/api/books") -> openLibraryRomanizedIsbn
+                    else -> ""
+                }
+            },
+            koreanUi = { false },
+        )
+        // 알라딘·Google 이 비어 있고 Open Library 가 로마자 레코드만 돌려주면 null (로마자로 덮어쓰지 않는다)
+        assertNull(api.lookupByIsbn("9788994120966"))
+        assertEquals(4, calls.size)
+        assertTrue(calls[0].contains("aladin.co.kr"))
+        assertTrue(calls[1].contains("langRestrict=ko"))
+        assertTrue(calls[3].contains("openlibrary.org/api/books"))
+    }
+
+    @Test
+    fun v104_parseAladinSearch_readsRealKoreanResultBlocks() {
+        val old = BookApi.parseAladinSearch(aladinBlockOld)
+        assertEquals(1, old.size)
+        assertEquals("지적 대화를 위한 넓고 얕은 지식 : 현실 세계 편 (반양장)", old[0].title)
+        assertEquals("채사장", old[0].author)
+        assertEquals("한빛비즈", old[0].publisher)
+        assertEquals("9788994120966", old[0].isbn)
+        assertEquals("https://image.aladin.co.kr/product/4948/14/cover500/8994120963_1.jpg", old[0].coverUrl)
+        assertEquals(BookApi.SOURCE_ALADIN, old[0].source)
+        assertEquals("ko", old[0].language)
+        assertTrue(BookApi.isKoreanCandidate(old[0]))
+
+        // 개정판: 알라딘 내부 K코드라 ISBN-13 이 없고 표지 주소도 cover500 으로 올린다
+        val revised = BookApi.parseAladinSearch(aladinBlockNew)
+        assertEquals(1, revised.size)
+        assertEquals("지적 대화를 위한 넓고 얕은 지식 1", revised[0].title)
+        assertEquals("채사장", revised[0].author)
+        assertEquals("웨일북", revised[0].publisher)
+        assertEquals("", revised[0].isbn)
+        assertEquals("https://image.aladin.co.kr/product/22872/79/cover500/k992636841_3.jpg", revised[0].coverUrl)
+
+        assertTrue(BookApi.parseAladinSearch("").isEmpty())
+        assertTrue(BookApi.parseAladinSearch("""{"totalItems":0}""").isEmpty())
+    }
+
+    @Test
+    fun v104_parseNlSearch_readsNationalLibraryJson_andHandlesAuthError() {
+        val list = BookApi.parseNlSearch(nlJson)
+        assertEquals(1, list.size)
+        val b = list[0]
+        assertEquals("지적 대화를 위한 넓고 얕은 지식 : 현실 세계 편", b.title)
+        assertEquals("채사장", b.author)
+        assertEquals("한빛비즈", b.publisher)
+        assertEquals(376, b.totalPages)
+        assertEquals("9788994120966", b.isbn)
+        assertEquals(listOf("9788994120966"), b.identifiers)
+        assertEquals("힘 있는 지식인이 되기 위한 필수 기초 교양!", b.description)
+        assertEquals("https://image.aladin.co.kr/product/4948/14/cover500/8994120963_1.jpg", b.coverUrl)
+        assertEquals(BookApi.SOURCE_NL, b.source)
+        assertEquals("ko", b.language)
+
+        // 인증키 오류 응답·깨진 JSON 은 빈 목록
+        assertTrue(BookApi.parseNlSearch(nlErrorJson).isEmpty())
+        assertTrue(BookApi.parseNlSearch("not json").isEmpty())
+        assertTrue(BookApi.parseNlSearch("""{"docs":[]}""").isEmpty())
+
+        // 여러 저자 표기(역할 접두·접미) 정리
+        val multi = BookApi.parseNlSearch(
+            """{"docs":[{"TITLE":"나미야 잡화점의 기적","AUTHOR":"지은이: 히가시노 게이고 ;옮긴이: 양윤옥","PUBLISHER":"현대문학","EA_ISBN":"9788972756194","PAGE":"350 p."}]}"""
+        )
+        assertEquals("히가시노 게이고, 양윤옥", multi[0].author)
+        assertEquals(350, multi[0].totalPages)
+    }
+
+    @Test
+    fun v104_nlUrls_includeCertKeyAndQuery() {
+        val isbnUrl = BookApi.nlIsbnUrl(" TEST_NL_KEY ", "9788994120966")
+        assertTrue(isbnUrl.startsWith("https://www.nl.go.kr/seoji/SearchApi.do?"))
+        assertTrue(isbnUrl.contains("cert_key=TEST_NL_KEY"))
+        assertTrue(isbnUrl.contains("result_style=json"))
+        assertTrue(isbnUrl.contains("page_no=1"))
+        assertTrue(isbnUrl.contains("page_size=10"))
+        assertTrue(isbnUrl.contains("isbn=9788994120966"))
+
+        val titleUrl = BookApi.nlSearchUrl("TEST_NL_KEY", "지적 대화", SearchScope.TITLE)
+        assertTrue(titleUrl.contains("cert_key=TEST_NL_KEY"))
+        assertTrue(titleUrl.contains("title="))
+        val authorUrl = BookApi.nlSearchUrl("TEST_NL_KEY", "채사장", SearchScope.AUTHOR)
+        assertTrue(authorUrl.contains("author="))
+    }
+
+    @Test
+    fun v104_lookupByIsbn_withNlKey_queriesNationalLibraryFirst() {
+        val calls = ArrayList<String>()
+        val api = RemoteBookApi(
+            HttpTextFetcher { url ->
+                calls.add(url)
+                when {
+                    url.contains("nl.go.kr/seoji/SearchApi.do") -> nlJson
+                    url.contains("aladin.co.kr") -> aladinBlockOld
+                    url.contains("openlibrary.org") -> openLibraryRomanizedIsbn
+                    else -> """{"totalItems":0}"""
+                }
+            },
+            koreanUi = { false },
+            nlCertKey = { "TEST_NL_KEY" },
+        )
+        val info = api.lookupByIsbn("9788994120966")
+        assertNotNull(info)
+        assertEquals("지적 대화를 위한 넓고 얕은 지식 : 현실 세계 편", info!!.title)
+        assertEquals("채사장", info.author)
+        assertEquals("한빛비즈", info.publisher)
+        assertEquals(376, info.totalPages)
+        assertEquals(BookApi.SOURCE_NL, info.source)
+        assertEquals("9788994120966", info.isbn)
+        assertEquals("인증키가 있으면 국립중앙도서관을 1순위로 한 번만 조회한다", 1, calls.size)
+        assertTrue(calls[0].contains("cert_key=TEST_NL_KEY"))
+        assertTrue(calls[0].contains("isbn=9788994120966"))
+    }
+
+    @Test
+    fun v104_lookupByIsbn_withNlKeyError_fallsBackToAladinHangul() {
+        val calls = ArrayList<String>()
+        val api = RemoteBookApi(
+            HttpTextFetcher { url ->
+                calls.add(url)
+                when {
+                    url.contains("nl.go.kr/seoji/SearchApi.do") -> nlErrorJson
+                    url.contains("aladin.co.kr") -> aladinBlockOld
+                    url.contains("openlibrary.org") -> openLibraryRomanizedIsbn
+                    else -> """{"totalItems":0}"""
+                }
+            },
+            koreanUi = { false },
+            nlCertKey = { "BAD_KEY" },
+        )
+        val info = api.lookupByIsbn("9788994120966")
+        assertNotNull(info)
+        assertTrue(info!!.title.startsWith("지적 대화를 위한 넓고 얕은 지식"))
+        assertEquals("채사장", info.author)
+        assertEquals(BookApi.SOURCE_ALADIN, info.source)
+        assertEquals("오류/빈 결과면 다음 한국어 소스(알라딘)로 넘어간다", 2, calls.size)
+        assertTrue(calls[0].contains("nl.go.kr"))
+        assertTrue(calls[1].contains("aladin.co.kr"))
+    }
+
+    @Test
+    fun v104_search_koreanQuery_filtersRomanizedOpenLibraryResults() {
+        val api = RemoteBookApi(
+            HttpTextFetcher { url ->
+                when {
+                    url.contains("aladin.co.kr") -> "<html></html>"
+                    url.contains("googleapis.com") -> """{"totalItems":0}"""
+                    url.contains("openlibrary.org/search.json") -> openLibraryRomanizedSearch
+                    else -> ""
+                }
+            },
+            koreanUi = { false },
+        )
+        // 한글 검색어에 대해 로마자 Open Library 결과만 있으면 사용자에게 보여 주지 않는다
+        assertTrue(api.search("지적 대화를 위한 넓고 얕은 지식").isEmpty())
+    }
+
+    @Test
+    fun v104_search_koreanQuery_prefersAladinHangulOverOpenLibrary() {
+        val calls = ArrayList<String>()
+        val api = RemoteBookApi(
+            HttpTextFetcher { url ->
+                calls.add(url)
+                when {
+                    url.contains("aladin.co.kr") -> aladinBlockOld
+                    url.contains("openlibrary.org/search.json") -> openLibraryRomanizedSearch
+                    else -> """{"totalItems":0}"""
+                }
+            },
+            koreanUi = { false },
+        )
+        val res = api.search("지적 대화를 위한 넓고 얕은 지식")
+        assertEquals(1, res.size)
+        assertEquals("지적 대화를 위한 넓고 얕은 지식 : 현실 세계 편 (반양장)", res[0].title)
+        assertEquals("채사장", res[0].author)
+        assertEquals("알라딘 한글 결과가 나오면 Google·Open Library 를 부르지 않는다", 1, calls.size)
+        assertTrue(calls[0].contains("aladin.co.kr"))
+    }
+
 }

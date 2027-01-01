@@ -33,7 +33,7 @@
   <div class="card">
     <div class="pill">개인정보처리방침</div>
     <h1>초간단독서기록 개인정보처리방침</h1>
-    <div class="meta">앱 이름: 초간단독서기록 (Simple Reading Log) · 패키지명: com.jootaanim.readinglog · 시행일: 2027년 1월 1일 · 버전 1.0.3</div>
+    <div class="meta">앱 이름: 초간단독서기록 (Simple Reading Log) · 패키지명: com.jootaanim.readinglog · 시행일: 2027년 1월 2일 · 버전 1.0.4</div>
 
     <p>초간단독서기록(이하 “앱”)은 이용자가 입력한 책 정보(제목·저자·페이지·별점·메모·인용구), 독서 타이머 기록, 앱 설정을 <strong>이용자의 기기 내부(SQLite 데이터베이스)에만 영구 저장</strong>하고, 개발자의 서버로 전송하거나 수집하지 않습니다. 회원가입·로그인·구독이 없으며, 앱은 무료로 제공하기 위해 하단에 Google AdMob 배너 광고를 표시합니다. 이 방침은 앱이 어떤 정보를 저장하고, 백업 파일과 광고 서비스가 어떤 정보를 처리하는지 설명합니다.</p>
 
@@ -56,11 +56,11 @@
 
     <h2>4. 카메라 · 표지 사진 · ISBN 검색</h2>
     <p>카메라(CAMERA) 권한은 <strong>책 표지 사진 촬영 및 ISBN 바코드 스캔에만 사용</strong>되며, 다른 목적으로는 접근하지 않습니다. 표지 사진과 바코드 영상에서 글자·ISBN을 읽는 처리는 <strong>기기 안에서만(온디바이스 OCR · Google ML Kit)</strong> 이루어지고, 사진 자체는 외부로 전송되지 않습니다. 앨범에서 고른 사진도 표지로 저장하기 위한 목적으로만 읽습니다.</p>
-    <p><strong>사용자가 표지·ISBN 또는 제목·저자 온라인 검색을 실행할 때 검색어/ISBN만 공개 도서 API(Google Books, Open Library)로 전송됩니다.</strong> 앱은 검색 결과의 제목·저자·출판사·페이지·ISBN·소개를 받아오고, 공식 표지를 선택한 경우에만 해당 표지 이미지 주소로 이미지를 내려받습니다. 검색을 실행하지 않으면 어떤 정보도 외부로 전송하지 않으며, 검색어·ISBN은 도서 정보 조회 목적 외에는 저장·이용되지 않습니다. 전송된 검색어·ISBN은 각 서비스의 개인정보처리방침(<a href="https://policies.google.com/privacy" rel="noopener">Google</a> · <a href="https://openlibrary.org/about/terms" rel="noopener">Open Library</a>)에 따라 처리됩니다. 카메라 권한을 허용하지 않아도 앨범 선택·ISBN 직접 입력으로 모든 기능을 사용할 수 있습니다.</p>
+    <p><strong>사용자가 표지·ISBN 또는 제목·저자 온라인 검색을 실행할 때 검색어/ISBN만 공개 도서 API(Google Books, Open Library, 알라딘, 국립중앙도서관 ISBN 서지정보)로 전송됩니다.</strong> 앱은 검색 결과의 제목·저자·출판사·페이지·ISBN·소개를 받아오고, 공식 표지를 선택한 경우에만 해당 표지 이미지 주소로 이미지를 내려받습니다. 검색을 실행하지 않으면 어떤 정보도 외부로 전송하지 않으며, 검색어·ISBN은 도서 정보 조회 목적 외에는 저장·이용되지 않습니다. 전송된 검색어·ISBN은 각 서비스의 개인정보처리방침(<a href="https://policies.google.com/privacy" rel="noopener">Google</a> · <a href="https://openlibrary.org/about/terms" rel="noopener">Open Library</a> · <a href="https://www.aladin.co.kr/company/policy.aspx" rel="noopener">알라딘</a> · <a href="https://www.nl.go.kr/" rel="noopener">국립중앙도서관</a>)에 따라 처리됩니다. 국립중앙도서관 ISBN 서지정보 OpenAPI는 사용자가 설정(더보기)에서 인증키를 입력한 경우에만 사용하며, 입력한 인증키는 기기 안에만 저장되고 개발자 서버로 전송되지 않습니다. 이 앱에는 어떤 API 키도 소스에 하드코딩되어 있지 않습니다. 카메라 권한을 허용하지 않아도 앨범 선택·ISBN 직접 입력으로 모든 기능을 사용할 수 있습니다.</p>
 
     <h2>5. 권한 목록</h2>
     <table>
-      <tr><th>인터넷 · 네트워크 상태 (INTERNET, ACCESS_NETWORK_STATE)</th><td>Google AdMob 배너 광고 로드 · 사용자가 실행한 표지/ISBN 도서 정보 검색(Google Books, Open Library) 및 공식 표지 이미지 다운로드</td></tr>
+      <tr><th>인터넷 · 네트워크 상태 (INTERNET, ACCESS_NETWORK_STATE)</th><td>Google AdMob 배너 광고 로드 · 사용자가 실행한 표지/ISBN 도서 정보 검색(Google Books, Open Library, 알라딘, 국립중앙도서관) 및 공식 표지 이미지 다운로드</td></tr>
       <tr><th>광고 ID (com.google.android.gms.permission.AD_ID)</th><td>Android 13+ 광고 ID 사용 선언 — AdMob SDK가 광고 게재에 사용</td></tr>
       <tr><th>카메라 (CAMERA)</th><td>책 표지 사진 촬영 및 ISBN 바코드 스캔에만 사용 (온디바이스 처리 · 사진은 기기 내부에만 저장) · 거부해도 앨범 선택·ISBN 직접 입력 가능</td></tr>
     </table>
@@ -76,7 +76,7 @@
     <p>앱은 계정·서버 수집이 없으며, 만 18세 미만 아동의 개인정보를 알면서 수집하지 않습니다.</p>
 
     <h2>9. 방침의 변경</h2>
-    <p>이 방침이 바뀌면 이 페이지에 최신 내용과 시행일을 게시합니다. 중요한 변경이 있으면 앱 업데이트 노트에 함께 알립니다. 2026년 12월 30일 버전 1.0.1에서 광고 전용 무료 서비스에 맞게 방침을 정리해 공개했고, 2027년 1월 1일 버전 1.0.2에서 표지 사진 촬영·ISBN 바코드 스캔과 공개 도서 API 검색에 관한 내용을 추가했고, 같은 날 버전 1.0.3에서 제목·저자 온라인 검색과 한국어판 우선 조회, 앱 공유·개발자 앱 안내 링크를 추가했습니다.</p>
+    <p>이 방침이 바뀌면 이 페이지에 최신 내용과 시행일을 게시합니다. 중요한 변경이 있으면 앱 업데이트 노트에 함께 알립니다. 2026년 12월 30일 버전 1.0.1에서 광고 전용 무료 서비스에 맞게 방침을 정리해 공개했고, 2027년 1월 1일 버전 1.0.2에서 표지 사진 촬영·ISBN 바코드 스캔과 공개 도서 API 검색에 관한 내용을 추가했고, 같은 날 버전 1.0.3에서 제목·저자 온라인 검색과 한국어판 우선 조회, 앱 공유·개발자 앱 안내 링크를 추가했고, 2027년 1월 2일 버전 1.0.4에서 국립중앙도서관 ISBN 서지정보(선택 인증키 입력)와 알라딘 공개 검색을 추가해 로마자 표기 대신 한글 책 정보를 우선 표시하도록 개선했습니다.</p>
 
     <h2>10. 문의</h2>
     <p>개인정보 처리에 관한 문의는 <a href="./contact.html">문의하기 페이지</a> 또는 아래 이메일로 보내 주세요.</p>
@@ -84,7 +84,7 @@
       <li>운영자: psdus</li>
       <li>이메일: <a href="mailto:psdus0331@gmail.com">psdus0331@gmail.com</a></li>
     </ul>
-    <footer>© 2026–2027 초간단독서기록 v1.0.3 · 시행일 2027년 1월 1일</footer>
+    <footer>© 2026–2027 초간단독서기록 v1.0.4 · 시행일 2027년 1월 2일</footer>
   </div>
 </div>
 </body>

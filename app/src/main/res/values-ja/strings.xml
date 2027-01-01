@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">シンプル読書記録</string>
-    <string name="header_tagline">全画面広告・サブスクなし、ワンタップ読了記録と読書タイマー</string>
+    <string name="header_tagline">ワンタップ読了記録と読書タイマー</string>
     <string name="header_info_desc">お問い合わせ・アプリ情報</string>
     <string name="tab_shelf">本棚</string>
     <string name="tab_timer">タイマー</string>
@@ -116,7 +116,7 @@
     <string name="settings_privacy">プライバシーポリシー</string>
     <string name="privacy_policy">プライバシーポリシー</string>
     <string name="settings_version">バージョン</string>
-    <string name="app_version_label">v1.0.3</string>
+    <string name="app_version_label">v1.0.4</string>
     <string name="settings_local_only">本・メモ・読書時間はすべてこの端末にのみ保存されます。ログインもサブスクもありません。表紙・ISBN検索を実行したときだけ、検索語やISBNが公開書籍サービス（Google Books、Open Library）に送信されます。</string>
     <string name="settings_admob_notice">このアプリは Google AdMob の下部バナー広告を表示します。すべての機能は無料で、ログインやサブスクはありません。</string>
     <string name="contact_title">お問い合わせ・アプリ情報</string>
@@ -188,4 +188,15 @@
     <string name="share_app_text">%1$s — 登録不要のシンプルな読書記録アプリ\n%2$s</string>
     <string name="settings_more_apps">開発者の他のアプリを見る</string>
     <string name="settings_more_apps_desc">開発者が作った他のアプリを見てみましょう</string>
+    <string name="isbn_korean_not_found">韓国語の書籍情報が見つかりませんでした。表紙の文字を確認するか、直接入力してください。</string>
+    <string name="settings_section_book_search">書籍検索</string>
+    <string name="settings_nl_key">国立中央図書館 ISBN API キー</string>
+    <string name="settings_nl_key_set">設定済み</string>
+    <string name="settings_nl_key_unset">未設定</string>
+    <string name="settings_nl_key_desc">任意 · 入力したキーはこの端末にのみ保存されます。設定すると韓国語の書籍検索で国立中央図書館の ISBN 書誌情報を先に確認します。</string>
+    <string name="settings_nl_key_dialog_title">国立中央図書館 API キー</string>
+    <string name="settings_nl_key_hint">発行された認証キーを貼り付けてください</string>
+    <string name="settings_nl_key_clear">キーを消去</string>
+    <string name="toast_nl_key_saved">API キーを保存しました</string>
+    <string name="toast_nl_key_cleared">API キーを消去しました</string>
 </resources>

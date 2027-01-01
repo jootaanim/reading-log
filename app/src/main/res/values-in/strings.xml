@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Catatan Baca Sederhana</string>
-    <string name="header_tagline">Tanpa iklan layar penuh atau langganan: selesai 1 ketuk dan pengatur waktu baca</string>
+    <string name="header_tagline">Selesai 1 ketuk dan pengatur waktu baca</string>
     <string name="header_info_desc">Kontak &amp; info aplikasi</string>
     <string name="tab_shelf">Rak Buku</string>
     <string name="tab_timer">Pengatur Waktu</string>
@@ -116,8 +116,8 @@
     <string name="settings_privacy">Kebijakan Privasi</string>
     <string name="privacy_policy">Kebijakan Privasi</string>
     <string name="settings_version">Versi</string>
-    <string name="app_version_label">v1.0.3</string>
-    <string name="settings_local_only">Semua buku, catatan, dan waktu baca hanya tersimpan di perangkat ini. Tanpa login atau langganan. Hanya saat mencari lewat sampul atau ISBN, kata kunci atau ISBN dikirim ke layanan buku publik (Google Books, Open Library).</string>
+    <string name="app_version_label">v1.0.4</string>
+    <string name="settings_local_only">Semua buku, catatan, dan waktu baca hanya tersimpan di perangkat ini. Tanpa login atau langganan. Hanya saat mencari lewat sampul atau ISBN, kata kunci atau ISBN dikirim ke layanan buku publik (Google Books, Open Library, Aladin, National Library of Korea).</string>
     <string name="settings_admob_notice">Aplikasi ini menampilkan banner bawah melalui Google AdMob. Semua fitur gratis — tanpa login atau langganan.</string>
     <string name="contact_title">Kontak · Info aplikasi</string>
     <string name="contact_operator">Operator</string>
@@ -188,4 +188,15 @@
     <string name="share_app_text">%1$s — aplikasi catatan baca sederhana tanpa daftar.\n%2$s</string>
     <string name="settings_more_apps">Lihat aplikasi lain dari pengembang</string>
     <string name="settings_more_apps_desc">Jelajahi aplikasi lain buatan pengembang</string>
+    <string name="isbn_korean_not_found">Info buku berbahasa Korea tidak ditemukan. Periksa teks sampul atau isi secara manual.</string>
+    <string name="settings_section_book_search">Pencarian buku</string>
+    <string name="settings_nl_key">Kunci API ISBN Perpustakaan Nasional Korea</string>
+    <string name="settings_nl_key_set">Terpasang</string>
+    <string name="settings_nl_key_unset">Belum diatur</string>
+    <string name="settings_nl_key_desc">Opsional · Hanya tersimpan di perangkat ini. Jika diatur, pencarian buku Korea memeriksa katalog ISBN Perpustakaan Nasional Korea lebih dulu.</string>
+    <string name="settings_nl_key_dialog_title">Kunci API Perpustakaan Nasional Korea</string>
+    <string name="settings_nl_key_hint">Tempel kunci API Anda</string>
+    <string name="settings_nl_key_clear">Hapus kunci</string>
+    <string name="toast_nl_key_saved">Kunci API disimpan</string>
+    <string name="toast_nl_key_cleared">Kunci API dihapus</string>
 </resources>

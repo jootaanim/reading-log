@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Registro de Leitura Simples</string>
-    <string name="header_tagline">Sem anúncios em tela cheia nem assinatura: conclua com 1 toque e cronômetro de leitura</string>
+    <string name="header_tagline">Conclua com 1 toque e cronômetro de leitura</string>
     <string name="header_info_desc">Contato e informações</string>
     <string name="tab_shelf">Estante</string>
     <string name="tab_timer">Cronômetro</string>
@@ -116,8 +116,8 @@
     <string name="settings_privacy">Política de privacidade</string>
     <string name="privacy_policy">Política de privacidade</string>
     <string name="settings_version">Versão</string>
-    <string name="app_version_label">v1.0.3</string>
-    <string name="settings_local_only">Todos os livros, notas e tempo de leitura ficam apenas neste aparelho. Sem login nem assinatura. Só ao buscar por capa ou ISBN o termo ou ISBN é enviado a serviços públicos de livros (Google Books, Open Library).</string>
+    <string name="app_version_label">v1.0.4</string>
+    <string name="settings_local_only">Todos os livros, notas e tempo de leitura ficam apenas neste aparelho. Sem login nem assinatura. Só ao buscar por capa ou ISBN o termo ou ISBN é enviado a serviços públicos de livros (Google Books, Open Library, Aladin, National Library of Korea).</string>
     <string name="settings_admob_notice">Este app mostra um banner inferior via Google AdMob. Todos os recursos são grátis, sem login nem assinatura.</string>
     <string name="contact_title">Contato · Sobre o app</string>
     <string name="contact_operator">Operador</string>
@@ -188,4 +188,15 @@
     <string name="share_app_text">%1$s — um app simples de registro de leitura sem cadastro.\n%2$s</string>
     <string name="settings_more_apps">Ver outros apps do desenvolvedor</string>
     <string name="settings_more_apps_desc">Veja outros apps feitos pelo desenvolvedor</string>
+    <string name="isbn_korean_not_found">Não encontramos os dados do livro em coreano. Confira o texto da capa ou preencha manualmente.</string>
+    <string name="settings_section_book_search">Busca de livros</string>
+    <string name="settings_nl_key">Chave API de ISBN da Biblioteca Nacional da Coreia</string>
+    <string name="settings_nl_key_set">Configurada</string>
+    <string name="settings_nl_key_unset">Não configurada</string>
+    <string name="settings_nl_key_desc">Opcional · Fica salva só neste aparelho. Se definida, a busca de livros em coreano consulta primeiro o catálogo ISBN da Biblioteca Nacional da Coreia.</string>
+    <string name="settings_nl_key_dialog_title">Chave API da Biblioteca Nacional da Coreia</string>
+    <string name="settings_nl_key_hint">Cole sua chave API</string>
+    <string name="settings_nl_key_clear">Limpar chave</string>
+    <string name="toast_nl_key_saved">Chave API salva</string>
+    <string name="toast_nl_key_cleared">Chave API limpa</string>
 </resources>

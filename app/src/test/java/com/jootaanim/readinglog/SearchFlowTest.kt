@@ -16,6 +16,7 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -446,4 +447,72 @@ class SearchFlowTest {
         idle()
         act.finish()
     }
+
+    // ───────────── v1.0.4 — 로마자 한국 도서 후보 차단 ─────────────
+
+    @Test
+    fun v104_koreanQuery_hidesRomanizedOpenLibraryCandidate_andKeepsHangulFirst() {
+        val act = launch()
+        val dialog = openAddDialog(act)
+        val root = dialog.window!!.decorView
+        val romanized = BookInfo(
+            title = "Chichŏk taehwa rŭl wihan nŏlko",
+            author = "Sa-jang Ch'ae",
+            publisher = "Hanbit Bijŭ",
+            isbn = "9788994120966",
+            source = BookApi.SOURCE_OPENLIBRARY,
+            language = "ko",
+        )
+        val hangul = BookInfo(
+            title = "지적 대화를 위한 넓고 얕은 지식",
+            author = "채사장",
+            publisher = "한빛비즈",
+            isbn = "9788994120966",
+            source = BookApi.SOURCE_ALADIN,
+            language = "ko",
+        )
+        fakeApi.results = listOf(romanized, hangul)
+
+        (find(root, "add_search_query") as EditText).setText("지적 대화를 위한 넓고 얕은 지식")
+        click(root, "add_search_btn")
+        val cand = latestDialog()
+        val candRoot = cand.window!!.decorView
+        assertTrue((find(candRoot, "candidate_status") as TextView).text.toString().contains("검색 결과 1권"))
+        assertEquals("지적 대화를 위한 넓고 얕은 지식", (find(candRoot, "candidate_title_0") as TextView).text.toString())
+        assertNull("로마자 후보 행은 표시하지 않는다", find(candRoot, "candidate_row_1"))
+        cand.dismiss()
+        dialog.dismiss()
+        idle()
+        act.finish()
+    }
+
+    @Test
+    fun v104_koreanQuery_onlyRomanizedResults_showsNoResultsWithoutApplying() {
+        val act = launch()
+        val dialog = openAddDialog(act)
+        val root = dialog.window!!.decorView
+        fakeApi.results = listOf(
+            BookInfo(
+                title = "Chichŏk taehwa rŭl wihan nŏlko",
+                author = "Sa-jang Ch'ae",
+                publisher = "Hanbit Bijŭ",
+                source = BookApi.SOURCE_OPENLIBRARY,
+                language = "ko",
+            )
+        )
+        (find(root, "add_search_query") as EditText).setText("지적 대화를 위한 넓고 얕은 지식")
+        click(root, "add_search_btn")
+        val cand = latestDialog()
+        val candRoot = cand.window!!.decorView
+        assertTrue(
+            (find(candRoot, "candidate_status") as TextView).text.toString().contains("검색 결과가 없어요")
+        )
+        assertNull("로마자 후보가 없다", find(candRoot, "candidate_row_0"))
+        assertEquals("제목칸은 덮어쓰지 않는다", "", (find(root, "add_title") as EditText).text.toString())
+        cand.dismiss()
+        dialog.dismiss()
+        idle()
+        act.finish()
+    }
+
 }

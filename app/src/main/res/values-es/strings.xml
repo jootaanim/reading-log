@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Registro de Lectura Simple</string>
-    <string name="header_tagline">Sin anuncios a pantalla completa ni suscripción: finaliza con 1 toque y cronómetro de lectura</string>
+    <string name="header_tagline">Finaliza con 1 toque y cronómetro de lectura</string>
     <string name="header_info_desc">Contacto e información</string>
     <string name="tab_shelf">Estantería</string>
     <string name="tab_timer">Temporizador</string>
@@ -116,8 +116,8 @@
     <string name="settings_privacy">Política de privacidad</string>
     <string name="privacy_policy">Política de privacidad</string>
     <string name="settings_version">Versión</string>
-    <string name="app_version_label">v1.0.3</string>
-    <string name="settings_local_only">Todos los libros, notas y tiempo de lectura se guardan solo en este dispositivo. Sin inicio de sesión ni suscripción. Solo al buscar por portada o ISBN se envía el término o el ISBN a servicios públicos de libros (Google Books, Open Library).</string>
+    <string name="app_version_label">v1.0.4</string>
+    <string name="settings_local_only">Todos los libros, notas y tiempo de lectura se guardan solo en este dispositivo. Sin inicio de sesión ni suscripción. Solo al buscar por portada o ISBN se envía el término o el ISBN a servicios públicos de libros (Google Books, Open Library, Aladin, National Library of Korea).</string>
     <string name="settings_admob_notice">Esta app muestra un banner inferior mediante Google AdMob. Todas las funciones son gratis, sin inicio de sesión ni suscripción.</string>
     <string name="contact_title">Contacto · Info de la app</string>
     <string name="contact_operator">Operador</string>
@@ -188,4 +188,15 @@
     <string name="share_app_text">%1$s — una app sencilla de registro de lectura sin registro.\n%2$s</string>
     <string name="settings_more_apps">Ver otras apps del desarrollador</string>
     <string name="settings_more_apps_desc">Explora otras apps creadas por el desarrollador</string>
+    <string name="isbn_korean_not_found">No se encontraron datos del libro en coreano. Revisa el texto de la portada o introdúcelos manualmente.</string>
+    <string name="settings_section_book_search">Búsqueda de libros</string>
+    <string name="settings_nl_key">Clave API de ISBN de la Biblioteca Nacional de Corea</string>
+    <string name="settings_nl_key_set">Configurada</string>
+    <string name="settings_nl_key_unset">Sin configurar</string>
+    <string name="settings_nl_key_desc">Opcional · Se guarda solo en este dispositivo. Si la configuras, la búsqueda de libros en coreano consulta primero el catálogo ISBN de la Biblioteca Nacional de Corea.</string>
+    <string name="settings_nl_key_dialog_title">Clave API de la Biblioteca Nacional de Corea</string>
+    <string name="settings_nl_key_hint">Pega tu clave API</string>
+    <string name="settings_nl_key_clear">Borrar clave</string>
+    <string name="toast_nl_key_saved">Clave API guardada</string>
+    <string name="toast_nl_key_cleared">Clave API borrada</string>
 </resources>

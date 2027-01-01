@@ -84,7 +84,10 @@ class MainActivity : AppCompatActivity() {
     internal var activeForm: BookFormFields? = null
     internal var activeCoverEditor: CoverEditor? = null
     /** 공개 도서 API 클라이언트 — 테스트에서는 가짜 구현을 끼워 넣는다. 앱 언어가 한국어면 한국어판을 먼저 찾는다. */
-    internal var bookApiClient: BookApiClient = RemoteBookApi(koreanUi = { isKoreanUi() })
+    internal var bookApiClient: BookApiClient = RemoteBookApi(
+        koreanUi = { isKoreanUi() },
+        nlCertKey = { if (this::settings.isInitialized) settings.nlCertKey else "" },
+    )
     /** 온디바이스 OCR 엔진 — 기본은 ML Kit(한국어+라틴). */
     internal var ocrEngineFactory: () -> OcrEngine = { MlKitOcrEngine() }
     /** 표지 이미지(후보 썸네일·공식 표지) 다운로드 */

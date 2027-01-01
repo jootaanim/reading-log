@@ -45,7 +45,7 @@ class SearchScreenshotTest {
             val env = System.getenv("SCREENSHOT_OUT_DIR")?.takeIf { it.isNotBlank() }?.let { File(it) }
             val candidates = listOfNotNull(
                 env,
-                File("/workspace/downloads/reading-log-v1.0.3-screenshots").takeIf { File("/workspace/downloads").isDirectory },
+                File("/workspace/downloads/reading-log-v1.0.4-screenshots").takeIf { File("/workspace/downloads").isDirectory },
                 File("build/screenshots"),
             )
             for (dir in candidates) if (dir.isDirectory || dir.mkdirs()) return dir

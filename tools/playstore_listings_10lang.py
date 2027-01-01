@@ -22,7 +22,7 @@ def add(locale, language, title, short, full, notes):
 
 
 add("ko-KR", "ko", "초간단독서기록 - 독서노트, 독서기록 어플",
-    "광고·구독 없이 1탭 완독 기록과 독서 타이머. 독서기록 어플·독서노트·독서 기록장을 무료로.",
+    "1탭 완독 기록과 독서 타이머. 독서기록 어플·독서노트·독서 기록장을 무료로.",
     """책을 읽는 중·완독·읽고 싶은 책으로 정리하고, 한 번 누르면 완독이 기록되는 가장 간단한 독서기록 어플 — 초간단독서기록입니다.
 
 로그인도, 회원가입도, 구독도 없습니다. 모든 독서기록은 기기 안에만 안전하게 영구 보관되어 구독 만료로 데이터가 사라지는 일이 없습니다.
@@ -62,7 +62,7 @@ add("ko-KR", "ko", "초간단독서기록 - 독서노트, 독서기록 어플",
 
 ■ 광고와 개인정보
 • 전면광고·구독·자동결제가 없습니다. 하단에 Google AdMob 배너 광고만 표시합니다
-• 모든 기록은 기기 내 SQLite에만 저장됩니다. 표지/ISBN 검색을 실행할 때만 검색어·ISBN이 공개 도서 서비스(Google Books, Open Library)로 전송됩니다
+• 모든 기록은 기기 내 SQLite에만 저장됩니다. 표지/ISBN 검색을 실행할 때만 검색어·ISBN이 공개 도서 서비스(Google Books, Open Library, Aladin, National Library of Korea)로 전송됩니다
 • 개인정보처리방침: {privacy}
 • 문의: psdus0331@gmail.com (운영자 psdus)
 
@@ -70,7 +70,7 @@ add("ko-KR", "ko", "초간단독서기록 - 독서노트, 독서기록 어플",
     "초간단독서기록 v1.0.2 — 책 추가가 쉬워졌어요! 📷 표지 사진을 찍거나 앨범에서 고르면 표지 글자를 읽어 인터넷에서 책 정보(제목·저자·출판사·페이지·ISBN·소개)를 찾아 채워 줍니다. 바코드(ISBN)를 스캔해도 책 정보와 공식 표지를 자동으로 불러옵니다. 서재 카드에 책 표지 사진이 표시됩니다.")
 
 add("en-US", "en", "Simple Reading Log - Book Log",
-    "No ads wall, no subscription: 1-tap finish, timer, notes, stats, free backup.",
+    "1-tap finish, timer, notes, stats, free backup.",
     """Simple Reading Log is the lightest way to keep a reading log on Android: organize books as Reading, Finished, or Want to read, and finish a book with a single tap.
 
 No login, no account, no subscription. Every book, note and reading session is stored only on your device in a local SQLite database, so your records never disappear when a subscription ends.
@@ -110,7 +110,7 @@ No login, no account, no subscription. Every book, note and reading session is s
 
 ■ Ads & privacy
 • No full-screen ads, no subscription, no auto-renewal. Only a bottom Google AdMob banner
-• Everything is stored only on this device. Only when you run a cover or ISBN search is the search term or ISBN sent to public book services (Google Books, Open Library)
+• Everything is stored only on this device. Only when you run a cover or ISBN search is the search term or ISBN sent to public book services (Google Books, Open Library, Aladin, National Library of Korea)
 • Privacy policy: {privacy}
 • Contact: psdus0331@gmail.com (operator psdus)
 
@@ -118,7 +118,7 @@ If you were looking for a simple reading log, reading note or book log app, star
     "Simple Reading Log v1.0.2 — Adding books is now easier! 📷 Take a cover photo or pick one from your album and the app reads the cover text to find the book online (title, author, publisher, pages, ISBN, description). Scan the barcode (ISBN) to load book info and the official cover automatically. Covers now show on your bookshelf.")
 
 add("ja-JP", "ja", "シンプル読書記録 - 読書ノート・管理",
-    "全画面広告・サブスクなし。ワンタップ読了記録、読書タイマー、メモ、統計、無料バックアップ。",
+    "ワンタップ読了記録、読書タイマー、メモ、統計、無料バックアップ。",
     """読書中・読了・読みたい本の3つに整理し、ワンタップで読了を記録できる一番シンプルな読書記録アプリ — シンプル読書記録です。
 
 ログインも会員登録もサブスクもありません。すべての読書記録は端末内のSQLiteデータベースにのみ保存され、サブスク終了でデータが消えることはありません。
@@ -164,7 +164,7 @@ add("ja-JP", "ja", "シンプル読書記録 - 読書ノート・管理",
     "シンプル読書記録 v1.0.2 — 本の追加がもっと簡単に！📷 表紙を撮影またはアルバムから選ぶと、表紙の文字を読んでネット上の書籍情報（書名・著者・出版社・ページ数・ISBN・紹介）を自動入力します。バーコード(ISBN)をスキャンしても書籍情報と公式表紙を自動で読み込みます。本棚に表紙写真が表示されます。")
 
 add("zh-TW", "zh-TW", "簡易閱讀紀錄 - 閱讀記錄與筆記",
-    "無全螢幕廣告、無訂閱。一鍵完讀紀錄、閱讀計時、筆記、統計與免費備份。",
+    "一鍵完讀紀錄、閱讀計時、筆記、統計與免費備份。",
     """簡易閱讀紀錄是記錄閱讀最輕鬆的方式：把書分成閱讀中、已讀完、想讀，按一下就能記錄完讀日期。
 
 不需要登入、帳號或訂閱。所有書籍、筆記與閱讀時間都只儲存在裝置內的 SQLite 資料庫，不會因訂閱到期而消失。
@@ -210,7 +210,7 @@ add("zh-TW", "zh-TW", "簡易閱讀紀錄 - 閱讀記錄與筆記",
     "簡易閱讀紀錄 v1.0.2 — 新增書籍更輕鬆了！📷 拍攝封面或從相簿選擇，應用程式會讀取封面文字並上網尋找書籍資訊（書名、作者、出版社、頁數、ISBN、簡介）自動填入。掃描條碼(ISBN)也能自動載入書籍資訊與官方封面。書櫃卡片會顯示封面照片。")
 
 add("es-ES", "es", "Registro de Lectura Simple",
-    "Sin anuncios a pantalla completa: 1 toque para terminar, cronómetro y backup.",
+    "1 toque para terminar, cronómetro y backup gratis.",
     """Registro de Lectura Simple es la forma más ligera de llevar tu registro de lectura en Android: organiza tus libros en Leyendo, Terminados y Por leer, y termina un libro con un solo toque.
 
 Sin inicio de sesión, sin cuenta y sin suscripción. Todos los libros, notas y sesiones de lectura se guardan solo en tu dispositivo, en una base de datos SQLite local, así que tus registros nunca desaparecen al vencer una suscripción.
@@ -250,13 +250,13 @@ Sin inicio de sesión, sin cuenta y sin suscripción. Todos los libros, notas y 
 
 ■ Anuncios y privacidad
 • Sin anuncios a pantalla completa, suscripción ni renovación automática. Solo un banner de Google AdMob abajo
-• Todo se guarda solo en este dispositivo. Solo al buscar por portada o ISBN se envía el término o el ISBN a servicios públicos de libros (Google Books, Open Library)
+• Todo se guarda solo en este dispositivo. Solo al buscar por portada o ISBN se envía el término o el ISBN a servicios públicos de libros (Google Books, Open Library, Aladin, National Library of Korea)
 • Política de privacidad: {privacy}
 • Contacto: psdus0331@gmail.com (operador psdus)""",
     "Registro de Lectura Simple v1.0.2 — ¡Añadir libros es más fácil! 📷 Toma una foto de la portada o elígela del álbum y la app lee el texto para buscar el libro en internet (título, autor, editorial, páginas, ISBN, sinopsis). Escanea el código (ISBN) para cargar los datos y la portada oficial. Las portadas se muestran en la estantería.")
 
 add("pt-BR", "pt-BR", "Registro de Leitura Simples",
-    "Sem anúncios em tela cheia: 1 toque para concluir, cronômetro e backup grátis.",
+    "1 toque para concluir, cronômetro e backup grátis.",
     """Registro de Leitura Simples é a forma mais leve de manter seu registro de leitura no Android: organize os livros em Lendo, Concluídos e Quero ler, e conclua um livro com um único toque.
 
 Sem login, sem conta e sem assinatura. Todos os livros, notas e sessões de leitura ficam apenas no seu aparelho, em um banco SQLite local — seus registros nunca somem quando uma assinatura expira.
@@ -296,13 +296,13 @@ Sem login, sem conta e sem assinatura. Todos os livros, notas e sessões de leit
 
 ■ Anúncios e privacidade
 • Sem anúncios em tela cheia, assinatura ou renovação automática. Só um banner do Google AdMob na parte inferior
-• Tudo fica só neste aparelho. Só ao buscar por capa ou ISBN o termo ou ISBN é enviado a serviços públicos de livros (Google Books, Open Library)
+• Tudo fica só neste aparelho. Só ao buscar por capa ou ISBN o termo ou ISBN é enviado a serviços públicos de livros (Google Books, Open Library, Aladin, National Library of Korea)
 • Política de privacidade: {privacy}
 • Contato: psdus0331@gmail.com (operador psdus)""",
     "Registro de Leitura Simples v1.0.2 — Adicionar livros ficou mais fácil! 📷 Tire uma foto da capa ou escolha no álbum e o app lê o texto para buscar o livro na internet (título, autor, editora, páginas, ISBN, descrição). Leia o código (ISBN) para carregar os dados e a capa oficial. As capas aparecem no estante.")
 
 add("de-DE", "de", "Einfaches Lesetagebuch",
-    "Keine Vollbildwerbung: 1-Tipp-Fertiglesen, Lesetimer, Statistik, Backup gratis.",
+    "1-Tipp-Fertiglesen, Lesetimer, Statistik, Backup gratis.",
     """Einfaches Lesetagebuch ist der leichteste Weg, ein Lesetagebuch auf Android zu führen: Ordnen Sie Bücher in Am Lesen, Gelesen und Leseliste und markieren Sie ein Buch mit einem Fingertipp als gelesen.
 
 Kein Login, kein Konto, kein Abo. Alle Bücher, Notizen und Lesezeiten werden nur auf dem Gerät in einer lokalen SQLite-Datenbank gespeichert – Ihre Einträge verschwinden nie, wenn ein Abo endet.
@@ -342,13 +342,13 @@ Kein Login, kein Konto, kein Abo. Alle Bücher, Notizen und Lesezeiten werden nu
 
 ■ Werbung & Datenschutz
 • Keine Vollbildwerbung, kein Abo, keine automatische Verlängerung. Nur ein Google-AdMob-Banner unten
-• Alles bleibt nur auf diesem Gerät. Nur bei einer Cover- oder ISBN-Suche werden Suchbegriff oder ISBN an öffentliche Buchdienste (Google Books, Open Library) gesendet
+• Alles bleibt nur auf diesem Gerät. Nur bei einer Cover- oder ISBN-Suche werden Suchbegriff oder ISBN an öffentliche Buchdienste (Google Books, Open Library, Aladin, National Library of Korea) gesendet
 • Datenschutzerklärung: {privacy}
 • Kontakt: psdus0331@gmail.com (Betreiber psdus)""",
     "Einfaches Lesetagebuch v1.0.2 – Bücher hinzufügen war noch nie so einfach! 📷 Cover fotografieren oder aus dem Album wählen und die App liest den Text, um Buchinfos online zu finden (Titel, Autor, Verlag, Seiten, ISBN, Beschreibung). ISBN-Barcode scannen lädt Buchinfos und offizielles Cover automatisch. Cover erscheinen im Bücherregal.")
 
 add("fr-FR", "fr", "Journal de Lecture Simple",
-    "Sans pub plein écran : 1 tap pour finir, minuteur, stats, sauvegarde gratuite.",
+    "1 tap pour finir, minuteur, stats, sauvegarde gratuite.",
     """Journal de Lecture Simple est le moyen le plus léger de tenir un journal de lecture sur Android : classez vos livres en En cours, Terminés et À lire, et terminez un livre d’un seul tap.
 
 Sans compte, sans connexion et sans abonnement. Tous les livres, notes et temps de lecture sont stockés uniquement sur l’appareil, dans une base SQLite locale : vos données ne disparaissent jamais à la fin d’un abonnement.
@@ -388,13 +388,13 @@ Sans compte, sans connexion et sans abonnement. Tous les livres, notes et temps 
 
 ■ Pubs et confidentialité
 • Aucune pub plein écran, aucun abonnement, aucun renouvellement automatique. Seule une bannière Google AdMob en bas
-• Tout reste sur cet appareil. Seule une recherche par couverture ou ISBN envoie le terme ou l’ISBN à des services publics de livres (Google Books, Open Library)
+• Tout reste sur cet appareil. Seule une recherche par couverture ou ISBN envoie le terme ou l’ISBN à des services publics de livres (Google Books, Open Library, Aladin, National Library of Korea)
 • Politique de confidentialité : {privacy}
 • Contact : psdus0331@gmail.com (exploitant psdus)""",
     "Journal de Lecture Simple v1.0.2 — Ajouter un livre devient plus simple ! 📷 Prenez la couverture en photo ou choisissez-la dans l’album : l’app lit le texte et cherche le livre en ligne (titre, auteur, éditeur, pages, ISBN, résumé). Scannez le code-barres (ISBN) pour charger les infos et la couverture officielle. Les couvertures s’affichent dans la bibliothèque.")
 
 add("id-ID", "id", "Catatan Baca Sederhana",
-    "Tanpa iklan layar penuh: 1 ketuk selesai, timer, statistik, cadangan gratis.",
+    "1 ketuk selesai, timer, statistik, cadangan gratis.",
     """Catatan Baca Sederhana adalah cara paling ringan mencatat bacaan di Android: atur buku menjadi Sedang Dibaca, Selesai, dan Ingin Dibaca, lalu tandai selesai dengan satu ketukan.
 
 Tanpa login, akun, atau langganan. Semua buku, catatan, dan waktu baca disimpan hanya di perangkat dalam basis data SQLite lokal, sehingga catatan tidak pernah hilang saat langganan berakhir.
@@ -434,7 +434,7 @@ Tanpa login, akun, atau langganan. Semua buku, catatan, dan waktu baca disimpan 
 
 ■ Iklan & privasi
 • Tanpa iklan layar penuh, langganan, atau perpanjangan otomatis. Hanya banner Google AdMob di bawah
-• Semua tersimpan hanya di perangkat ini. Hanya saat mencari lewat sampul atau ISBN, kata kunci atau ISBN dikirim ke layanan buku publik (Google Books, Open Library)
+• Semua tersimpan hanya di perangkat ini. Hanya saat mencari lewat sampul atau ISBN, kata kunci atau ISBN dikirim ke layanan buku publik (Google Books, Open Library, Aladin, National Library of Korea)
 • Kebijakan Privasi: {privacy}
 • Kontak: psdus0331@gmail.com (operator psdus)""",
     "Catatan Baca Sederhana v1.0.2 — Menambah buku kini lebih mudah! 📷 Ambil foto sampul atau pilih dari album dan aplikasi membaca teksnya untuk mencari buku di internet (judul, penulis, penerbit, halaman, ISBN, sinopsis). Pindai barcode (ISBN) untuk memuat info buku dan sampul resmi otomatis. Sampul tampil di rak buku.")
@@ -480,7 +480,7 @@ Không cần đăng nhập, tài khoản hay đăng ký. Mọi sách, ghi chú v
 
 ■ Quảng cáo & quyền riêng tư
 • Không quảng cáo toàn màn hình, không đăng ký, không tự động gia hạn. Chỉ có biểu ngữ Google AdMob ở dưới cùng
-• Mọi thứ chỉ lưu trên thiết bị này. Chỉ khi tìm bằng ảnh bìa hoặc ISBN, từ khóa hoặc ISBN mới được gửi đến dịch vụ sách công khai (Google Books, Open Library)
+• Mọi thứ chỉ lưu trên thiết bị này. Chỉ khi tìm bằng ảnh bìa hoặc ISBN, từ khóa hoặc ISBN mới được gửi đến dịch vụ sách công khai (Google Books, Open Library, Aladin, National Library of Korea)
 • Chính sách quyền riêng tư: {privacy}
 • Liên hệ: psdus0331@gmail.com (người vận hành psdus)""",
     "Sổ Đọc Sách Đơn Giản v1.0.2 — Thêm sách dễ dàng hơn! 📷 Chụp ảnh bìa hoặc chọn từ thư viện, ứng dụng đọc chữ trên bìa để tìm thông tin sách trên mạng (tên, tác giả, nhà xuất bản, số trang, ISBN, giới thiệu). Quét mã vạch (ISBN) để tự tải thông tin và ảnh bìa chính thức. Ảnh bìa hiện trên giá sách.")

@@ -714,7 +714,12 @@ internal fun MainActivity.showBookCandidatesDialog(
             statusTv.text = getString(R.string.search_failed)
             return
         }
-        val items = results.orEmpty()
+        val items = results.orEmpty().let { list ->
+            // 한글 검색어(표지 OCR 글자 포함)로 찾을 때는 로마자 표기 레코드를 후보에서 걸러 낸다.
+            val koreanQuery = BookApi.containsHangul(queryEt.text?.toString().orEmpty()) ||
+                BookApi.containsHangul(initialQuery)
+            if (koreanQuery) list.filterNot { BookApi.isRomanizedKorean(it) } else list
+        }
         if (items.isEmpty()) {
             statusTv.text = getString(R.string.search_no_results)
             return
@@ -865,6 +870,15 @@ private fun MainActivity.loadThumbnail(url: String, imageView: ImageView, letter
 }
 
 internal fun MainActivity.applyBookCandidate(editor: CoverEditor, form: BookFormFields, info: BookInfo) {
+    if (BookApi.isRomanizedKorean(info)) {
+        // 로마자 표기 한국 도서로는 입력칸을 덮어쓰지 않고 한글 정보를 다시 찾도록 안내한다.
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.cover_search_title)
+            .setMessage(R.string.isbn_korean_not_found)
+            .setPositiveButton(R.string.btn_ok, null)
+            .show()
+        return
+    }
     form.applyInfo(info)
     toast(getString(R.string.toast_book_info_applied))
     if (info.coverUrl.isBlank()) return
@@ -927,7 +941,7 @@ internal fun MainActivity.onIsbnScanned(raw: String) {
             if (info == null) {
                 MaterialAlertDialogBuilder(act)
                     .setTitle(R.string.cover_search_title)
-                    .setMessage(R.string.isbn_not_found)
+                    .setMessage(if (IsbnUtils.isKoreanIsbn(isbn)) R.string.isbn_korean_not_found else R.string.isbn_not_found)
                     .setPositiveButton(R.string.btn_ok, null)
                     .setNeutralButton(R.string.btn_search_title_author) { _, _ ->
                         val q = form.titleEt.text?.toString()?.trim().orEmpty()

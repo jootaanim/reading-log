@@ -27,6 +27,15 @@ val releaseProps = Properties().apply {
 fun signingValue(env: String, key: String): String =
     System.getenv(env)?.takeIf { it.isNotBlank() } ?: releaseProps.getProperty(key).orEmpty()
 
+// 국립중앙도서관 ISBN 서지정보 OpenAPI 인증키 — 비밀 값이므로 저장소에 커밋하지 않는다.
+// gitignore 된 local.properties 의 `nl.cert.key=...` 에서만 읽고, 없으면 빈 문자열이다.
+val localProperties = Properties().apply {
+    val f = rootProject.file("local.properties")
+    if (f.isFile) f.inputStream().use { load(it) }
+}
+val nlCertKey = (localProperties.getProperty("nl.cert.key") ?: "").trim()
+val nlCertKeyLiteral = nlCertKey.replace("\\", "\\\\").replace("\"", "\\\"")
+
 val uploadKeystoreFile = File(signingValue("RELEASE_KEYSTORE_FILE", "KEYSTORE_FILE"))
 val uploadStorePassword = signingValue("RELEASE_KEYSTORE_PASSWORD", "KEYSTORE_PASSWORD")
 val uploadKeyAlias = signingValue("RELEASE_KEY_ALIAS", "KEY_ALIAS")
@@ -42,8 +51,9 @@ android {
         applicationId = "com.jootaanim.readinglog"
         minSdk = 26
         targetSdk = 36
-        versionCode = 4
-        versionName = "1.0.3"
+        versionCode = 5
+        versionName = "1.0.4"
+        buildConfigField("String", "NL_CERT_KEY", "\"$nlCertKeyLiteral\"")
         // Google AdMob 앱 ID (초간단독서기록 / Simple Reading Log, pub-4656291081553950).
         // AndroidManifest.xml 의 com.google.android.gms.ads.APPLICATION_ID 로 들어간다.
         // 디버그 빌드는 아래 debug 블록에서 Google 공식 테스트 앱 ID로 덮어쓴다.

@@ -396,10 +396,24 @@ class SettingsStore(context: Context) {
             prefs.edit().putString(KEY_THEME, value).commit()
         }
 
+    /** 사용자가 더보기 화면에서 직접 입력해 기기에만 저장한 국립중앙도서관 API 인증키(없으면 빈 문자열). */
+    var nlCertKeySaved: String
+        get() = prefs.getString(KEY_NL_CERT_KEY, "")?.trim().orEmpty()
+        set(value) {
+            val clean = value.trim()
+            if (clean.isEmpty()) prefs.edit().remove(KEY_NL_CERT_KEY).commit()
+            else prefs.edit().putString(KEY_NL_CERT_KEY, clean).commit()
+        }
+
+    /** 실제로 쓸 국립중앙도서관 인증키 — 기기에 저장한 값, 없으면 빌드타임 값(local.properties → BuildConfig). */
+    val nlCertKey: String
+        get() = nlCertKeySaved.ifBlank { BuildConfig.NL_CERT_KEY.trim() }
+
     companion object {
         const val PREFS_NAME = "reading_prefs"
         const val KEY_LANGUAGE = "language"
         const val KEY_THEME = "theme"
+        const val KEY_NL_CERT_KEY = "nl_cert_key"
         const val THEME_SYSTEM = "system"
         const val THEME_LIGHT = "light"
         const val THEME_DARK = "dark"

@@ -1,3 +1,23 @@
+# 초간단독서기록 v1.0.4 — 한글 ISBN 로마자 버그 수정 · 국립중앙도서관/알라딘 한글 조회 · 태그라인 정리 (2027-01-02)
+
+- 버전: **`1.0.4` (versionCode 5)** — 무료 + AdMob 배너 광고 전용 (인앱 결제 없음)
+- 패키지명: `com.jootaanim.readinglog`
+- **원인**: 키 없는 Google Books API 가 429(일일 quota 초과)로 실패하면 마지막 폴백 Open Library 가 한국 ISBN(9788994120966 등)에 대해 `Chichŏk taehwa rŭl wihan nŏlko` / `Sa-jang Ch'ae` 같은 **매쿤·라이샤워 로마자 레코드(language=kor)** 를 돌려주고, 기존 `isKoreanCandidate` 가 `language==ko` 만으로 한국어 후보로 인정해 로마자 제목·저자를 입력칸에 덮어썼다.
+- **수정**
+  1. **한글 우선 조회 순서**: 국립중앙도서관 ISBN 서지정보 OpenAPI(`https://www.nl.go.kr/seoji/SearchApi.do`, 더보기에서 인증키 입력 시) → 알라딘 공개 도서 검색 HTML(`https://www.aladin.co.kr/search/wsearchresult.aspx`, 키 불필요) → Google Books(`langRestrict=ko` → 제한 해제) → Open Library(마지막).
+  2. **로마자 차단**: `BookApi.hasRomanizationDiacritics` / `isRomanizedKoreanText` / `isRomanizedKorean` / `candidateRank` 추가. 실제 한글 후보(3)가 로마자 한국 도서(0)보다 항상 위이고, 한국어 질의·한국 ISBN 에서는 로마자 레코드를 결과에서 제외. Open Library 가 한국 ISBN 에 로마자 레코드만 주면 `lookupByIsbn` 은 null 을 돌려주고 UI 는 `한글 책 정보를 찾지 못했어요. 표지 글자를 먼저 확인하거나 직접 입력해 주세요` 안내를 표시(로마자로 덮어쓰지 않음). 후보 다이얼로그도 한글 검색어면 로마자 후보 행을 숨기고, `applyBookCandidate` 도 로마자 레코드는 적용하지 않고 안내한다.
+  3. **국립중앙도서관 ISBN 서지정보 OpenAPI 인증키**: `local.properties`(gitignore)의 `nl.cert.key` → `BuildConfig.NL_CERT_KEY`(기본 빈 문자열) 또는 더보기 화면에서 기기 SharedPreferences(`nl_cert_key`)에 입력·저장/지우기. 어떤 API 키도 소스·커밋에 하드코딩하지 않았다. 응답 JSON(`docs[].TITLE/AUTHOR/PUBLISHER/EA_ISBN/PAGE/TITLE_URL/BOOK_INTRODUCTION`) 파서와 인증 오류(`{"RESULT":"ERROR"}`) 안전 처리 포함.
+  4. **알라딘 공개 검색 파서**: 실제 응답 HTML 블록(`div.browse_list_box`)에서 한글 제목·저자·출판사·표지(`cover200`→`cover500`)·ISBN(가능한 경우)을 파싱. 실시간 확인 결과 HTTP 200, 키 없이 `지적 대화를 위한 넓고 얕은 지식`/`채사장`/`한빛비즈` 확인.
+  5. **표지 OCR 흐름**: OCR 한글 검색어도 같은 우선순위(국립중앙도서관 → 알라딘 → Google → Open Library)로 찾아 로마자 후보가 뜨지 않는다.
+  6. **태그라인 정리**: `전면광고·구독 없이, 1탭 완독 기록과 독서 타이머` → `1탭 완독 기록과 독서 타이머`(10개 언어), `docs/index.html` 제목·hero, `tools/gen_feature.py`, 스토어 짧은 설명에서 광고·구독 선행 문구 제거.
+  7. 문자열 10개 언어 **199키**(`tools/gen_strings.py`, v1.0.4), docs(privacy-policy·contact·index) 버전 1.0.4 및 제공처(알라딘·국립중앙도서관) 고지.
+- **참고**: 카카오 Daum 책 검색 API 는 2027-01-02 신규 이용 중단(403 `NotAuthorizedError`) 확인으로 v1.0.4 에서 사용하지 않는다(코드·문구 제거). 알라딘 OpenAPI·네이버 책 API 도 종료되어 알라딘은 공개 검색 HTML 페이지만 폴백으로 쓴다.
+- 테스트: `BookLookupTest` 에 로마자 판별·랭킹·알라딘 실응답 픽스처·국립중앙도서관 JSON·인증키 우선순위·로마자 차단 10건, `SearchFlowTest` 로마자 후보 숨김 2건, `MoreShareTest` 인증키 입력/지우기 1건 추가 → 총 146건.
+- 검증(라이브): 국립중앙도서관 API 엔드포인트 응답 형식 확인(키 없음 → `{"RESULT":"ERROR","ERR_CODE":"010"}`), 알라딘 공개 검색 200 확인, Google Books 무키 429 확인, Open Library 가 9788994120966 에 로마자 레코드 반환함을 재현. 실제 인증키로 국립중앙도서관 성공 응답은 이 환경에 키가 없어 미검증.
+- 빌드 산출물: `downloads/reading-log-v1.0.4-arm64-debug.apk` (arm64-v8a 전용 임시 빌드 · Google 공식 테스트 광고 ID).
+
+---
+
 # 초간단독서기록 v1.0.3 — 제목·저자 검색 · 한국어판 우선 ISBN 조회 · 앱 공유/개발자 앱 (2027-01-01)
 
 - 버전: **`1.0.3` (versionCode 4)** — 무료 + AdMob 배너 광고 전용 (인앱 결제 없음)

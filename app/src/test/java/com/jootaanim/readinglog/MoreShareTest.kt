@@ -5,7 +5,9 @@ import android.content.Intent
 import android.os.Looper
 import android.view.View
 import android.view.ViewGroup
+import android.widget.EditText
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
 import androidx.test.core.app.ApplicationProvider
 import kotlinx.coroutines.Dispatchers
 import org.junit.After
@@ -20,6 +22,7 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowDialog
 
 /**
  * v1.0.3 — 더보기(설정) 탭의 '앱 공유하기' · '개발자의 다른 앱 보기'.
@@ -131,4 +134,35 @@ class MoreShareTest {
             assertFalse("$tag 빈 문구", c.getString(R.string.settings_more_apps).isBlank())
         }
     }
+
+    @Test
+    fun v104_bookSearchKeyRow_savesAndClearsNlCertKeyOnlyOnDevice() {
+        val act = launchMore()
+        val root = act.window.decorView
+        assertNotNull("도서 검색 키 카드", findTagIn(root, "search_key_card"))
+        assertEquals("설정 안 됨", (findTagIn(root, "row_nl_key_value") as TextView).text.toString())
+
+        findTagIn(root, "row_nl_key")!!.performClick()
+        idle()
+        val dialog = ShadowDialog.getLatestDialog() as AlertDialog
+        val input = findTagIn(dialog.window!!.decorView, "nl_key_input") as EditText
+        input.setText("  TEST_NL_KEY_123  ")
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).performClick()
+        idle()
+        assertEquals("앞뒤 공백을 정리해 기기에만 저장", "TEST_NL_KEY_123", act.settings.nlCertKeySaved)
+        assertEquals("TEST_NL_KEY_123", act.settings.nlCertKey)
+        assertEquals("설정됨", (findTagIn(root, "row_nl_key_value") as TextView).text.toString())
+        val prefs = ctx.getSharedPreferences(SettingsStore.PREFS_NAME, Context.MODE_PRIVATE)
+        assertEquals("TEST_NL_KEY_123", prefs.getString(SettingsStore.KEY_NL_CERT_KEY, ""))
+
+        findTagIn(root, "row_nl_key")!!.performClick()
+        idle()
+        val dialog2 = ShadowDialog.getLatestDialog() as AlertDialog
+        dialog2.getButton(AlertDialog.BUTTON_NEUTRAL).performClick()
+        idle()
+        assertEquals("", act.settings.nlCertKeySaved)
+        assertEquals("설정 안 됨", (findTagIn(root, "row_nl_key_value") as TextView).text.toString())
+        act.finish()
+    }
+
 }

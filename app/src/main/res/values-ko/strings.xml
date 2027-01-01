@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">초간단독서기록</string>
-    <string name="header_tagline">전면광고·구독 없이, 1탭 완독 기록과 독서 타이머</string>
+    <string name="header_tagline">1탭 완독 기록과 독서 타이머</string>
     <string name="header_info_desc">문의하기 · 앱 정보</string>
     <string name="tab_shelf">책장</string>
     <string name="tab_timer">타이머</string>
@@ -116,8 +116,8 @@
     <string name="settings_privacy">개인정보처리방침</string>
     <string name="privacy_policy">개인정보처리방침</string>
     <string name="settings_version">버전</string>
-    <string name="app_version_label">v1.0.3</string>
-    <string name="settings_local_only">모든 책·메모·독서 시간은 이 기기에만 저장돼요. 로그인이나 구독이 없고, 표지·ISBN 검색을 실행할 때만 검색어·ISBN이 공개 도서 정보 서비스(Google Books, Open Library)로 전송돼요.</string>
+    <string name="app_version_label">v1.0.4</string>
+    <string name="settings_local_only">모든 책·메모·독서 시간은 이 기기에만 저장돼요. 로그인이나 구독이 없고, 표지·ISBN 검색을 실행할 때만 검색어·ISBN이 공개 도서 정보 서비스(Google Books, Open Library, Aladin, National Library of Korea)로 전송돼요.</string>
     <string name="settings_admob_notice">이 앱은 Google AdMob 하단 배너 광고를 표시해요. 모든 기능은 무료이며, 로그인이나 구독이 없어요.</string>
     <string name="contact_title">문의하기 · 앱 정보</string>
     <string name="contact_operator">운영자</string>
@@ -188,4 +188,15 @@
     <string name="share_app_text">%1$s — 가입 없이 쓰는 가장 가벼운 독서기록 앱\n%2$s</string>
     <string name="settings_more_apps">개발자의 다른 앱 보기</string>
     <string name="settings_more_apps_desc">개발자가 만든 다른 앱을 둘러보세요</string>
+    <string name="isbn_korean_not_found">한글 책 정보를 찾지 못했어요. 표지 글자를 먼저 확인하거나 직접 입력해 주세요.</string>
+    <string name="settings_section_book_search">도서 검색</string>
+    <string name="settings_nl_key">국립중앙도서관 ISBN API 인증키</string>
+    <string name="settings_nl_key_set">설정됨</string>
+    <string name="settings_nl_key_unset">설정 안 됨</string>
+    <string name="settings_nl_key_desc">선택 사항 · 입력한 인증키는 이 기기에만 저장돼요. 설정하면 한국어 책 조회에서 국립중앙도서관 ISBN 서지정보를 먼저 확인해요.</string>
+    <string name="settings_nl_key_dialog_title">국립중앙도서관 API 인증키</string>
+    <string name="settings_nl_key_hint">발급받은 인증키를 붙여넣으세요</string>
+    <string name="settings_nl_key_clear">인증키 지우기</string>
+    <string name="toast_nl_key_saved">인증키를 저장했어요</string>
+    <string name="toast_nl_key_cleared">인증키를 지웠어요</string>
 </resources>

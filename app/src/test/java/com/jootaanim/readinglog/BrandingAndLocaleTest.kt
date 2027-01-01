@@ -145,6 +145,12 @@ class BrandingAndLocaleTest {
             val c = localized(tag)
             assertEquals("app_name $tag", expectedNames[tag], c.getString(R.string.app_name))
             assertTrue("tagline $tag", c.getString(R.string.header_tagline).isNotBlank())
+            assertFalse(
+                "v1.0.4 — 태그라인에 광고·구독 문구 없음 ($tag)",
+                c.getString(R.string.header_tagline).contains("전면광고") ||
+                    c.getString(R.string.header_tagline).contains("구독 없이") ||
+                    c.getString(R.string.header_tagline).contains("광고·구독"),
+            )
             if (tag != "en") {
                 assertTrue("tagline translated $tag", c.getString(R.string.header_tagline) != en.getString(R.string.header_tagline))
             }
@@ -193,7 +199,7 @@ class BrandingAndLocaleTest {
         val baseKeys = keys(File(res, "values/strings.xml"))
         val untranslated = setOf("privacy_policy_url", "contact_url", "admob_banner_unit_id")
         val translatable = baseKeys - untranslated
-        assertEquals(188, baseKeys.size)
+        assertEquals(199, baseKeys.size)
         for (d in listOf("values-ko", "values-ja", "values-zh-rTW", "values-es", "values-pt-rBR", "values-de", "values-fr", "values-in", "values-vi")) {
             val k = keys(File(res, "$d/strings.xml"))
             assertEquals("$d same keys as default", translatable, k - untranslated)

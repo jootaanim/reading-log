@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">簡易閱讀紀錄</string>
-    <string name="header_tagline">無全螢幕廣告與訂閱，一鍵完讀紀錄與閱讀計時</string>
+    <string name="header_tagline">一鍵完讀紀錄與閱讀計時</string>
     <string name="header_info_desc">聯絡我們・應用資訊</string>
     <string name="tab_shelf">書櫃</string>
     <string name="tab_timer">計時</string>
@@ -116,7 +116,7 @@
     <string name="settings_privacy">隱私權政策</string>
     <string name="privacy_policy">隱私權政策</string>
     <string name="settings_version">版本</string>
-    <string name="app_version_label">v1.0.3</string>
+    <string name="app_version_label">v1.0.4</string>
     <string name="settings_local_only">所有書籍、備註與閱讀時間只儲存在本裝置。不需登入、沒有訂閱。只有執行封面或 ISBN 搜尋時，搜尋字詞或 ISBN 才會傳送到公開書籍服務（Google Books、Open Library）。</string>
     <string name="settings_admob_notice">本應用程式透過 Google AdMob 顯示底部橫幅廣告。所有功能皆免費，無須登入或訂閱。</string>
     <string name="contact_title">聯絡我們・應用資訊</string>
@@ -188,4 +188,15 @@
     <string name="share_app_text">%1$s — 免註冊的簡易閱讀紀錄應用程式\n%2$s</string>
     <string name="settings_more_apps">查看開發者的其他應用程式</string>
     <string name="settings_more_apps_desc">瀏覽開發者的其他作品</string>
+    <string name="isbn_korean_not_found">找不到韓文書籍資訊。請先確認封面文字，或直接輸入。</string>
+    <string name="settings_section_book_search">書籍搜尋</string>
+    <string name="settings_nl_key">國立中央圖書館 ISBN API 金鑰</string>
+    <string name="settings_nl_key_set">已設定</string>
+    <string name="settings_nl_key_unset">未設定</string>
+    <string name="settings_nl_key_desc">選填 · 輸入的金鑰只儲存在本裝置。設定後，韓文書籍查詢會優先查詢國立中央圖書館 ISBN 書目資訊。</string>
+    <string name="settings_nl_key_dialog_title">國立中央圖書館 API 金鑰</string>
+    <string name="settings_nl_key_hint">請貼上取得的 API 金鑰</string>
+    <string name="settings_nl_key_clear">清除金鑰</string>
+    <string name="toast_nl_key_saved">已儲存 API 金鑰</string>
+    <string name="toast_nl_key_cleared">已清除 API 金鑰</string>
 </resources>

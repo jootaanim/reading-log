@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Simple Reading Log</string>
-    <string name="header_tagline">1-tap finish, reading timer · no full-screen ads or subscription</string>
+    <string name="header_tagline">1-tap finish, reading timer</string>
     <string name="header_info_desc">Contact &amp; app info</string>
     <string name="tab_shelf">Bookshelf</string>
     <string name="tab_timer">Timer</string>
@@ -116,8 +116,8 @@
     <string name="settings_privacy">Privacy Policy</string>
     <string name="privacy_policy">Privacy Policy</string>
     <string name="settings_version">Version</string>
-    <string name="app_version_label">v1.0.3</string>
-    <string name="settings_local_only">All books, notes and reading time are stored only on this device. No login or subscription. Only when you run a cover or ISBN search is the search term or ISBN sent to public book services (Google Books, Open Library).</string>
+    <string name="app_version_label">v1.0.4</string>
+    <string name="settings_local_only">All books, notes and reading time are stored only on this device. No login or subscription. Only when you run a cover or ISBN search is the search term or ISBN sent to public book services (Google Books, Open Library, Aladin, National Library of Korea).</string>
     <string name="settings_admob_notice">This app shows a bottom banner ad via Google AdMob. All features are free — no login, no subscription.</string>
     <string name="contact_title">Contact · App info</string>
     <string name="contact_operator">Operator</string>
@@ -188,4 +188,15 @@
     <string name="share_app_text">%1$s — a simple reading log app with no sign-up.\n%2$s</string>
     <string name="settings_more_apps">More apps by the developer</string>
     <string name="settings_more_apps_desc">Browse other apps made by the developer</string>
+    <string name="isbn_korean_not_found">Could not find Korean book details. Please check the text on the cover or enter the details manually.</string>
+    <string name="settings_section_book_search">Book search</string>
+    <string name="settings_nl_key">National Library of Korea ISBN API key</string>
+    <string name="settings_nl_key_set">Set</string>
+    <string name="settings_nl_key_unset">Not set</string>
+    <string name="settings_nl_key_desc">Optional · Stored only on this device. When set, Korean book lookups check the National Library of Korea ISBN catalog first.</string>
+    <string name="settings_nl_key_dialog_title">National Library of Korea API key</string>
+    <string name="settings_nl_key_hint">Paste your API key</string>
+    <string name="settings_nl_key_clear">Clear key</string>
+    <string name="toast_nl_key_saved">API key saved</string>
+    <string name="toast_nl_key_cleared">API key cleared</string>
 </resources>

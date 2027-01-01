@@ -463,7 +463,7 @@ class CoverLookupFlowTest {
         val texts = textsOf(d.window!!.decorView)
         assertTrue(
             "명확한 안내 문구: $texts",
-            texts.any { it.contains("일치하는 책 정보를 찾지 못했어요. 표지 사진 검색이나 직접 입력을 이용해 주세요") }
+            texts.any { it.contains("한글 책 정보를 찾지 못했어요. 표지 글자를 먼저 확인하거나 직접 입력해 주세요") }
         )
         assertEquals("확인", d.getButton(AlertDialog.BUTTON_POSITIVE).text.toString())
         // 입력한 ISBN 은 남아 직접 입력을 이어갈 수 있다
@@ -547,8 +547,8 @@ class CoverLookupFlowTest {
         assertTrue(gradle.contains("com.google.mlkit:text-recognition-korean:16.0.1"))
         assertTrue(gradle.contains("com.google.mlkit:barcode-scanning:17.3.0"))
         assertTrue(gradle.contains("androidx.camera:camera-view:1.4.2"))
-        assertTrue(gradle.contains("versionName = \"1.0.3\""))
-        assertTrue(gradle.contains("versionCode = 4"))
+        assertTrue(gradle.contains("versionName = \"1.0.4\""))
+        assertTrue(gradle.contains("versionCode = 5"))
     }
 
     @Test
@@ -560,7 +560,7 @@ class CoverLookupFlowTest {
         assertTrue("Google Books", privacy.contains("Google Books"))
         assertTrue("Open Library", privacy.contains("Open Library"))
         assertTrue("온디바이스 처리", privacy.contains("기기") && privacy.contains("온디바이스") || privacy.contains("기기 안에서"))
-        assertTrue("버전 1.0.3", privacy.contains("1.0.3"))
+        assertTrue("버전 1.0.4", privacy.contains("1.0.4"))
     }
 
     private fun projectRoot(): File {

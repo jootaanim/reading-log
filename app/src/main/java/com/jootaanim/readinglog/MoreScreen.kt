@@ -93,6 +93,20 @@ internal fun MainActivity.buildMoreScreen(): View {
     )
     column.addView(displayCard)
 
+    // ── 도서 검색 API 인증키(선택) — 입력한 인증키는 기기에만 저장
+    column.addView(sectionTitle(R.string.settings_section_book_search))
+    val searchKeyCard = sectionCard("search_key_card")
+    val keyConfigured = settings.nlCertKey.isNotBlank()
+    searchKeyCard.addView(
+        valueRow(
+            title = getString(R.string.settings_nl_key),
+            value = getString(if (keyConfigured) R.string.settings_nl_key_set else R.string.settings_nl_key_unset),
+            tag = "row_nl_key",
+            valueTag = "row_nl_key_value",
+        ) { showNlKeyDialog() }
+    )
+    column.addView(searchKeyCard)
+
     // ── 공유 · 개발자의 다른 앱
     column.addView(sectionTitle(R.string.settings_section_share))
     val shareCard = sectionCard("share_card")
@@ -161,6 +175,42 @@ internal fun MainActivity.buildMoreScreen(): View {
         LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(8f); leftMargin = dp(4f); rightMargin = dp(4f) }
     )
     return scroll
+}
+
+/** 국립중앙도서관 ISBN 서지정보 OpenAPI 인증키 입력·저장(기기 SharedPreferences에만 저장). */
+internal fun MainActivity.showNlKeyDialog() {
+    val column = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        setPadding(dp(22f), dp(12f), dp(22f), dp(6f))
+        tag = "nl_key_dialog_content"
+    }
+    column.addView(
+        styledText(getString(R.string.settings_nl_key_desc), 12.5f, col(R.color.text_secondary)).apply {
+            setLineSpacing(dp(2f).toFloat(), 1f)
+        }
+    )
+    val input = buildInputField(
+        hint = getString(R.string.settings_nl_key_hint),
+        tag = "nl_key_input",
+        initial = settings.nlCertKeySaved,
+    )
+    input.inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
+    column.addView(input, LinearLayout.LayoutParams(MATCH, dp(46f)).apply { topMargin = dp(10f) })
+    MaterialAlertDialogBuilder(this)
+        .setTitle(R.string.settings_nl_key_dialog_title)
+        .setView(column)
+        .setPositiveButton(R.string.btn_save) { _, _ ->
+            settings.nlCertKeySaved = input.text?.toString().orEmpty()
+            toast(getString(R.string.toast_nl_key_saved))
+            render()
+        }
+        .setNeutralButton(R.string.settings_nl_key_clear) { _, _ ->
+            settings.nlCertKeySaved = ""
+            toast(getString(R.string.toast_nl_key_cleared))
+            render()
+        }
+        .setNegativeButton(R.string.btn_cancel, null)
+        .show()
 }
 
 /** 앱 공유하기 — 시스템 공유 시트(ACTION_SEND, text/plain)로 앱 이름·소개·Play 링크를 보낸다. */
