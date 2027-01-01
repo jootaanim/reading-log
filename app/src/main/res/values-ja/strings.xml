@@ -116,8 +116,8 @@
     <string name="settings_privacy">プライバシーポリシー</string>
     <string name="privacy_policy">プライバシーポリシー</string>
     <string name="settings_version">バージョン</string>
-    <string name="app_version_label">v1.0.1</string>
-    <string name="settings_local_only">本・メモ・読書時間はすべてこの端末にのみ保存されます。ログインもサブスクもなく、サーバーに送る情報はありません。</string>
+    <string name="app_version_label">v1.0.2</string>
+    <string name="settings_local_only">本・メモ・読書時間はすべてこの端末にのみ保存されます。ログインもサブスクもありません。表紙・ISBN検索を実行したときだけ、検索語やISBNが公開書籍サービス（Google Books、Open Library）に送信されます。</string>
     <string name="settings_admob_notice">このアプリは Google AdMob の下部バナー広告を表示します。すべての機能は無料で、ログインやサブスクはありません。</string>
     <string name="contact_title">お問い合わせ・アプリ情報</string>
     <string name="contact_operator">運営者</string>
@@ -131,4 +131,44 @@
     <string name="privacy_policy_url" translatable="false">https://jootaanim.github.io/reading-log/privacy-policy.html</string>
     <string name="contact_url" translatable="false">https://jootaanim.github.io/reading-log/contact.html</string>
     <string name="admob_banner_unit_id" translatable="false">ca-app-pub-4656291081553950/5561194574</string>
+    <string name="field_cover">表紙写真</string>
+    <string name="btn_cover_camera">表紙を撮影</string>
+    <string name="btn_cover_gallery">アルバムから選ぶ</string>
+    <string name="btn_scan_barcode">バーコード(ISBN)スキャン</string>
+    <string name="btn_cover_search">表紙写真から書籍情報を検索</string>
+    <string name="btn_cover_remove">表紙を削除</string>
+    <string name="cover_photo_desc">本の表紙写真</string>
+    <string name="field_publisher">出版社</string>
+    <string name="field_publisher_hint">出版社（任意）</string>
+    <string name="field_isbn">ISBN</string>
+    <string name="field_isbn_hint">ISBN（任意）</string>
+    <string name="field_description">書籍の紹介</string>
+    <string name="cover_searching">表紙の文字を読み取り、書籍情報を検索中…</string>
+    <string name="cover_ocr_empty">表紙から文字を読み取れませんでした。検索語を入力して探してください。</string>
+    <string name="cover_search_title">書籍情報を検索</string>
+    <string name="cover_search_hint">書名や著者で検索</string>
+    <string name="btn_search">検索</string>
+    <string name="search_no_results">検索結果がありません。検索語を変えて再検索するか、直接入力してください。</string>
+    <string name="search_failed">書籍情報を読み込めませんでした。インターネット接続を確認して再試行してください。</string>
+    <string name="search_results_count">検索結果 %1$d件</string>
+    <string name="cover_choice_title">表紙を選ぶ</string>
+    <string name="cover_choice_msg">公式の表紙を使いますか、撮った写真をそのまま使いますか？</string>
+    <string name="btn_use_official_cover">公式表紙を使う</string>
+    <string name="btn_keep_my_photo">自分の写真を使う</string>
+    <string name="toast_book_info_applied">書籍情報を読み込みました</string>
+    <string name="cover_download_failed">公式表紙をダウンロードできませんでした。入力した情報はそのままです。</string>
+    <string name="isbn_not_found">一致する書籍が見つかりませんでした。表紙写真での検索や直接入力をご利用ください</string>
+    <string name="isbn_looking_up">書籍情報を読み込み中…</string>
+    <string name="btn_retry">再試行</string>
+    <string name="btn_manual_input">直接入力</string>
+    <string name="btn_ok">確認</string>
+    <string name="camera_permission_title">カメラの権限が必要です</string>
+    <string name="camera_permission_msg">カメラの権限は表紙の撮影とISBNバーコードのスキャンにのみ使われます。アルバムから写真を選ぶか、設定で権限をオンにできます。</string>
+    <string name="btn_open_settings">設定を開く</string>
+    <string name="scan_title">バーコード(ISBN)スキャン</string>
+    <string name="scan_hint">本の裏表紙にあるISBNバーコードを枠内に写してください</string>
+    <string name="scan_manual_hint">ISBNを直接入力（13桁）</string>
+    <string name="scan_invalid_isbn">ISBNの形式ではありません。数字を確認してください。</string>
+    <string name="cover_save_failed">写真を保存できませんでした。もう一度お試しください。</string>
+    <string name="scan_camera_unavailable">カメラを開けませんでした。ISBNを直接入力してください。</string>
 </resources>

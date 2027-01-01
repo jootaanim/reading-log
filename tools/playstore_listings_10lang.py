@@ -62,12 +62,12 @@ add("ko-KR", "ko", "초간단독서기록 - 독서노트, 독서기록 어플",
 
 ■ 광고와 개인정보
 • 전면광고·구독·자동결제가 없습니다. 하단에 Google AdMob 배너 광고만 표시합니다
-• 모든 기록은 기기 내 SQLite에만 저장되며 서버로 전송하지 않습니다
+• 모든 기록은 기기 내 SQLite에만 저장됩니다. 표지/ISBN 검색을 실행할 때만 검색어·ISBN이 공개 도서 서비스(Google Books, Open Library)로 전송됩니다
 • 개인정보처리방침: {privacy}
 • 문의: psdus0331@gmail.com (운영자 psdus)
 
 독서기록 어플, 독서노트, 독서 기록장을 찾고 있다면 가장 가볍고 빠른 초간단독서기록으로 시작해 보세요.""",
-    "초간단독서기록 v1.0.1 — 1탭 완독 기록, 독서 타이머, 메모·인용구, 월별·연별 통계, 무료 CSV·JSON 백업, 하단 AdMob 배너 광고.")
+    "초간단독서기록 v1.0.2 — 책 추가가 쉬워졌어요! 📷 표지 사진을 찍거나 앨범에서 고르면 표지 글자를 읽어 인터넷에서 책 정보(제목·저자·출판사·페이지·ISBN·소개)를 찾아 채워 줍니다. 바코드(ISBN)를 스캔해도 책 정보와 공식 표지를 자동으로 불러옵니다. 서재 카드에 책 표지 사진이 표시됩니다.")
 
 add("en-US", "en", "Simple Reading Log - Book Log",
     "No ads wall, no subscription: 1-tap finish, timer, notes, stats, free backup.",
@@ -110,12 +110,12 @@ No login, no account, no subscription. Every book, note and reading session is s
 
 ■ Ads & privacy
 • No full-screen ads, no subscription, no auto-renewal. Only a bottom Google AdMob banner
-• Everything is stored only on this device; nothing is sent to a server
+• Everything is stored only on this device. Only when you run a cover or ISBN search is the search term or ISBN sent to public book services (Google Books, Open Library)
 • Privacy policy: {privacy}
 • Contact: psdus0331@gmail.com (operator psdus)
 
 If you were looking for a simple reading log, reading note or book log app, start with Simple Reading Log.""",
-    "Simple Reading Log v1.0.1 — 1-tap finish, reading timer, notes & quotes, monthly/yearly stats, free CSV/JSON backup, bottom AdMob banner ads.")
+    "Simple Reading Log v1.0.2 — Adding books is now easier! 📷 Take a cover photo or pick one from your album and the app reads the cover text to find the book online (title, author, publisher, pages, ISBN, description). Scan the barcode (ISBN) to load book info and the official cover automatically. Covers now show on your bookshelf.")
 
 add("ja-JP", "ja", "シンプル読書記録 - 読書ノート・管理",
     "全画面広告・サブスクなし。ワンタップ読了記録、読書タイマー、メモ、統計、無料バックアップ。",
@@ -158,10 +158,10 @@ add("ja-JP", "ja", "シンプル読書記録 - 読書ノート・管理",
 
 ■ 広告とプライバシー
 • 全画面広告・サブスク・自動更新はありません。下部にGoogle AdMobバナー広告のみ表示します
-• 記録は端末内にのみ保存され、サーバーには送信しません
+• 記録は端末内にのみ保存されます。表紙・ISBN検索を実行したときだけ、検索語・ISBNが公開書籍サービス（Google Books、Open Library）に送信されます
 • プライバシーポリシー: {privacy}
 • お問い合わせ: psdus0331@gmail.com（運営者 psdus）""",
-    "シンプル読書記録 v1.0.1 — ワンタップ読了記録、読書タイマー、メモ・引用、月別・年別統計、無料CSV・JSONバックアップ、下部AdMobバナー広告。")
+    "シンプル読書記録 v1.0.2 — 本の追加がもっと簡単に！📷 表紙を撮影またはアルバムから選ぶと、表紙の文字を読んでネット上の書籍情報（書名・著者・出版社・ページ数・ISBN・紹介）を自動入力します。バーコード(ISBN)をスキャンしても書籍情報と公式表紙を自動で読み込みます。本棚に表紙写真が表示されます。")
 
 add("zh-TW", "zh-TW", "簡易閱讀紀錄 - 閱讀記錄與筆記",
     "無全螢幕廣告、無訂閱。一鍵完讀紀錄、閱讀計時、筆記、統計與免費備份。",
@@ -204,10 +204,10 @@ add("zh-TW", "zh-TW", "簡易閱讀紀錄 - 閱讀記錄與筆記",
 
 ■ 廣告與隱私
 • 沒有全螢幕廣告、訂閱或自動續訂，僅在底部顯示 Google AdMob 橫幅廣告
-• 所有紀錄只儲存在本裝置，不會傳送到伺服器
+• 所有紀錄只儲存在本裝置。只有執行封面或 ISBN 搜尋時，搜尋字詞或 ISBN 才會傳送到公開書籍服務（Google Books、Open Library）
 • 隱私權政策：{privacy}
 • 聯絡我們：psdus0331@gmail.com（營運者 psdus）""",
-    "簡易閱讀紀錄 v1.0.1 — 一鍵完讀紀錄、閱讀計時器、筆記與金句、按月／按年統計、免費 CSV／JSON 備份、底部 AdMob 橫幅廣告。")
+    "簡易閱讀紀錄 v1.0.2 — 新增書籍更輕鬆了！📷 拍攝封面或從相簿選擇，應用程式會讀取封面文字並上網尋找書籍資訊（書名、作者、出版社、頁數、ISBN、簡介）自動填入。掃描條碼(ISBN)也能自動載入書籍資訊與官方封面。書櫃卡片會顯示封面照片。")
 
 add("es-ES", "es", "Registro de Lectura Simple",
     "Sin anuncios a pantalla completa: 1 toque para terminar, cronómetro y backup.",
@@ -250,10 +250,10 @@ Sin inicio de sesión, sin cuenta y sin suscripción. Todos los libros, notas y 
 
 ■ Anuncios y privacidad
 • Sin anuncios a pantalla completa, suscripción ni renovación automática. Solo un banner de Google AdMob abajo
-• Todo se guarda solo en este dispositivo; nada se envía a un servidor
+• Todo se guarda solo en este dispositivo. Solo al buscar por portada o ISBN se envía el término o el ISBN a servicios públicos de libros (Google Books, Open Library)
 • Política de privacidad: {privacy}
 • Contacto: psdus0331@gmail.com (operador psdus)""",
-    "Registro de Lectura Simple v1.0.1: fin en 1 toque, temporizador, notas y citas, estadísticas mensuales/anuales, copia CSV/JSON gratis y banner de AdMob abajo.")
+    "Registro de Lectura Simple v1.0.2 — ¡Añadir libros es más fácil! 📷 Toma una foto de la portada o elígela del álbum y la app lee el texto para buscar el libro en internet (título, autor, editorial, páginas, ISBN, sinopsis). Escanea el código (ISBN) para cargar los datos y la portada oficial. Las portadas se muestran en la estantería.")
 
 add("pt-BR", "pt-BR", "Registro de Leitura Simples",
     "Sem anúncios em tela cheia: 1 toque para concluir, cronômetro e backup grátis.",
@@ -296,10 +296,10 @@ Sem login, sem conta e sem assinatura. Todos os livros, notas e sessões de leit
 
 ■ Anúncios e privacidade
 • Sem anúncios em tela cheia, assinatura ou renovação automática. Só um banner do Google AdMob na parte inferior
-• Tudo fica só neste aparelho; nada é enviado a servidores
+• Tudo fica só neste aparelho. Só ao buscar por capa ou ISBN o termo ou ISBN é enviado a serviços públicos de livros (Google Books, Open Library)
 • Política de privacidade: {privacy}
 • Contato: psdus0331@gmail.com (operador psdus)""",
-    "Registro de Leitura Simples v1.0.1 — conclusão em 1 toque, cronômetro, notas e citações, estatísticas mensais/anuais, backup CSV/JSON grátis e banner do AdMob na parte inferior.")
+    "Registro de Leitura Simples v1.0.2 — Adicionar livros ficou mais fácil! 📷 Tire uma foto da capa ou escolha no álbum e o app lê o texto para buscar o livro na internet (título, autor, editora, páginas, ISBN, descrição). Leia o código (ISBN) para carregar os dados e a capa oficial. As capas aparecem no estante.")
 
 add("de-DE", "de", "Einfaches Lesetagebuch",
     "Keine Vollbildwerbung: 1-Tipp-Fertiglesen, Lesetimer, Statistik, Backup gratis.",
@@ -342,10 +342,10 @@ Kein Login, kein Konto, kein Abo. Alle Bücher, Notizen und Lesezeiten werden nu
 
 ■ Werbung & Datenschutz
 • Keine Vollbildwerbung, kein Abo, keine automatische Verlängerung. Nur ein Google-AdMob-Banner unten
-• Alles bleibt nur auf diesem Gerät; nichts wird an einen Server gesendet
+• Alles bleibt nur auf diesem Gerät. Nur bei einer Cover- oder ISBN-Suche werden Suchbegriff oder ISBN an öffentliche Buchdienste (Google Books, Open Library) gesendet
 • Datenschutzerklärung: {privacy}
 • Kontakt: psdus0331@gmail.com (Betreiber psdus)""",
-    "Einfaches Lesetagebuch v1.0.1 – 1-Tipp-Fertiglesen, Lesetimer, Notizen & Zitate, Monats-/Jahresstatistik, kostenloses CSV-/JSON-Backup, AdMob-Banner unten.")
+    "Einfaches Lesetagebuch v1.0.2 – Bücher hinzufügen war noch nie so einfach! 📷 Cover fotografieren oder aus dem Album wählen und die App liest den Text, um Buchinfos online zu finden (Titel, Autor, Verlag, Seiten, ISBN, Beschreibung). ISBN-Barcode scannen lädt Buchinfos und offizielles Cover automatisch. Cover erscheinen im Bücherregal.")
 
 add("fr-FR", "fr", "Journal de Lecture Simple",
     "Sans pub plein écran : 1 tap pour finir, minuteur, stats, sauvegarde gratuite.",
@@ -388,10 +388,10 @@ Sans compte, sans connexion et sans abonnement. Tous les livres, notes et temps 
 
 ■ Pubs et confidentialité
 • Aucune pub plein écran, aucun abonnement, aucun renouvellement automatique. Seule une bannière Google AdMob en bas
-• Tout reste sur cet appareil ; rien n’est envoyé à un serveur
+• Tout reste sur cet appareil. Seule une recherche par couverture ou ISBN envoie le terme ou l’ISBN à des services publics de livres (Google Books, Open Library)
 • Politique de confidentialité : {privacy}
 • Contact : psdus0331@gmail.com (exploitant psdus)""",
-    "Journal de Lecture Simple v1.0.1 — fin en 1 tap, minuteur, notes et citations, statistiques mensuelles/annuelles, sauvegarde CSV/JSON gratuite, bannière AdMob en bas.")
+    "Journal de Lecture Simple v1.0.2 — Ajouter un livre devient plus simple ! 📷 Prenez la couverture en photo ou choisissez-la dans l’album : l’app lit le texte et cherche le livre en ligne (titre, auteur, éditeur, pages, ISBN, résumé). Scannez le code-barres (ISBN) pour charger les infos et la couverture officielle. Les couvertures s’affichent dans la bibliothèque.")
 
 add("id-ID", "id", "Catatan Baca Sederhana",
     "Tanpa iklan layar penuh: 1 ketuk selesai, timer, statistik, cadangan gratis.",
@@ -434,10 +434,10 @@ Tanpa login, akun, atau langganan. Semua buku, catatan, dan waktu baca disimpan 
 
 ■ Iklan & privasi
 • Tanpa iklan layar penuh, langganan, atau perpanjangan otomatis. Hanya banner Google AdMob di bawah
-• Semua tersimpan hanya di perangkat ini; tidak ada yang dikirim ke server
+• Semua tersimpan hanya di perangkat ini. Hanya saat mencari lewat sampul atau ISBN, kata kunci atau ISBN dikirim ke layanan buku publik (Google Books, Open Library)
 • Kebijakan Privasi: {privacy}
 • Kontak: psdus0331@gmail.com (operator psdus)""",
-    "Catatan Baca Sederhana v1.0.1 — selesai 1 ketuk, pengatur waktu baca, catatan & kutipan, statistik bulanan/tahunan, cadangan CSV/JSON gratis, banner AdMob di bawah.")
+    "Catatan Baca Sederhana v1.0.2 — Menambah buku kini lebih mudah! 📷 Ambil foto sampul atau pilih dari album dan aplikasi membaca teksnya untuk mencari buku di internet (judul, penulis, penerbit, halaman, ISBN, sinopsis). Pindai barcode (ISBN) untuk memuat info buku dan sampul resmi otomatis. Sampul tampil di rak buku.")
 
 add("vi-VN", "vi", "Sổ Đọc Sách Đơn Giản",
     "Xong 1 chạm, đồng hồ đọc, ghi chú, thống kê, sao lưu miễn phí.",
@@ -480,10 +480,10 @@ Không cần đăng nhập, tài khoản hay đăng ký. Mọi sách, ghi chú v
 
 ■ Quảng cáo & quyền riêng tư
 • Không quảng cáo toàn màn hình, không đăng ký, không tự động gia hạn. Chỉ có biểu ngữ Google AdMob ở dưới cùng
-• Mọi thứ chỉ lưu trên thiết bị này; không gửi gì lên máy chủ
+• Mọi thứ chỉ lưu trên thiết bị này. Chỉ khi tìm bằng ảnh bìa hoặc ISBN, từ khóa hoặc ISBN mới được gửi đến dịch vụ sách công khai (Google Books, Open Library)
 • Chính sách quyền riêng tư: {privacy}
 • Liên hệ: psdus0331@gmail.com (người vận hành psdus)""",
-    "Sổ Đọc Sách Đơn Giản v1.0.1 — đánh dấu xong 1 chạm, đồng hồ đọc, ghi chú & trích dẫn, thống kê tháng/năm, sao lưu CSV/JSON miễn phí, biểu ngữ AdMob ở dưới.")
+    "Sổ Đọc Sách Đơn Giản v1.0.2 — Thêm sách dễ dàng hơn! 📷 Chụp ảnh bìa hoặc chọn từ thư viện, ứng dụng đọc chữ trên bìa để tìm thông tin sách trên mạng (tên, tác giả, nhà xuất bản, số trang, ISBN, giới thiệu). Quét mã vạch (ISBN) để tự tải thông tin và ảnh bìa chính thức. Ảnh bìa hiện trên giá sách.")
 
 
 def main():
@@ -507,9 +507,9 @@ def main():
     doc = {
         "app": "초간단독서기록 (Simple Reading Log)",
         "package": "com.jootaanim.readinglog",
-        "version_name": "1.0.1",
-        "version_code": 2,
-        "generated_on": "2026-12-30",
+        "version_name": "1.0.2",
+        "version_code": 3,
+        "generated_on": "2027-01-01",
         "primary_language": "ko-KR",
         "privacy_policy_url": PRIVACY,
         "contact_page_url": CONTACT,
@@ -521,8 +521,8 @@ def main():
     with open(os.path.join(OUT_DIR, "playstore_listings_10lang.json"), "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, indent=2)
 
-    md = ["# 초간단독서기록 v1.0.1 — Play Store 등록 문구 (10개 언어)", ""]
-    md.append("- 패키지명: `com.jootaanim.readinglog` · 버전 `1.0.1` (versionCode 2)")
+    md = ["# 초간단독서기록 v1.0.2 — Play Store 등록 문구 (10개 언어)", ""]
+    md.append("- 패키지명: `com.jootaanim.readinglog` · 버전 `1.0.2` (versionCode 3)")
     md.append(f"- 개인정보처리방침: {PRIVACY}")
     md.append(f"- 문의 페이지: {CONTACT}")
     md.append("- 문의: psdus0331@gmail.com")

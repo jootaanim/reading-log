@@ -1,0 +1,491 @@
+package com.jootaanim.readinglog
+
+import android.content.ContentValues
+import android.content.Context
+import android.database.sqlite.SQLiteDatabase
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Color
+import androidx.test.core.app.ApplicationProvider
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.io.ByteArrayOutputStream
+import java.io.File
+import java.io.IOException
+
+/**
+ * v1.0.2 — ISBN 검증/정규화, Google Books·Open Library JSON 파싱, OCR 검색어 추출, 표지 저장소, DB 마이그레이션.
+ */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class BookLookupTest {
+
+    private val ctx: Context get() = ApplicationProvider.getApplicationContext()
+
+    @Before
+    fun setUp() {
+        ctx.deleteDatabase(ReadingDatabase.DB_NAME)
+        CoverStore.deleteAll(ctx)
+    }
+
+    @After
+    fun tearDown() {
+        ctx.deleteDatabase(ReadingDatabase.DB_NAME)
+    }
+
+    // ───────────── ISBN ─────────────
+
+    @Test
+    fun isbn_validateNormalize_andConvert10to13() {
+        assertTrue(IsbnUtils.isValidIsbn13("9791162540640"))
+        assertTrue(IsbnUtils.isValidIsbn13("978-89-349-7246-4"))
+        assertFalse("체크섬 틀림", IsbnUtils.isValidIsbn13("9791162540641"))
+        assertFalse("ISBN 이 아닌 EAN-13(880…)", IsbnUtils.isValidIsbn13("8801234567890"))
+        assertFalse(IsbnUtils.isValidIsbn13("12345"))
+
+        assertTrue(IsbnUtils.isValidIsbn10("0062316095"))
+        assertTrue(IsbnUtils.isValidIsbn10("0-306-40615-2"))
+        assertFalse(IsbnUtils.isValidIsbn10("0062316096"))
+        assertEquals("9780062316097", IsbnUtils.toIsbn13("0062316095"))
+        assertEquals("9788934972464", IsbnUtils.toIsbn13("978-89-349-7246-4"))
+        assertNull(IsbnUtils.toIsbn13("not an isbn"))
+
+        assertEquals("9788934972464", IsbnUtils.normalize("978-89-349-7246-4 "))
+    }
+
+    @Test
+    fun isbn_extractFromBarcodeAndText() {
+        assertEquals("9788934972464", IsbnUtils.extract("9788934972464"))
+        assertEquals("9788934972464", IsbnUtils.extract("ISBN 978-89-349-7246-4"))
+        assertEquals("9780062316097", IsbnUtils.extract("ISBN 0-06-231609-5 published"))
+        assertEquals("9788934972464", IsbnUtils.extract("정가 18,000원 / ISBN:978-89-349-7246-4 / 김영사"))
+        assertNull(IsbnUtils.extract("8801234567890"))
+        assertNull(IsbnUtils.extract("1234567890123"))
+        assertNull(IsbnUtils.extract(""))
+    }
+
+    // ───────────── Google Books / Open Library 파싱 ─────────────
+
+    private val googleKorean = """
+        {"kind":"books#volumes","totalItems":1,"items":[{"id":"abc","volumeInfo":{
+          "title":"아주 작은 습관의 힘","authors":["제임스 클리어"],"publisher":"비즈니스북스",
+          "pageCount":360,"description":"작은 습관이 만드는 큰 변화",
+          "industryIdentifiers":[{"type":"ISBN_13","identifier":"9791162540640"},{"type":"ISBN_10","identifier":"1162540640"}],
+          "imageLinks":{"thumbnail":"http://books.google.com/books/content?id=abc&printsec=frontcover&img=1&zoom=1"}
+        }}]}
+    """.trimIndent()
+
+    private val googleEnglish = """
+        {"items":[{"volumeInfo":{"title":"Sapiens","authors":["Yuval Noah Harari"],"publisher":"Harper",
+          "pageCount":512,"industryIdentifiers":[{"type":"ISBN_10","identifier":"0062316095"}],
+          "imageLinks":{"smallThumbnail":"http://example.com/s.jpg"}}}]}
+    """.trimIndent()
+
+    @Test
+    fun parseGoogleVolumes_readsKoreanAndEnglishBooks() {
+        val ko = BookApi.parseGoogleVolumes(googleKorean)
+        assertEquals(1, ko.size)
+        assertEquals("아주 작은 습관의 힘", ko[0].title)
+        assertEquals("제임스 클리어", ko[0].author)
+        assertEquals("비즈니스북스", ko[0].publisher)
+        assertEquals(360, ko[0].totalPages)
+        assertEquals("9791162540640", ko[0].isbn)
+        assertEquals("작은 습관이 만드는 큰 변화", ko[0].description)
+        assertTrue("http 표지 주소는 https 로 바뀐다", ko[0].coverUrl.startsWith("https://books.google.com/"))
+        assertEquals(BookApi.SOURCE_GOOGLE, ko[0].source)
+
+        val en = BookApi.parseGoogleVolumes(googleEnglish)
+        assertEquals("Sapiens", en[0].title)
+        assertEquals("Yuval Noah Harari", en[0].author)
+        assertEquals(512, en[0].totalPages)
+        assertEquals("ISBN-10 도 ISBN-13 으로", "9780062316097", en[0].isbn)
+        assertTrue(en[0].coverUrl.startsWith("https://example.com/s.jpg"))
+    }
+
+    @Test
+    fun parseGoogleVolumes_toleratesMissingFieldsAndBrokenJson() {
+        val minimal = BookApi.parseGoogleVolumes("""{"items":[{"volumeInfo":{"title":"제목만"}},{"volumeInfo":{}},{}]}""")
+        assertEquals(1, minimal.size)
+        assertEquals("제목만", minimal[0].title)
+        assertEquals("", minimal[0].author)
+        assertEquals("", minimal[0].publisher)
+        assertEquals(0, minimal[0].totalPages)
+        assertEquals("", minimal[0].isbn)
+        assertEquals("", minimal[0].coverUrl)
+        assertEquals("", minimal[0].description)
+
+        assertTrue(BookApi.parseGoogleVolumes("not json").isEmpty())
+        assertTrue(BookApi.parseGoogleVolumes("""{"totalItems":0}""").isEmpty())
+    }
+
+    private val openLibrarySearch = """
+        {"numFound":1,"docs":[{"title":"사피엔스","author_name":["유발 하라리"],"publisher":["김영사"],
+          "number_of_pages_median":636,"isbn":["9788934972464","8934972467"],"cover_i":12345}]}
+    """.trimIndent()
+
+    @Test
+    fun parseOpenLibrarySearch_readsDocs() {
+        val list = BookApi.parseOpenLibrarySearch(openLibrarySearch)
+        assertEquals(1, list.size)
+        assertEquals("사피엔스", list[0].title)
+        assertEquals("유발 하라리", list[0].author)
+        assertEquals("김영사", list[0].publisher)
+        assertEquals(636, list[0].totalPages)
+        assertEquals("9788934972464", list[0].isbn)
+        assertEquals("https://covers.openlibrary.org/b/id/12345-M.jpg", list[0].coverUrl)
+        assertEquals(BookApi.SOURCE_OPENLIBRARY, list[0].source)
+
+        // 표지 id 가 없으면 ISBN 표지 주소로 대체
+        val noCover = BookApi.parseOpenLibrarySearch("""{"docs":[{"title":"제목","isbn":["9788934972464"]}]}""")
+        assertEquals("https://covers.openlibrary.org/b/isbn/9788934972464-L.jpg", noCover[0].coverUrl)
+        assertEquals("", noCover[0].author)
+        assertEquals(0, noCover[0].totalPages)
+
+        assertTrue(BookApi.parseOpenLibrarySearch("oops").isEmpty())
+        assertTrue(BookApi.parseOpenLibrarySearch("""{"numFound":0,"docs":[]}""").isEmpty())
+    }
+
+    private val openLibraryIsbn = """
+        {"ISBN:9788934972464":{"title":"사피엔스","authors":[{"name":"유발 하라리"}],
+          "publishers":[{"name":"김영사"}],"number_of_pages":636,
+          "cover":{"small":"https://covers.openlibrary.org/b/id/1-S.jpg","large":"https://covers.openlibrary.org/b/id/1-L.jpg"}}}
+    """.trimIndent()
+
+    @Test
+    fun parseOpenLibraryIsbn_readsBookAndFallsBackToCoverUrl() {
+        val info = BookApi.parseOpenLibraryIsbn(openLibraryIsbn, "9788934972464")
+        assertNotNull(info)
+        assertEquals("사피엔스", info!!.title)
+        assertEquals("유발 하라리", info.author)
+        assertEquals("김영사", info.publisher)
+        assertEquals(636, info.totalPages)
+        assertEquals("https://covers.openlibrary.org/b/id/1-L.jpg", info.coverUrl)
+        assertEquals("9788934972464", info.isbn)
+
+        val noCover = BookApi.parseOpenLibraryIsbn(
+            """{"ISBN:9788934972464":{"title":"제목만"}}""", "9788934972464"
+        )
+        assertEquals("https://covers.openlibrary.org/b/isbn/9788934972464-L.jpg", noCover!!.coverUrl)
+        assertEquals("", noCover.author)
+
+        assertNull("다른 ISBN 키", BookApi.parseOpenLibraryIsbn(openLibraryIsbn, "9780000000002"))
+        assertNull(BookApi.parseOpenLibraryIsbn("{}", "9788934972464"))
+        assertNull(BookApi.parseOpenLibraryIsbn("broken", "9788934972464"))
+    }
+
+    // ───────────── 검색 순서(Google → Open Library 폴백) ─────────────
+
+    @Test
+    fun search_usesGoogleFirst_andFallsBackToOpenLibrary() {
+        val calls = ArrayList<String>()
+        val api = RemoteBookApi(
+            HttpTextFetcher { url ->
+                calls.add(url)
+                when {
+                    url.contains("googleapis.com") -> googleKorean
+                    else -> openLibrarySearch
+                }
+            }
+        )
+        val res = api.search("아주 작은 습관의 힘")
+        assertEquals(1, res.size)
+        assertEquals("아주 작은 습관의 힘", res[0].title)
+        assertEquals(1, calls.size)
+        assertTrue(calls[0].contains("googleapis.com/books/v1/volumes"))
+        assertTrue(calls[0].contains("maxResults=8"))
+
+        val fallbackCalls = ArrayList<String>()
+        val fallback = RemoteBookApi(
+            HttpTextFetcher { url ->
+                fallbackCalls.add(url)
+                if (url.contains("googleapis.com")) """{"totalItems":0}""" else openLibrarySearch
+            }
+        )
+        val fb = fallback.search("사피엔스")
+        assertEquals("사피엔스", fb.single().title)
+        assertEquals(2, fallbackCalls.size)
+        assertTrue(fallbackCalls[1].contains("openlibrary.org/search.json"))
+        assertTrue(fallbackCalls[1].contains("limit=5"))
+    }
+
+    @Test
+    fun search_survivesGoogleError_andReportsNetworkFailureWhenBothFail() {
+        val api = RemoteBookApi(
+            HttpTextFetcher { url -> if (url.contains("googleapis.com")) throw IOException("offline") else openLibrarySearch }
+        )
+        assertEquals("사피엔스", api.search("사피엔스").single().title)
+
+        val bothFail = RemoteBookApi(HttpTextFetcher { throw IOException("offline") })
+        var threw = false
+        try {
+            bothFail.search("사피엔스")
+        } catch (_: IOException) {
+            threw = true
+        }
+        assertTrue("둘 다 실패하면 IOException", threw)
+
+        val emptyBoth = RemoteBookApi(HttpTextFetcher { """{"totalItems":0}""" })
+        assertEquals(emptyList<BookInfo>(), emptyBoth.search("없는 책"))
+        assertEquals(emptyList<BookInfo>(), emptyBoth.search("   "))
+    }
+
+    @Test
+    fun lookupByIsbn_googleThenOpenLibrary_andErrors() {
+        val googleCalls = ArrayList<String>()
+        val googleApi = RemoteBookApi(
+            HttpTextFetcher { url ->
+                googleCalls.add(url)
+                googleKorean
+            }
+        )
+        val g = googleApi.lookupByIsbn("979-11-6254-064-0")
+        assertNotNull(g)
+        assertEquals("아주 작은 습관의 힘", g!!.title)
+        assertEquals("9791162540640", g.isbn)
+        assertTrue(googleCalls.single().contains("q=isbn:9791162540640"))
+
+        val olCalls = ArrayList<String>()
+        val olApi = RemoteBookApi(
+            HttpTextFetcher { url ->
+                olCalls.add(url)
+                if (url.contains("googleapis.com")) """{"totalItems":0}""" else openLibraryIsbn
+            }
+        )
+        val o = olApi.lookupByIsbn("9788934972464")
+        assertEquals("사피엔스", o!!.title)
+        assertEquals(636, o.totalPages)
+        assertEquals(2, olCalls.size)
+        assertTrue(olCalls[1].contains("bibkeys=ISBN:9788934972464"))
+
+        val none = RemoteBookApi(HttpTextFetcher { """{"totalItems":0}""" })
+        assertNull(none.lookupByIsbn("9788934972464"))
+        assertNull("ISBN 이 아니면 조회하지 않는다", none.lookupByIsbn("12345"))
+
+        val offline = RemoteBookApi(HttpTextFetcher { throw IOException("offline") })
+        var threw = false
+        try {
+            offline.lookupByIsbn("9788934972464")
+        } catch (_: IOException) {
+            threw = true
+        }
+        assertTrue("둘 다 네트워크 실패면 IOException", threw)
+    }
+
+    // ───────────── OCR 검색어 추출 ─────────────
+
+    @Test
+    fun ocrQueryExtractor_prefersLargerText_andDropsPriceAndIsbnLines() {
+        val lines = listOf(
+            OcrLine("정가 18,000원", 20f, top = 400),
+            OcrLine("아주 작은", 120f, top = 10, left = 20),
+            OcrLine("습관의 힘", 118f, top = 60, left = 20),
+            OcrLine("ISBN 979-11-6254-064-0", 18f, top = 450),
+            OcrLine("제임스 클리어", 42f, top = 200),
+            OcrLine("www.businessbooks.co.kr", 14f, top = 500),
+            OcrLine("9781162540640", 16f, top = 470),
+            OcrLine("  ", 100f),
+        )
+        val q = OcrQueryExtractor.extract(lines)
+        assertEquals("아주 작은 습관의 힘 제임스 클리어", q)
+        assertFalse(q.contains("정가"))
+        assertFalse(q.contains("ISBN"))
+        assertFalse(q.contains("www."))
+
+        assertEquals("", OcrQueryExtractor.extract(emptyList()))
+        assertEquals("", OcrQueryExtractor.extract(listOf(OcrLine("15,000", 80f), OcrLine("₩", 90f))))
+        assertEquals("첫줄만", OcrQueryExtractor.extract(listOf(OcrLine("첫줄만", 50f), OcrLine("둘째줄", 40f)), maxLines = 1))
+    }
+
+    @Test
+    fun ocrQueryExtractor_dedupesAndLimitsLength() {
+        val lines = listOf(
+            OcrLine("해리 포터", 90f, top = 0),
+            OcrLine("해리  포터", 88f, top = 5),
+            OcrLine("마법사의 돌", 60f, top = 50),
+        )
+        val q = OcrQueryExtractor.extract(lines)
+        assertEquals("해리 포터 마법사의 돌", q)
+        val long = OcrQueryExtractor.extract(
+            listOf(OcrLine("가".repeat(60), 90f), OcrLine("나".repeat(60), 80f)),
+            maxLength = 80,
+        )
+        assertTrue(long.length <= 80)
+        assertEquals("가".repeat(60), long)
+    }
+
+    // ───────────── 표지 저장소 ─────────────
+
+    private fun sampleBitmap(w: Int = 90, h: Int = 120, color: Int = Color.rgb(49, 130, 246)): Bitmap {
+        val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bmp)
+        canvas.drawColor(color)
+        return bmp
+    }
+
+    private fun pngBytes(bmp: Bitmap): ByteArray {
+        val out = ByteArrayOutputStream()
+        bmp.compress(Bitmap.CompressFormat.PNG, 100, out)
+        return out.toByteArray()
+    }
+
+    @Test
+    fun coverStore_saveLoadDelete_andRejectsUnsafeNames() {
+        val bmp = sampleBitmap()
+        val name = CoverStore.saveBitmap(ctx, bmp, quality = 85)
+        assertTrue(name.startsWith("cover_"))
+        assertTrue(name.endsWith(".jpg"))
+        assertTrue(CoverStore.exists(ctx, name))
+        val file = CoverStore.file(ctx, name)!!
+        assertEquals(CoverStore.DIR_NAME, file.parentFile!!.name)
+        assertEquals(ctx.filesDir.canonicalPath, file.parentFile!!.parentFile!!.canonicalPath)
+        assertTrue(file.length() > 0)
+
+        val loaded = CoverStore.load(ctx, name)
+        assertNotNull(loaded)
+        assertTrue(loaded!!.width > 0 && loaded.height > 0)
+        val thumb = CoverStore.load(ctx, name, 40, 40)
+        assertNotNull(thumb)
+        assertTrue(thumb!!.width <= loaded.width)
+
+        assertTrue(CoverStore.delete(ctx, name))
+        assertFalse(CoverStore.exists(ctx, name))
+        assertNull(CoverStore.load(ctx, name))
+        assertFalse(CoverStore.delete(ctx, name))
+
+        assertNull("상위 경로 이동 거부", CoverStore.file(ctx, "../secret.jpg"))
+        assertNull("디렉터리 구분자 거부", CoverStore.file(ctx, "a/b.jpg"))
+        assertNull(CoverStore.file(ctx, ""))
+        assertFalse(CoverStore.exists(ctx, ""))
+    }
+
+    @Test
+    fun coverStore_saveFromBytes_decodesAndScalesDown() {
+        val big = sampleBitmap(2400, 1600)
+        val bytes = pngBytes(big)
+        val name = CoverStore.saveFromBytes(ctx, bytes, maxDim = 1000)
+        assertNotNull(name)
+        val loaded = CoverStore.load(ctx, name!!)
+        assertNotNull(loaded)
+        assertTrue("긴 변이 1000px 이하로 줄어든다: ${loaded!!.width}x${loaded.height}", maxOf(loaded.width, loaded.height) <= 1000)
+        assertEquals(1.5f, loaded.width.toFloat() / loaded.height.toFloat(), 0.05f)
+
+        assertNull("빈 바이트", CoverStore.saveFromBytes(ctx, ByteArray(0)))
+        assertNull("이미지가 아닌 바이트", CoverStore.saveFromBytes(ctx, "hello".toByteArray()))
+
+        // 다른 이름의 새 표지로 저장 → 기존 표지와 별개 파일
+        val name2 = CoverStore.saveFromBytes(ctx, pngBytes(sampleBitmap(60, 80, Color.RED)))
+        assertNotNull(name2)
+        assertTrue(name2 != name)
+        assertTrue(CoverStore.exists(ctx, name))
+        assertTrue(CoverStore.exists(ctx, name2!!))
+        CoverStore.deleteAll(ctx)
+        assertFalse(CoverStore.exists(ctx, name))
+        assertFalse(CoverStore.exists(ctx, name2))
+    }
+
+    // ───────────── DB: 새 열 저장·검색·v1 → v2 마이그레이션 ─────────────
+
+    @Test
+    fun db_persistsPublisherIsbnDescriptionCoverPath_andSearchesThem() {
+        val db = ReadingDatabase(ctx)
+        try {
+            val id = db.insertBook(
+                Book(
+                    title = "아주 작은 습관의 힘",
+                    author = "제임스 클리어",
+                    publisher = "비즈니스북스",
+                    isbn = "9791162540640",
+                    description = "작은 습관이 만드는 큰 변화",
+                    coverPath = "cover_1.jpg",
+                    totalPages = 360,
+                )
+            )
+            val b = db.getBook(id)!!
+            assertEquals("비즈니스북스", b.publisher)
+            assertEquals("9791162540640", b.isbn)
+            assertEquals("작은 습관이 만드는 큰 변화", b.description)
+            assertEquals("cover_1.jpg", b.coverPath)
+
+            assertEquals("ISBN 검색", listOf("아주 작은 습관의 힘"), db.listBooks(BookStatus.READING, "9791162").map { it.title })
+            assertEquals("출판사 검색", listOf("아주 작은 습관의 힘"), db.listBooks(BookStatus.READING, "비즈니스북스").map { it.title })
+
+            db.updateBook(b.copy(publisher = "다산북스", coverPath = ""))
+            val u = db.getBook(id)!!
+            assertEquals("다산북스", u.publisher)
+            assertEquals("", u.coverPath)
+
+            // JSON 백업에도 새 필드가 담긴다
+            val json = BackupCodec.toJson(listOf(b), emptyList(), emptyList())
+            val restored = BackupCodec.fromJson(json).books.single()
+            assertEquals("9791162540640", restored.isbn)
+            assertEquals("비즈니스북스", restored.publisher)
+            assertEquals("cover_1.jpg", restored.coverPath)
+            assertEquals("작은 습관이 만드는 큰 변화", restored.description)
+        } finally {
+            db.close()
+        }
+    }
+
+    @Test
+    fun db_upgradeFromV1_addsNewColumnsAndKeepsExistingBooks() {
+        // v1 스키마의 DB 파일을 직접 만들어 둔다
+        val file = ctx.getDatabasePath(ReadingDatabase.DB_NAME)
+        file.parentFile?.mkdirs()
+        val old = SQLiteDatabase.openOrCreateDatabase(file, null)
+        old.execSQL(
+            """CREATE TABLE books (
+                id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, author TEXT NOT NULL DEFAULT '',
+                total_pages INTEGER NOT NULL DEFAULT 0, current_page INTEGER NOT NULL DEFAULT 0,
+                status TEXT NOT NULL DEFAULT 'reading', rating INTEGER NOT NULL DEFAULT 0,
+                cover_color INTEGER NOT NULL DEFAULT 0, memo TEXT NOT NULL DEFAULT '',
+                started_at INTEGER NOT NULL DEFAULT 0, finished_at INTEGER NOT NULL DEFAULT 0,
+                created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL)"""
+        )
+        old.execSQL(
+            """CREATE TABLE notes (id INTEGER PRIMARY KEY AUTOINCREMENT, book_id INTEGER NOT NULL,
+                text TEXT NOT NULL, page INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL)"""
+        )
+        old.execSQL(
+            """CREATE TABLE sessions (id INTEGER PRIMARY KEY AUTOINCREMENT, book_id INTEGER NOT NULL DEFAULT 0,
+                started_at INTEGER NOT NULL, seconds INTEGER NOT NULL, date_key TEXT NOT NULL)"""
+        )
+        val values = ContentValues().apply {
+            put("title", "v1 시절 책")
+            put("author", "옛 저자")
+            put("created_at", 1000L)
+            put("updated_at", 1000L)
+        }
+        old.insert("books", null, values)
+        old.version = 1
+        old.close()
+
+        val db = ReadingDatabase(ctx)
+        try {
+            val b = db.listBooks(null).single()
+            assertEquals("v1 시절 책", b.title)
+            assertEquals("옛 저자", b.author)
+            assertEquals("", b.publisher)
+            assertEquals("", b.isbn)
+            assertEquals("", b.description)
+            assertEquals("", b.coverPath)
+            // 새 열에 저장도 된다
+            db.updateBook(b.copy(publisher = "새 출판사", coverPath = "cover_x.jpg"))
+            val u = db.getBook(b.id)!!
+            assertEquals("새 출판사", u.publisher)
+            assertEquals("cover_x.jpg", u.coverPath)
+        } finally {
+            db.close()
+        }
+    }
+}

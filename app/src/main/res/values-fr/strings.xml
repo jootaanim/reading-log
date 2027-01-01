@@ -116,8 +116,8 @@
     <string name="settings_privacy">Politique de confidentialité</string>
     <string name="privacy_policy">Politique de confidentialité</string>
     <string name="settings_version">Version</string>
-    <string name="app_version_label">v1.0.1</string>
-    <string name="settings_local_only">Tous les livres, notes et temps de lecture sont stockés uniquement sur cet appareil. Sans compte, sans abonnement, rien n’est envoyé à un serveur.</string>
+    <string name="app_version_label">v1.0.2</string>
+    <string name="settings_local_only">Tous les livres, notes et temps de lecture sont stockés uniquement sur cet appareil. Sans compte ni abonnement. Seule une recherche par couverture ou ISBN envoie le terme ou l’ISBN à des services publics de livres (Google Books, Open Library).</string>
     <string name="settings_admob_notice">Cette app affiche une bannière en bas via Google AdMob. Toutes les fonctionnalités sont gratuites, sans connexion ni abonnement.</string>
     <string name="contact_title">Contact · Infos app</string>
     <string name="contact_operator">Exploitant</string>
@@ -131,4 +131,44 @@
     <string name="privacy_policy_url" translatable="false">https://jootaanim.github.io/reading-log/privacy-policy.html</string>
     <string name="contact_url" translatable="false">https://jootaanim.github.io/reading-log/contact.html</string>
     <string name="admob_banner_unit_id" translatable="false">ca-app-pub-4656291081553950/5561194574</string>
+    <string name="field_cover">Photo de couverture</string>
+    <string name="btn_cover_camera">Prendre une photo</string>
+    <string name="btn_cover_gallery">Choisir dans l’album</string>
+    <string name="btn_scan_barcode">Scanner le code-barres (ISBN)</string>
+    <string name="btn_cover_search">Chercher le livre avec la photo</string>
+    <string name="btn_cover_remove">Retirer la couverture</string>
+    <string name="cover_photo_desc">Photo de la couverture</string>
+    <string name="field_publisher">Éditeur</string>
+    <string name="field_publisher_hint">Éditeur (facultatif)</string>
+    <string name="field_isbn">ISBN</string>
+    <string name="field_isbn_hint">ISBN (facultatif)</string>
+    <string name="field_description">À propos du livre</string>
+    <string name="cover_searching">Lecture de la couverture et recherche du livre…</string>
+    <string name="cover_ocr_empty">Aucun texte détecté sur la couverture. Saisissez un terme de recherche.</string>
+    <string name="cover_search_title">Chercher les infos du livre</string>
+    <string name="cover_search_hint">Rechercher par titre ou auteur</string>
+    <string name="btn_search">Rechercher</string>
+    <string name="search_no_results">Aucun résultat. Modifiez le terme et réessayez, ou saisissez les informations.</string>
+    <string name="search_failed">Impossible de charger les informations. Vérifiez votre connexion internet et réessayez.</string>
+    <string name="search_results_count">%1$d résultats</string>
+    <string name="cover_choice_title">Choisir une couverture</string>
+    <string name="cover_choice_msg">Utiliser la couverture officielle ou garder votre photo ?</string>
+    <string name="btn_use_official_cover">Couverture officielle</string>
+    <string name="btn_keep_my_photo">Garder ma photo</string>
+    <string name="toast_book_info_applied">Informations chargées</string>
+    <string name="cover_download_failed">Impossible de télécharger la couverture officielle. Les informations sont conservées.</string>
+    <string name="isbn_not_found">Aucun livre trouvé. Essayez avec la photo de couverture ou saisissez les informations.</string>
+    <string name="isbn_looking_up">Chargement des informations…</string>
+    <string name="btn_retry">Réessayer</string>
+    <string name="btn_manual_input">Saisir manuellement</string>
+    <string name="btn_ok">OK</string>
+    <string name="camera_permission_title">Autorisation caméra requise</string>
+    <string name="camera_permission_msg">L’accès à la caméra sert uniquement à prendre les couvertures et à scanner les codes ISBN. Vous pouvez choisir une photo dans l’album ou activer l’autorisation dans les Paramètres.</string>
+    <string name="btn_open_settings">Ouvrir les paramètres</string>
+    <string name="scan_title">Scanner le code-barres (ISBN)</string>
+    <string name="scan_hint">Visez le code ISBN au dos du livre</string>
+    <string name="scan_manual_hint">Saisir l’ISBN manuellement (13 chiffres)</string>
+    <string name="scan_invalid_isbn">Ce n’est pas un ISBN valide. Vérifiez les chiffres.</string>
+    <string name="cover_save_failed">Impossible d’enregistrer la photo. Veuillez réessayer.</string>
+    <string name="scan_camera_unavailable">Impossible d’ouvrir la caméra. Saisissez l’ISBN manuellement.</string>
 </resources>

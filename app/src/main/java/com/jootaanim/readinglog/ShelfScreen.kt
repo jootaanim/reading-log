@@ -6,6 +6,8 @@ import android.text.TextWatcher
 import android.view.Gravity
 import android.view.View
 import android.widget.EditText
+import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.ScrollView
@@ -14,6 +16,40 @@ import androidx.appcompat.app.AlertDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 internal var bookListContainer: LinearLayout? = null
+
+/** 서재 카드·상세 헤더의 표지 — 표지 사진이 있으면 사진, 없으면 첫 글자 색상 표지. */
+internal fun MainActivity.buildBookCoverView(book: Book, wDp: Float, hDp: Float, tagName: String): View {
+    val frame = FrameLayout(this).apply {
+        background = rounded(BookCovers.color(book.coverColor), 10f)
+        clipToOutline = true
+        this.tag = tagName
+    }
+    val bmp = if (book.coverPath.isNotBlank()) {
+        CoverStore.load(this, book.coverPath, dp(wDp), dp(hDp))
+    } else null
+    val letter = TextView(this).apply {
+        text = book.title.trim().firstOrNull()?.toString() ?: "📖"
+        gravity = Gravity.CENTER
+        setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 22f)
+        setTextColor(col(R.color.white))
+        typeface = boldTypeface()
+        includeFontPadding = false
+        background = rounded(BookCovers.color(book.coverColor), 10f)
+        visibility = if (bmp != null) View.GONE else View.VISIBLE
+        this.tag = tagName + "_letter"
+    }
+    frame.addView(letter, FrameLayout.LayoutParams(MATCH, MATCH))
+    if (bmp != null) {
+        val photo = ImageView(this).apply {
+            scaleType = ImageView.ScaleType.CENTER_CROP
+            setImageBitmap(bmp)
+            contentDescription = getString(R.string.cover_photo_desc)
+            this.tag = tagName + "_photo"
+        }
+        frame.addView(photo, FrameLayout.LayoutParams(MATCH, MATCH))
+    }
+    return frame
+}
 
 internal fun MainActivity.buildShelfScreen(): View {
     val outer = LinearLayout(this).apply {
@@ -194,16 +230,7 @@ private fun MainActivity.buildBookCard(book: Book): View {
         setOnClickListener { showBookDetailDialog(book.id) }
     }
 
-    val cover = TextView(this).apply {
-        text = book.title.trim().firstOrNull()?.toString() ?: "📖"
-        gravity = Gravity.CENTER
-        setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 22f)
-        setTextColor(col(R.color.white))
-        typeface = boldTypeface()
-        includeFontPadding = false
-        background = rounded(BookCovers.color(book.coverColor), 10f)
-        tag = "book_cover_${book.id}"
-    }
+    val cover = buildBookCoverView(book, 50f, 70f, "book_cover_${book.id}")
     card.addView(cover, LinearLayout.LayoutParams(dp(50f), dp(70f)))
 
     val texts = LinearLayout(this).apply {
@@ -466,11 +493,21 @@ internal fun MainActivity.showAddBookDialog() {
         tag = "add_content"
     }
 
+    // ── 표지 사진(촬영·앨범·바코드 스캔·표지로 검색)
+    val editor = CoverEditor(this, "add", "")
+    col.addView(editor.root, matchWrap())
+
     val titleEt = buildInputField(getString(R.string.field_title_hint), "add_title")
-    col.addView(labeledField(R.string.field_title, titleEt), matchWrap())
+    col.addView(labeledField(R.string.field_title, titleEt), matchWrap().apply { topMargin = dp(12f) })
 
     val authorEt = buildInputField(getString(R.string.field_author_hint), "add_author")
     col.addView(labeledField(R.string.field_author, authorEt), matchWrap().apply { topMargin = dp(10f) })
+
+    val publisherEt = buildInputField(getString(R.string.field_publisher_hint), "add_publisher")
+    col.addView(labeledField(R.string.field_publisher, publisherEt), matchWrap().apply { topMargin = dp(10f) })
+
+    val isbnEt = buildInputField(getString(R.string.field_isbn_hint), "add_isbn")
+    col.addView(labeledField(R.string.field_isbn, isbnEt), matchWrap().apply { topMargin = dp(10f) })
 
     val pagesRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
     val totalEt = buildInputField(getString(R.string.field_total_pages_hint), "add_total_pages", number = true)
@@ -513,7 +550,10 @@ internal fun MainActivity.showAddBookDialog() {
         .setPositiveButton(R.string.btn_save, null)
         .setNegativeButton(R.string.btn_cancel, null)
         .create()
+    val form = BookFormFields(titleEt, authorEt, publisherEt, totalEt, currentEt, isbnEt)
     dialog.setOnShowListener {
+        activeForm = form
+        activeCoverEditor = editor
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
             val title = titleEt.text.toString().trim()
             if (title.isEmpty()) {
@@ -532,6 +572,10 @@ internal fun MainActivity.showAddBookDialog() {
                 rating = rating,
                 coverColor = color,
                 memo = memoEt.text.toString().trim(),
+                publisher = publisherEt.text.toString().trim(),
+                isbn = isbnEt.text.toString().trim(),
+                description = form.description.trim(),
+                coverPath = editor.coverPath(),
             )
             try {
                 db.insertBook(book)
@@ -539,10 +583,18 @@ internal fun MainActivity.showAddBookDialog() {
                 toast(getString(R.string.backup_failed))
                 return@setOnClickListener
             }
+            editor.commit()
             dialog.dismiss()
             toast(getString(R.string.toast_book_added))
             shelfFilter = status
             render()
+        }
+    }
+    dialog.setOnDismissListener {
+        if (activeCoverEditor === editor) {
+            editor.discard()
+            activeCoverEditor = null
+            activeForm = null
         }
     }
     dialog.show()
@@ -619,24 +671,13 @@ internal fun MainActivity.showBookDetailDialog(bookId: Long) {
         tag = "detail_content"
     }
 
-    // 헤더: 표지 + 제목/저자
-    val headerRow = LinearLayout(this).apply {
-        orientation = LinearLayout.HORIZONTAL
-        gravity = Gravity.CENTER_VERTICAL
-    }
-    val cover = TextView(this).apply {
-        text = book.title.trim().firstOrNull()?.toString() ?: "📖"
-        gravity = Gravity.CENTER
-        setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 22f)
-        setTextColor(col(R.color.white))
-        typeface = boldTypeface()
-        includeFontPadding = false
-        background = rounded(BookCovers.color(book.coverColor), 10f)
-    }
-    headerRow.addView(cover, LinearLayout.LayoutParams(dp(44f), dp(62f)))
+    // 헤더: 표지 편집(사진 찍기·앨범·바코드 스캔) + 제목/저자
+    val editor = CoverEditor(this, "detail", book.coverPath)
+    col.addView(editor.root, matchWrap())
+
     val headerTexts = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        layoutParams = LinearLayout.LayoutParams(0, WRAP, 1f).apply { marginStart = dp(12f) }
+        layoutParams = LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(12f) }
     }
     headerTexts.addView(
         styledText(book.title, 17f, col(R.color.text_primary), bold = true).apply {
@@ -651,14 +692,19 @@ internal fun MainActivity.showBookDetailDialog(bookId: Long) {
             LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(3f) }
         )
     }
-    headerRow.addView(headerTexts)
-    col.addView(headerRow, matchWrap())
+    col.addView(headerTexts, matchWrap())
 
     val titleEt = buildInputField(getString(R.string.field_title_hint), "detail_title", initial = book.title)
     col.addView(labeledField(R.string.field_title, titleEt), matchWrap().apply { topMargin = dp(12f) })
 
     val authorEt = buildInputField(getString(R.string.field_author_hint), "detail_author", initial = book.author)
     col.addView(labeledField(R.string.field_author, authorEt), matchWrap().apply { topMargin = dp(10f) })
+
+    val publisherEt = buildInputField(getString(R.string.field_publisher_hint), "detail_publisher", initial = book.publisher)
+    col.addView(labeledField(R.string.field_publisher, publisherEt), matchWrap().apply { topMargin = dp(10f) })
+
+    val isbnEt = buildInputField(getString(R.string.field_isbn_hint), "detail_isbn", initial = book.isbn)
+    col.addView(labeledField(R.string.field_isbn, isbnEt), matchWrap().apply { topMargin = dp(10f) })
 
     val pagesRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
     val totalEt = buildInputField(
@@ -675,6 +721,25 @@ internal fun MainActivity.showBookDetailDialog(bookId: Long) {
         LinearLayout.LayoutParams(0, WRAP, 1f).apply { marginStart = dp(10f) }
     )
     col.addView(pagesRow, matchWrap().apply { topMargin = dp(10f) })
+
+    val form = BookFormFields(titleEt, authorEt, publisherEt, totalEt, currentEt, isbnEt, book.description)
+    val descriptionView = styledText("", 13f, col(R.color.text_secondary)).apply {
+        setLineSpacing(dp(3f).toFloat(), 1f)
+        tag = "detail_description"
+    }
+    fun refreshDescription() {
+        val text = form.description.trim()
+        descriptionView.text = text
+        descriptionView.visibility = if (text.isEmpty()) View.GONE else View.VISIBLE
+    }
+    refreshDescription()
+    col.addView(
+        styledText(getString(R.string.field_description), 12.5f, col(R.color.text_secondary), medium = true).apply {
+            tag = "detail_description_label"
+        },
+        LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(12f); bottomMargin = dp(5f) }
+    )
+    col.addView(descriptionView, matchWrap())
 
     col.addView(
         styledText(getString(R.string.field_status), 12.5f, col(R.color.text_secondary), medium = true),
@@ -812,6 +877,8 @@ internal fun MainActivity.showBookDetailDialog(bookId: Long) {
         .setNeutralButton(R.string.btn_delete, null)
         .create()
     dialog.setOnShowListener {
+        activeForm = form
+        activeCoverEditor = editor
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
             val title = titleEt.text.toString().trim()
             if (title.isEmpty()) {
@@ -829,6 +896,10 @@ internal fun MainActivity.showBookDetailDialog(bookId: Long) {
                 status = status,
                 rating = rating,
                 memo = memoEt.text.toString().trim(),
+                publisher = publisherEt.text.toString().trim(),
+                isbn = isbnEt.text.toString().trim(),
+                description = form.description.trim(),
+                coverPath = editor.coverPath(),
             )
             try {
                 db.updateBook(updated)
@@ -836,6 +907,7 @@ internal fun MainActivity.showBookDetailDialog(bookId: Long) {
                 toast(getString(R.string.backup_failed))
                 return@setOnClickListener
             }
+            editor.commit()
             dialog.dismiss()
             toast(getString(R.string.toast_book_updated))
             render()
@@ -845,16 +917,26 @@ internal fun MainActivity.showBookDetailDialog(bookId: Long) {
                 .setTitle(R.string.dialog_delete_book_title)
                 .setMessage(R.string.dialog_delete_book_msg)
                 .setPositiveButton(R.string.btn_delete) { _, _ ->
+                    val coverToDelete = editor.coverPath()
                     try {
                         db.deleteBook(bookId)
                     } catch (_: Throwable) {
                     }
+                    if (coverToDelete.isNotBlank()) CoverStore.delete(activity, coverToDelete)
+                    editor.commit()
                     dialog.dismiss()
                     toast(getString(R.string.toast_book_deleted))
                     render()
                 }
                 .setNegativeButton(R.string.btn_cancel, null)
                 .show()
+        }
+    }
+    dialog.setOnDismissListener {
+        if (activeCoverEditor === editor) {
+            editor.discard()
+            activeCoverEditor = null
+            activeForm = null
         }
     }
     dialog.show()

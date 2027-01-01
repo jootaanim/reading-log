@@ -7,6 +7,13 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
+// CameraX 의 ProcessCameraProvider 가 돌려주는 ListenableFuture 인터페이스가 컴파일 클래스패스에 필요하다.
+// ('9999.0-empty-to-avoid-conflict-with-guava' 로 바꿔치기되지 않도록 컴파일 설정에서만 1.0 을 강제한다.
+//  실행 시에는 guava 가 같은 클래스를 제공하므로 중복되지 않는다.)
+configurations.matching { it.name == "compileOnly" || it.name.endsWith("CompileClasspath") }.configureEach {
+    resolutionStrategy.force("com.google.guava:listenablefuture:1.0")
+}
+
 // 고정 업로드 서명 키 — 키 파일(.jks)과 비밀번호는 저장소에 커밋하지 않고
 // 로컬 파일(RELEASE_SIGNING_PROPERTIES)이나 환경 변수로만 주입한다.
 val releaseProps = Properties().apply {
@@ -35,8 +42,8 @@ android {
         applicationId = "com.jootaanim.readinglog"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.0.1"
+        versionCode = 3
+        versionName = "1.0.2"
         // Google AdMob 앱 ID (초간단독서기록 / Simple Reading Log, pub-4656291081553950).
         // AndroidManifest.xml 의 com.google.android.gms.ads.APPLICATION_ID 로 들어간다.
         // 디버그 빌드는 아래 debug 블록에서 Google 공식 테스트 앱 ID로 덮어쓴다.
@@ -118,6 +125,16 @@ dependencies {
     implementation("androidx.browser:browser:1.8.0")
     // Google AdMob (하단 배너 광고) — Kotlin 2.1.21 호환 검증된 24.9.0. 인앱 결제 라이브러리는 쓰지 않는다.
     implementation("com.google.android.gms:play-services-ads:24.9.0")
+    // CameraX — 책 표지 촬영(카메라 인텐트는 별도)과 ISBN 바코드 실시간 스캔 화면
+    compileOnly("com.google.guava:listenablefuture:1.0")
+    implementation("androidx.camera:camera-core:1.4.2")
+    implementation("androidx.camera:camera-camera2:1.4.2")
+    implementation("androidx.camera:camera-lifecycle:1.4.2")
+    implementation("androidx.camera:camera-view:1.4.2")
+    // Google ML Kit 온디바이스 OCR(한국어+라틴 문자)과 바코드 스캔 — 번들 모델(네트워크·Play 서비스 없이 바로 동작)
+    implementation("com.google.mlkit:text-recognition:16.0.1")
+    implementation("com.google.mlkit:text-recognition-korean:16.0.1")
+    implementation("com.google.mlkit:barcode-scanning:17.3.0")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.18.1")
     testImplementation("androidx.test:core:1.6.1")

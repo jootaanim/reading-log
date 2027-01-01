@@ -82,7 +82,7 @@ class BrandingAndLocaleTest {
     @Test
     fun noBannedBranding_inAnyLocaleStringResource() {
         val stringFields = R.string::class.java.declaredFields.filter { it.type == Int::class.javaPrimitiveType }.map { it.getInt(null) as Int }
-        assertTrue("문자열 리소스가 충분히 많다", stringFields.size >= 131)
+        assertTrue("문자열 리소스가 충분히 많다", stringFields.size >= 171)
         val hits = ArrayList<String>()
         for (tag in locales) {
             val c = localized(tag)
@@ -193,7 +193,7 @@ class BrandingAndLocaleTest {
         val baseKeys = keys(File(res, "values/strings.xml"))
         val untranslated = setOf("privacy_policy_url", "contact_url", "admob_banner_unit_id")
         val translatable = baseKeys - untranslated
-        assertEquals(131, baseKeys.size)
+        assertEquals(171, baseKeys.size)
         for (d in listOf("values-ko", "values-ja", "values-zh-rTW", "values-es", "values-pt-rBR", "values-de", "values-fr", "values-in", "values-vi")) {
             val k = keys(File(res, "$d/strings.xml"))
             assertEquals("$d same keys as default", translatable, k - untranslated)

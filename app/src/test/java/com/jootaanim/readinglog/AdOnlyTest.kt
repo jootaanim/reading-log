@@ -27,13 +27,13 @@ import java.util.Locale
 import java.util.zip.ZipFile
 
 /**
- * v1.0.1 광고 전용(무료 + AdMob 배너) 검증.
+ * v1.0.2 광고 전용(무료 + AdMob 배너) 검증.
  * - 인앱 결제 0건: `com.android.vending.BILLING`, `billingclient`, `BillingManager`, `AdFreeStore`, `remove_ads`
  *   (소스·리소스·10개 언어 문자열·메니페스트·빌드된 APK/AAB/DEX)
  * - AdMob 실제 ID 유지: 앱 ID `ca-app-pub-4656291081553950~9545147943` · 배너 `ca-app-pub-4656291081553950/5561194574`
  * - 배너 광고 동작(3단 비겹침 레이아웃·모의 배너 표시)과 더보기 화면에 결제 UI가 없음
  * - 10개 언어 공지 문자열 번역 · 개인정보처리방침에 인앱 결제 조항 0건
- * - 버전 v1.0.1 (versionCode 2)
+ * - 버전 v1.0.2 (versionCode 3)
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "ko-w360dp-h640dp-xxhdpi")
@@ -124,11 +124,11 @@ class AdOnlyTest {
     // ───────────── 버전 · 의존성 ─────────────
 
     @Test
-    fun version_is1_0_1_code2_adOnly() {
-        assertEquals("1.0.1", BuildConfig.VERSION_NAME)
-        assertEquals(2, BuildConfig.VERSION_CODE)
+    fun version_is1_0_2_code3_adOnly() {
+        assertEquals("1.0.2", BuildConfig.VERSION_NAME)
+        assertEquals(3, BuildConfig.VERSION_CODE)
         val ko = localized("ko")
-        assertEquals("v1.0.1", ko.getString(R.string.app_version_label))
+        assertEquals("v1.0.2", ko.getString(R.string.app_version_label))
     }
 
     @Test
@@ -236,7 +236,7 @@ class AdOnlyTest {
         assertNotNull(findTagIn(act.window.decorView, "backup_card"))
         assertNotNull(findTagIn(act.window.decorView, "about_card"))
         assertTrue(texts.any { it.contains("Google AdMob") })
-        assertTrue(texts.contains("v1.0.1"))
+        assertTrue(texts.contains("v1.0.2"))
         act.finish()
     }
 
@@ -276,7 +276,7 @@ class AdOnlyTest {
         val downloads = File("/workspace/downloads")
         if (downloads.isDirectory) {
             downloads.listFiles()
-                ?.filter { it.name.startsWith("reading-log-v1.0.1-adonly") && (it.name.endsWith(".apk") || it.name.endsWith(".aab")) }
+                ?.filter { it.name.startsWith("reading-log-v1.0.2") && (it.name.endsWith(".apk") || it.name.endsWith(".aab")) }
                 ?.forEach { artifacts.add(it) }
         }
 
@@ -340,7 +340,7 @@ class AdOnlyTest {
     // ───────────── 공개 문서 ─────────────
 
     @Test
-    fun privacyPolicy_contactAndIndex_haveNoInAppPurchaseClauses_andShow1_0_1() {
+    fun privacyPolicy_contactAndIndex_haveNoInAppPurchaseClauses_andShow1_0_2() {
         val root = projectRoot()
         val privacy = File(root, "docs/privacy-policy.html").readText(Charsets.UTF_8)
         assertFalse("privacy remove_ads 0건", privacy.contains("remove_ads"))
@@ -348,19 +348,19 @@ class AdOnlyTest {
         assertFalse("privacy 인앱 결제 0건", privacy.contains("인앱 결제"))
         assertFalse("privacy 2,900 0건", privacy.contains("2,900"))
         assertTrue("privacy AdMob 고지 유지", privacy.contains("Google AdMob"))
-        assertTrue("privacy 1.0.1", privacy.contains("1.0.1"))
+        assertTrue("privacy 1.0.2", privacy.contains("1.0.2"))
         assertTrue("privacy 운영자", privacy.contains("psdus"))
 
         val contact = File(root, "docs/contact.html").readText(Charsets.UTF_8)
         assertFalse("contact remove_ads 0건", contact.contains("remove_ads"))
         assertFalse("contact 2,900 0건", contact.contains("2,900"))
         assertFalse("contact 인앱 결제 0건", contact.contains("인앱 결제"))
-        assertTrue("contact 1.0.1", contact.contains("1.0.1"))
+        assertTrue("contact 1.0.2", contact.contains("1.0.2"))
 
         val index = File(root, "docs/index.html").readText(Charsets.UTF_8)
         assertFalse("index remove_ads 0건", index.contains("remove_ads"))
         assertFalse("index 2,900 0건", index.contains("2,900"))
-        assertTrue("index 1.0.1", index.contains("1.0.1"))
+        assertTrue("index 1.0.2", index.contains("1.0.2"))
 
         // 1.0.0 시절 광고 제거 스크린샷 파일이 남아 있지 않다(작업 환경 한정)
         val shots = File("/workspace/downloads/reading-log-store-v1.0.0/screenshots")

@@ -36,7 +36,11 @@ class ReadingDatabase(context: Context) :
                 started_at INTEGER NOT NULL DEFAULT 0,
                 finished_at INTEGER NOT NULL DEFAULT 0,
                 created_at INTEGER NOT NULL,
-                updated_at INTEGER NOT NULL
+                updated_at INTEGER NOT NULL,
+                publisher TEXT NOT NULL DEFAULT '',
+                isbn TEXT NOT NULL DEFAULT '',
+                description TEXT NOT NULL DEFAULT '',
+                cover_path TEXT NOT NULL DEFAULT ''
             )
             """.trimIndent()
         )
@@ -69,7 +73,13 @@ class ReadingDatabase(context: Context) :
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-        // v1 이 첫 버전이다. 이후 확장 시 마이그레이션을 여기에 추가한다.
+        // v1 → v2: 표지 사진·출판사·ISBN·책 소개 열 추가(v1.0.2)
+        if (oldVersion < 2) {
+            db.execSQL("ALTER TABLE books ADD COLUMN publisher TEXT NOT NULL DEFAULT ''")
+            db.execSQL("ALTER TABLE books ADD COLUMN isbn TEXT NOT NULL DEFAULT ''")
+            db.execSQL("ALTER TABLE books ADD COLUMN description TEXT NOT NULL DEFAULT ''")
+            db.execSQL("ALTER TABLE books ADD COLUMN cover_path TEXT NOT NULL DEFAULT ''")
+        }
     }
 
     // ───────────── books ─────────────
@@ -90,6 +100,10 @@ class ReadingDatabase(context: Context) :
             put("finished_at", if (status == BookStatus.DONE) (book.finishedAt.takeIf { it > 0 } ?: now) else 0L)
             put("created_at", if (book.createdAt > 0) book.createdAt else now)
             put("updated_at", now)
+            put("publisher", book.publisher.trim())
+            put("isbn", book.isbn.trim())
+            put("description", book.description.trim())
+            put("cover_path", book.coverPath.trim())
         }
         return writableDatabase.insert("books", null, values)
     }
@@ -116,6 +130,10 @@ class ReadingDatabase(context: Context) :
             put("started_at", book.startedAt)
             put("finished_at", finished)
             put("updated_at", now)
+            put("publisher", book.publisher.trim())
+            put("isbn", book.isbn.trim())
+            put("description", book.description.trim())
+            put("cover_path", book.coverPath.trim())
         }
         return writableDatabase.update("books", values, "id = ?", arrayOf(book.id.toString())) > 0
     }
@@ -146,8 +164,10 @@ class ReadingDatabase(context: Context) :
         val q = query.trim()
         if (q.isNotEmpty()) {
             if (where.isNotEmpty()) where.append(" AND ")
-            where.append("(title LIKE ? OR author LIKE ? OR memo LIKE ?)")
+            where.append("(title LIKE ? OR author LIKE ? OR memo LIKE ? OR publisher LIKE ? OR isbn LIKE ?)")
             val like = "%$q%"
+            args.add(like)
+            args.add(like)
             args.add(like)
             args.add(like)
             args.add(like)
@@ -329,6 +349,10 @@ class ReadingDatabase(context: Context) :
         finishedAt = getLong(getColumnIndexOrThrow("finished_at")),
         createdAt = getLong(getColumnIndexOrThrow("created_at")),
         updatedAt = getLong(getColumnIndexOrThrow("updated_at")),
+        publisher = getString(getColumnIndexOrThrow("publisher")) ?: "",
+        isbn = getString(getColumnIndexOrThrow("isbn")) ?: "",
+        description = getString(getColumnIndexOrThrow("description")) ?: "",
+        coverPath = getString(getColumnIndexOrThrow("cover_path")) ?: "",
     )
 
     private fun Cursor.toNote(): BookNote = BookNote(
@@ -349,7 +373,7 @@ class ReadingDatabase(context: Context) :
 
     companion object {
         const val DB_NAME = "reading_log.db"
-        const val DB_VERSION = 1
+        const val DB_VERSION = 2
     }
 }
 

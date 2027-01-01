@@ -116,8 +116,8 @@
     <string name="settings_privacy">Chính sách quyền riêng tư</string>
     <string name="privacy_policy">Chính sách quyền riêng tư</string>
     <string name="settings_version">Phiên bản</string>
-    <string name="app_version_label">v1.0.1</string>
-    <string name="settings_local_only">Toàn bộ sách, ghi chú và thời gian đọc chỉ lưu trên thiết bị này. Không cần đăng nhập, không đăng ký và không gửi gì lên máy chủ.</string>
+    <string name="app_version_label">v1.0.2</string>
+    <string name="settings_local_only">Toàn bộ sách, ghi chú và thời gian đọc chỉ lưu trên thiết bị này. Không cần đăng nhập hay đăng ký. Chỉ khi tìm bằng ảnh bìa hoặc ISBN, từ khóa hoặc ISBN mới được gửi đến dịch vụ sách công khai (Google Books, Open Library).</string>
     <string name="settings_admob_notice">Ứng dụng hiển thị biểu ngữ dưới cùng qua Google AdMob. Mọi tính năng đều miễn phí — không cần đăng nhập hay đăng ký.</string>
     <string name="contact_title">Liên hệ · Thông tin ứng dụng</string>
     <string name="contact_operator">Người vận hành</string>
@@ -131,4 +131,44 @@
     <string name="privacy_policy_url" translatable="false">https://jootaanim.github.io/reading-log/privacy-policy.html</string>
     <string name="contact_url" translatable="false">https://jootaanim.github.io/reading-log/contact.html</string>
     <string name="admob_banner_unit_id" translatable="false">ca-app-pub-4656291081553950/5561194574</string>
+    <string name="field_cover">Ảnh bìa</string>
+    <string name="btn_cover_camera">Chụp ảnh bìa</string>
+    <string name="btn_cover_gallery">Chọn từ thư viện</string>
+    <string name="btn_scan_barcode">Quét mã vạch (ISBN)</string>
+    <string name="btn_cover_search">Tìm thông tin sách từ ảnh bìa</string>
+    <string name="btn_cover_remove">Xóa ảnh bìa</string>
+    <string name="cover_photo_desc">Ảnh bìa sách</string>
+    <string name="field_publisher">Nhà xuất bản</string>
+    <string name="field_publisher_hint">Nhà xuất bản (không bắt buộc)</string>
+    <string name="field_isbn">ISBN</string>
+    <string name="field_isbn_hint">ISBN (không bắt buộc)</string>
+    <string name="field_description">Giới thiệu sách</string>
+    <string name="cover_searching">Đang đọc ảnh bìa và tìm thông tin sách…</string>
+    <string name="cover_ocr_empty">Không tìm thấy chữ trên ảnh bìa. Hãy nhập từ khóa để tìm.</string>
+    <string name="cover_search_title">Tìm thông tin sách</string>
+    <string name="cover_search_hint">Tìm theo tên sách hoặc tác giả</string>
+    <string name="btn_search">Tìm</string>
+    <string name="search_no_results">Không có kết quả. Sửa từ khóa và tìm lại, hoặc tự nhập thông tin.</string>
+    <string name="search_failed">Không tải được thông tin sách. Kiểm tra kết nối mạng và thử lại.</string>
+    <string name="search_results_count">%1$d kết quả</string>
+    <string name="cover_choice_title">Chọn ảnh bìa</string>
+    <string name="cover_choice_msg">Dùng ảnh bìa chính thức hay giữ ảnh bạn chụp?</string>
+    <string name="btn_use_official_cover">Dùng ảnh bìa chính thức</string>
+    <string name="btn_keep_my_photo">Giữ ảnh của tôi</string>
+    <string name="toast_book_info_applied">Đã tải thông tin sách</string>
+    <string name="cover_download_failed">Không tải được ảnh bìa chính thức. Thông tin sách vẫn được giữ.</string>
+    <string name="isbn_not_found">Không tìm thấy sách phù hợp. Hãy thử tìm bằng ảnh bìa hoặc tự nhập thông tin.</string>
+    <string name="isbn_looking_up">Đang tải thông tin sách…</string>
+    <string name="btn_retry">Thử lại</string>
+    <string name="btn_manual_input">Tự nhập</string>
+    <string name="btn_ok">OK</string>
+    <string name="camera_permission_title">Cần quyền máy ảnh</string>
+    <string name="camera_permission_msg">Quyền máy ảnh chỉ dùng để chụp ảnh bìa và quét mã vạch ISBN. Bạn có thể chọn ảnh từ thư viện hoặc bật quyền trong Cài đặt.</string>
+    <string name="btn_open_settings">Mở cài đặt</string>
+    <string name="scan_title">Quét mã vạch (ISBN)</string>
+    <string name="scan_hint">Hướng máy ảnh vào mã vạch ISBN ở mặt sau sách</string>
+    <string name="scan_manual_hint">Nhập ISBN thủ công (13 chữ số)</string>
+    <string name="scan_invalid_isbn">Không phải ISBN hợp lệ. Hãy kiểm tra lại các chữ số.</string>
+    <string name="cover_save_failed">Không lưu được ảnh. Vui lòng thử lại.</string>
+    <string name="scan_camera_unavailable">Không mở được máy ảnh. Vui lòng nhập ISBN thủ công.</string>
 </resources>

@@ -38,6 +38,11 @@ data class Book(
     val finishedAt: Long = 0L,
     val createdAt: Long = 0L,
     val updatedAt: Long = 0L,
+    val publisher: String = "",
+    val isbn: String = "",
+    val description: String = "",
+    /** 앱 내부 저장소(filesDir/covers) 안의 표지 사진 파일 이름. 비어 있으면 색상 표지. */
+    val coverPath: String = "",
 ) {
     /** 0~100 진행률. 총 페이지가 없으면 0. */
     val progressPercent: Int

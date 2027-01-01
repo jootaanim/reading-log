@@ -116,8 +116,8 @@
     <string name="settings_privacy">隱私權政策</string>
     <string name="privacy_policy">隱私權政策</string>
     <string name="settings_version">版本</string>
-    <string name="app_version_label">v1.0.1</string>
-    <string name="settings_local_only">所有書籍、備註與閱讀時間只儲存在本裝置。不需登入、沒有訂閱，也不會傳送任何資料到伺服器。</string>
+    <string name="app_version_label">v1.0.2</string>
+    <string name="settings_local_only">所有書籍、備註與閱讀時間只儲存在本裝置。不需登入、沒有訂閱。只有執行封面或 ISBN 搜尋時，搜尋字詞或 ISBN 才會傳送到公開書籍服務（Google Books、Open Library）。</string>
     <string name="settings_admob_notice">本應用程式透過 Google AdMob 顯示底部橫幅廣告。所有功能皆免費，無須登入或訂閱。</string>
     <string name="contact_title">聯絡我們・應用資訊</string>
     <string name="contact_operator">營運者</string>
@@ -131,4 +131,44 @@
     <string name="privacy_policy_url" translatable="false">https://jootaanim.github.io/reading-log/privacy-policy.html</string>
     <string name="contact_url" translatable="false">https://jootaanim.github.io/reading-log/contact.html</string>
     <string name="admob_banner_unit_id" translatable="false">ca-app-pub-4656291081553950/5561194574</string>
+    <string name="field_cover">封面照片</string>
+    <string name="btn_cover_camera">拍攝封面</string>
+    <string name="btn_cover_gallery">從相簿選擇</string>
+    <string name="btn_scan_barcode">掃描條碼(ISBN)</string>
+    <string name="btn_cover_search">用封面照片尋找書籍資訊</string>
+    <string name="btn_cover_remove">移除封面</string>
+    <string name="cover_photo_desc">書籍封面照片</string>
+    <string name="field_publisher">出版社</string>
+    <string name="field_publisher_hint">出版社（選填）</string>
+    <string name="field_isbn">ISBN</string>
+    <string name="field_isbn_hint">ISBN（選填）</string>
+    <string name="field_description">書籍簡介</string>
+    <string name="cover_searching">正在讀取封面文字並尋找書籍資訊…</string>
+    <string name="cover_ocr_empty">無法從封面辨識文字。請輸入關鍵字搜尋。</string>
+    <string name="cover_search_title">尋找書籍資訊</string>
+    <string name="cover_search_hint">輸入書名或作者</string>
+    <string name="btn_search">搜尋</string>
+    <string name="search_no_results">沒有搜尋結果。請修改關鍵字再搜尋，或直接輸入。</string>
+    <string name="search_failed">無法載入書籍資訊。請檢查網路連線後再試一次。</string>
+    <string name="search_results_count">搜尋結果 %1$d 本</string>
+    <string name="cover_choice_title">選擇封面</string>
+    <string name="cover_choice_msg">要使用官方封面，還是保留你拍的照片？</string>
+    <string name="btn_use_official_cover">使用官方封面</string>
+    <string name="btn_keep_my_photo">保留我的照片</string>
+    <string name="toast_book_info_applied">已載入書籍資訊</string>
+    <string name="cover_download_failed">無法下載官方封面。輸入的資訊會保留。</string>
+    <string name="isbn_not_found">找不到符合的書籍資訊。請改用封面照片搜尋或直接輸入</string>
+    <string name="isbn_looking_up">正在載入書籍資訊…</string>
+    <string name="btn_retry">重試</string>
+    <string name="btn_manual_input">直接輸入</string>
+    <string name="btn_ok">確定</string>
+    <string name="camera_permission_title">需要相機權限</string>
+    <string name="camera_permission_msg">相機權限僅用於拍攝封面與掃描 ISBN 條碼。你也可以從相簿選擇照片，或在設定中開啟權限。</string>
+    <string name="btn_open_settings">開啟設定</string>
+    <string name="scan_title">掃描條碼(ISBN)</string>
+    <string name="scan_hint">將書本背面上的 ISBN 條碼對準畫面</string>
+    <string name="scan_manual_hint">直接輸入 ISBN（13 碼）</string>
+    <string name="scan_invalid_isbn">這不是有效的 ISBN。請再確認數字。</string>
+    <string name="cover_save_failed">無法儲存照片。請再試一次。</string>
+    <string name="scan_camera_unavailable">無法開啟相機。請直接輸入 ISBN。</string>
 </resources>

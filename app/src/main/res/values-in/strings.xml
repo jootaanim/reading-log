@@ -116,8 +116,8 @@
     <string name="settings_privacy">Kebijakan Privasi</string>
     <string name="privacy_policy">Kebijakan Privasi</string>
     <string name="settings_version">Versi</string>
-    <string name="app_version_label">v1.0.1</string>
-    <string name="settings_local_only">Semua buku, catatan, dan waktu baca hanya tersimpan di perangkat ini. Tanpa login, tanpa langganan, dan tidak ada yang dikirim ke server.</string>
+    <string name="app_version_label">v1.0.2</string>
+    <string name="settings_local_only">Semua buku, catatan, dan waktu baca hanya tersimpan di perangkat ini. Tanpa login atau langganan. Hanya saat mencari lewat sampul atau ISBN, kata kunci atau ISBN dikirim ke layanan buku publik (Google Books, Open Library).</string>
     <string name="settings_admob_notice">Aplikasi ini menampilkan banner bawah melalui Google AdMob. Semua fitur gratis — tanpa login atau langganan.</string>
     <string name="contact_title">Kontak · Info aplikasi</string>
     <string name="contact_operator">Operator</string>
@@ -131,4 +131,44 @@
     <string name="privacy_policy_url" translatable="false">https://jootaanim.github.io/reading-log/privacy-policy.html</string>
     <string name="contact_url" translatable="false">https://jootaanim.github.io/reading-log/contact.html</string>
     <string name="admob_banner_unit_id" translatable="false">ca-app-pub-4656291081553950/5561194574</string>
+    <string name="field_cover">Foto sampul</string>
+    <string name="btn_cover_camera">Ambil foto sampul</string>
+    <string name="btn_cover_gallery">Pilih dari album</string>
+    <string name="btn_scan_barcode">Pindai barcode (ISBN)</string>
+    <string name="btn_cover_search">Cari info buku dari foto sampul</string>
+    <string name="btn_cover_remove">Hapus sampul</string>
+    <string name="cover_photo_desc">Foto sampul buku</string>
+    <string name="field_publisher">Penerbit</string>
+    <string name="field_publisher_hint">Penerbit (opsional)</string>
+    <string name="field_isbn">ISBN</string>
+    <string name="field_isbn_hint">ISBN (opsional)</string>
+    <string name="field_description">Tentang buku ini</string>
+    <string name="cover_searching">Membaca sampul dan mencari buku…</string>
+    <string name="cover_ocr_empty">Tidak ada teks di sampul. Ketik kata kunci untuk mencari.</string>
+    <string name="cover_search_title">Cari info buku</string>
+    <string name="cover_search_hint">Cari judul atau penulis</string>
+    <string name="btn_search">Cari</string>
+    <string name="search_no_results">Tidak ada hasil. Ubah kata kunci dan cari lagi, atau isi sendiri.</string>
+    <string name="search_failed">Gagal memuat info buku. Periksa koneksi internet lalu coba lagi.</string>
+    <string name="search_results_count">%1$d hasil</string>
+    <string name="cover_choice_title">Pilih sampul</string>
+    <string name="cover_choice_msg">Pakai sampul resmi atau tetap foto Anda?</string>
+    <string name="btn_use_official_cover">Pakai sampul resmi</string>
+    <string name="btn_keep_my_photo">Pakai foto saya</string>
+    <string name="toast_book_info_applied">Info buku dimuat</string>
+    <string name="cover_download_failed">Gagal mengunduh sampul resmi. Info buku tetap tersimpan.</string>
+    <string name="isbn_not_found">Buku yang cocok tidak ditemukan. Coba cari dengan foto sampul atau isi sendiri.</string>
+    <string name="isbn_looking_up">Memuat info buku…</string>
+    <string name="btn_retry">Coba lagi</string>
+    <string name="btn_manual_input">Isi manual</string>
+    <string name="btn_ok">OK</string>
+    <string name="camera_permission_title">Izin kamera diperlukan</string>
+    <string name="camera_permission_msg">Izin kamera hanya dipakai untuk mengambil foto sampul dan memindai barcode ISBN. Anda bisa memilih foto dari album atau mengaktifkan izin di Pengaturan.</string>
+    <string name="btn_open_settings">Buka pengaturan</string>
+    <string name="scan_title">Pindai barcode (ISBN)</string>
+    <string name="scan_hint">Arahkan kamera ke barcode ISBN di belakang buku</string>
+    <string name="scan_manual_hint">Isi ISBN manual (13 digit)</string>
+    <string name="scan_invalid_isbn">Bukan ISBN yang valid. Periksa kembali angkanya.</string>
+    <string name="cover_save_failed">Gagal menyimpan foto. Silakan coba lagi.</string>
+    <string name="scan_camera_unavailable">Gagal membuka kamera. Silakan isi ISBN manual.</string>
 </resources>

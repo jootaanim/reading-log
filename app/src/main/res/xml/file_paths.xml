@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 책 표지 이미지 내부 저장소(filesDir/covers) -->
+    <files-path
+        name="covers"
+        path="covers/" />
+    <!-- 카메라로 찍은 원본 임시 파일(cacheDir/camera) — 저장 후 바로 삭제한다 -->
+    <cache-path
+        name="camera_cache"
+        path="camera/" />
+</paths>

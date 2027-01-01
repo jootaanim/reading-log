@@ -30,6 +30,7 @@ import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.MobileAds
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -38,6 +39,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import java.io.File
 import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
@@ -76,6 +78,40 @@ class MainActivity : AppCompatActivity() {
     internal var timerStopBtn: TextView? = null
     internal var timerTodayView: TextView? = null
     internal var timerBookNameView: TextView? = null
+
+    // ── 표지 사진 · OCR/ISBN 책 정보 검색 (v1.0.2)
+    internal var activeForm: BookFormFields? = null
+    internal var activeCoverEditor: CoverEditor? = null
+    /** 공개 도서 API 클라이언트 — 테스트에서는 가짜 구현을 끼워 넣는다. */
+    internal var bookApiClient: BookApiClient = RemoteBookApi()
+    /** 온디바이스 OCR 엔진 — 기본은 ML Kit(한국어+라틴). */
+    internal var ocrEngineFactory: () -> OcrEngine = { MlKitOcrEngine() }
+    /** 표지 이미지(후보 썸네일·공식 표지) 다운로드 */
+    internal var imageFetcher: HttpBytesFetcher = HttpBytesFetcher { url -> Http.fetchBytes(url) }
+    /** 네트워크·이미지 작업을 돌리는 디스패처 — 테스트에서는 Unconfined 로 바꿔 즉시 실행한다. */
+    internal var ioDispatcher: CoroutineDispatcher = Dispatchers.IO
+    internal val lookupScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    internal var pendingCameraFile: File? = null
+
+    // ── 표지 촬영 · 앨범 선택 · 카메라 권한 · ISBN 바코드 스캔 런처
+    internal val takePictureLauncher =
+        registerForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
+            onCameraPictureResult(ok)
+        }
+    internal val pickImageLauncher =
+        registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+            if (uri != null) onGalleryImagePicked(uri)
+        }
+    internal val requestCameraPermissionLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            if (granted) launchCameraCapture() else showCameraPermissionDialog()
+        }
+    internal val scanBarcodeLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == RESULT_OK) {
+                onIsbnScanned(result.data?.getStringExtra(BarcodeScanActivity.EXTRA_ISBN).orEmpty())
+            }
+        }
 
     // ── 백업·복원 (SAF — 저장소 권한 불필요)
     private val createCsvLauncher =
@@ -150,6 +186,9 @@ class MainActivity : AppCompatActivity() {
         timerJob?.cancel()
         timerJob = null
         timerScope.cancel()
+        lookupScope.cancel()
+        pendingCameraFile?.let { try { it.delete() } catch (_: Throwable) {} }
+        pendingCameraFile = null
         bannerAdView?.destroy()
         bannerAdView = null
         if (::db.isInitialized) db.close()

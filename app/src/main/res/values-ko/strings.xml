@@ -116,8 +116,8 @@
     <string name="settings_privacy">개인정보처리방침</string>
     <string name="privacy_policy">개인정보처리방침</string>
     <string name="settings_version">버전</string>
-    <string name="app_version_label">v1.0.1</string>
-    <string name="settings_local_only">모든 책·메모·독서 시간은 이 기기에만 저장돼요. 로그인이나 구독이 없고 서버로 보내는 정보도 없어요.</string>
+    <string name="app_version_label">v1.0.2</string>
+    <string name="settings_local_only">모든 책·메모·독서 시간은 이 기기에만 저장돼요. 로그인이나 구독이 없고, 표지·ISBN 검색을 실행할 때만 검색어·ISBN이 공개 도서 정보 서비스(Google Books, Open Library)로 전송돼요.</string>
     <string name="settings_admob_notice">이 앱은 Google AdMob 하단 배너 광고를 표시해요. 모든 기능은 무료이며, 로그인이나 구독이 없어요.</string>
     <string name="contact_title">문의하기 · 앱 정보</string>
     <string name="contact_operator">운영자</string>
@@ -131,4 +131,44 @@
     <string name="privacy_policy_url" translatable="false">https://jootaanim.github.io/reading-log/privacy-policy.html</string>
     <string name="contact_url" translatable="false">https://jootaanim.github.io/reading-log/contact.html</string>
     <string name="admob_banner_unit_id" translatable="false">ca-app-pub-4656291081553950/5561194574</string>
+    <string name="field_cover">표지 사진</string>
+    <string name="btn_cover_camera">표지 사진 찍기</string>
+    <string name="btn_cover_gallery">앨범에서 선택</string>
+    <string name="btn_scan_barcode">바코드(ISBN) 스캔</string>
+    <string name="btn_cover_search">표지 사진으로 책 정보 찾기</string>
+    <string name="btn_cover_remove">표지 지우기</string>
+    <string name="cover_photo_desc">책 표지 사진</string>
+    <string name="field_publisher">출판사</string>
+    <string name="field_publisher_hint">출판사 (선택)</string>
+    <string name="field_isbn">ISBN</string>
+    <string name="field_isbn_hint">ISBN (선택)</string>
+    <string name="field_description">책 소개</string>
+    <string name="cover_searching">표지 사진에서 글자를 읽고 책 정보를 찾는 중…</string>
+    <string name="cover_ocr_empty">표지에서 글자를 찾지 못했어요. 검색어를 직접 입력해 찾아보세요.</string>
+    <string name="cover_search_title">책 정보 찾기</string>
+    <string name="cover_search_hint">책 제목이나 저자 검색어</string>
+    <string name="btn_search">검색</string>
+    <string name="search_no_results">검색 결과가 없어요. 검색어를 고쳐 다시 검색하거나 직접 입력해 주세요.</string>
+    <string name="search_failed">책 정보를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.</string>
+    <string name="search_results_count">검색 결과 %1$d권</string>
+    <string name="cover_choice_title">표지 선택</string>
+    <string name="cover_choice_msg">공식 표지를 사용할까요, 찍은 사진을 그대로 사용할까요?</string>
+    <string name="btn_use_official_cover">공식 표지 사용</string>
+    <string name="btn_keep_my_photo">내 사진 유지</string>
+    <string name="toast_book_info_applied">책 정보를 불러왔어요</string>
+    <string name="cover_download_failed">공식 표지를 내려받지 못했어요. 입력한 정보는 그대로예요.</string>
+    <string name="isbn_not_found">일치하는 책 정보를 찾지 못했어요. 표지 사진 검색이나 직접 입력을 이용해 주세요</string>
+    <string name="isbn_looking_up">책 정보를 불러오는 중…</string>
+    <string name="btn_retry">다시 시도</string>
+    <string name="btn_manual_input">직접 입력</string>
+    <string name="btn_ok">확인</string>
+    <string name="camera_permission_title">카메라 권한이 필요해요</string>
+    <string name="camera_permission_msg">카메라 권한은 책 표지 촬영과 ISBN 바코드 스캔에만 사용돼요. 앨범에서 사진을 고르거나 설정에서 권한을 켤 수 있어요.</string>
+    <string name="btn_open_settings">설정 열기</string>
+    <string name="scan_title">바코드(ISBN) 스캔</string>
+    <string name="scan_hint">책 뒷면의 ISBN 바코드를 사각형 안에 비춰 주세요</string>
+    <string name="scan_manual_hint">ISBN 직접 입력 (13자리)</string>
+    <string name="scan_invalid_isbn">ISBN 형식이 아니에요. 숫자를 다시 확인해 주세요.</string>
+    <string name="cover_save_failed">사진을 저장하지 못했어요. 다시 시도해 주세요.</string>
+    <string name="scan_camera_unavailable">카메라를 열 수 없어요. ISBN을 직접 입력해 주세요.</string>
 </resources>

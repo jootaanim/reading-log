@@ -116,8 +116,8 @@
     <string name="settings_privacy">Privacy Policy</string>
     <string name="privacy_policy">Privacy Policy</string>
     <string name="settings_version">Version</string>
-    <string name="app_version_label">v1.0.1</string>
-    <string name="settings_local_only">All books, notes and reading time are stored only on this device. No login, no subscription, and nothing is sent to a server.</string>
+    <string name="app_version_label">v1.0.2</string>
+    <string name="settings_local_only">All books, notes and reading time are stored only on this device. No login or subscription. Only when you run a cover or ISBN search is the search term or ISBN sent to public book services (Google Books, Open Library).</string>
     <string name="settings_admob_notice">This app shows a bottom banner ad via Google AdMob. All features are free — no login, no subscription.</string>
     <string name="contact_title">Contact · App info</string>
     <string name="contact_operator">Operator</string>
@@ -131,4 +131,44 @@
     <string name="privacy_policy_url" translatable="false">https://jootaanim.github.io/reading-log/privacy-policy.html</string>
     <string name="contact_url" translatable="false">https://jootaanim.github.io/reading-log/contact.html</string>
     <string name="admob_banner_unit_id" translatable="false">ca-app-pub-4656291081553950/5561194574</string>
+    <string name="field_cover">Cover photo</string>
+    <string name="btn_cover_camera">Take cover photo</string>
+    <string name="btn_cover_gallery">Choose from album</string>
+    <string name="btn_scan_barcode">Scan barcode (ISBN)</string>
+    <string name="btn_cover_search">Find book info from cover photo</string>
+    <string name="btn_cover_remove">Remove cover</string>
+    <string name="cover_photo_desc">Book cover photo</string>
+    <string name="field_publisher">Publisher</string>
+    <string name="field_publisher_hint">Publisher (optional)</string>
+    <string name="field_isbn">ISBN</string>
+    <string name="field_isbn_hint">ISBN (optional)</string>
+    <string name="field_description">About this book</string>
+    <string name="cover_searching">Reading the cover and looking up the book…</string>
+    <string name="cover_ocr_empty">No text found on the cover. Type a search term to look it up.</string>
+    <string name="cover_search_title">Find book info</string>
+    <string name="cover_search_hint">Search by title or author</string>
+    <string name="btn_search">Search</string>
+    <string name="search_no_results">No results. Edit the search term and try again, or enter the details yourself.</string>
+    <string name="search_failed">Couldn’t load book info. Check your internet connection and try again.</string>
+    <string name="search_results_count">%1$d results</string>
+    <string name="cover_choice_title">Choose a cover</string>
+    <string name="cover_choice_msg">Use the official cover or keep your photo?</string>
+    <string name="btn_use_official_cover">Use official cover</string>
+    <string name="btn_keep_my_photo">Keep my photo</string>
+    <string name="toast_book_info_applied">Book info loaded</string>
+    <string name="cover_download_failed">Couldn’t download the official cover. The book details are kept.</string>
+    <string name="isbn_not_found">No matching book found. Try searching with a cover photo or enter the details yourself.</string>
+    <string name="isbn_looking_up">Looking up book info…</string>
+    <string name="btn_retry">Retry</string>
+    <string name="btn_manual_input">Enter manually</string>
+    <string name="btn_ok">OK</string>
+    <string name="camera_permission_title">Camera permission needed</string>
+    <string name="camera_permission_msg">Camera access is used only for taking cover photos and scanning ISBN barcodes. You can pick a photo from your album or turn on the permission in Settings.</string>
+    <string name="btn_open_settings">Open settings</string>
+    <string name="scan_title">Scan barcode (ISBN)</string>
+    <string name="scan_hint">Point the camera at the ISBN barcode on the back of the book</string>
+    <string name="scan_manual_hint">Enter ISBN manually (13 digits)</string>
+    <string name="scan_invalid_isbn">That isn’t a valid ISBN. Please check the digits.</string>
+    <string name="cover_save_failed">Couldn’t save the photo. Please try again.</string>
+    <string name="scan_camera_unavailable">Couldn’t open the camera. Please enter the ISBN manually.</string>
 </resources>

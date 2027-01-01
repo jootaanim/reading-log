@@ -175,6 +175,10 @@ object BackupCodec {
                     put("finishedAt", b.finishedAt)
                     put("createdAt", b.createdAt)
                     put("updatedAt", b.updatedAt)
+                    put("publisher", b.publisher)
+                    put("isbn", b.isbn)
+                    put("description", b.description)
+                    put("coverPath", b.coverPath)
                 }
             )
         }
@@ -239,6 +243,10 @@ object BackupCodec {
                     finishedAt = o.optLong("finishedAt", 0L),
                     createdAt = o.optLong("createdAt", 0L),
                     updatedAt = o.optLong("updatedAt", 0L),
+                    publisher = o.optString("publisher", ""),
+                    isbn = o.optString("isbn", ""),
+                    description = o.optString("description", ""),
+                    coverPath = o.optString("coverPath", ""),
                 )
             )
         }
