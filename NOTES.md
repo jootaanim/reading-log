@@ -66,7 +66,7 @@
 ## 8. 테스트 · 검수 스크린샷
 - 테스트 108건 (기존 78 + 신규 30): `BookLookupTest` 15 · `CoverLookupFlowTest` 14 · `CoverScreenshotTest` 1
 - 로컬 검증(호스트 부하로 클래스별 분할 실행, 모두 통과): BookLookupTest · CoverLookupFlowTest · CoverScreenshotTest · MainActivityTest 29 · AdOnlyTest 10 · ScreenshotRenderTest 1 · ReadingStoreTest 13 · ReadingStatsTest 8 · BackupCodecTest 8 · BrandingAndLocaleTest 9
-- GitHub Actions CI(`android.yml`): debug+release 테스트 전체 + assembleDebug + assembleRelease/bundleRelease — run `53080328857` (commit `c6b56de`) **success**
+- GitHub Actions CI(`android.yml`): debug+release 테스트 전체 + assembleDebug + assembleRelease/bundleRelease — run `53080328857` (commit `c6b56de`) **success**, run `53083869152` (commit `9e4cb6d`) **success**
 - 검수 스크린샷(1080×1920, Robolectric NATIVE 실제 렌더): `downloads/reading-log-v1.0.2-screenshots/`
   - `01_add_book_cover_buttons.png` — 책 추가 화면(표지 미리보기 + 표지 사진 찍기 / 앨범에서 선택 / 바코드(ISBN) 스캔)
   - `02_cover_search_candidates.png` — 표지 OCR 검색 후보 선택(수정 가능한 검색어 + 후보 4권: 썸네일·제목·저자·출판사·쪽수)
@@ -76,6 +76,7 @@
 ## 9. 저장소 · CI · Pages
 - GitHub: https://github.com/jootaanim/reading-log · 기능 커밋 `c6b56def7435e87f567f8bdf6aeab045c867c05d`
 - CI run: https://github.com/jootaanim/reading-log/actions/runs/53080328857 — success
+- 후속 테스트 최적화 커밋 `9e4cb6d3ae32e2933e37b6cc37919906c2537bb3`(AdOnlyTest 산출물 스캔 대용량 최적화) → CI run `53083869152` success
 - Pages 배포: run `53080327006` (commit `c6b56de`) success — https://jootaanim.github.io/reading-log/ · `/privacy-policy.html` · `/contact.html` 모두 HTTP 200, `버전 1.0.2`·CAMERA·Google Books·Open Library·온디바이스 문구 확인
 
 ## 10. 미검증 사항
