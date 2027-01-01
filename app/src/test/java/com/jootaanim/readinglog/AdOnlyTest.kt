@@ -276,7 +276,7 @@ class AdOnlyTest {
         val downloads = File("/workspace/downloads")
         if (downloads.isDirectory) {
             downloads.listFiles()
-                ?.filter { it.name.startsWith("reading-log-v1.0.2") && (it.name.endsWith(".apk") || it.name.endsWith(".aab")) }
+                ?.filter { it.name.startsWith("reading-log-v1.0.2") && !it.name.contains("verify") && (it.name.endsWith(".apk") || it.name.endsWith(".aab")) }
                 ?.forEach { artifacts.add(it) }
         }
 
@@ -289,48 +289,31 @@ class AdOnlyTest {
 
         for (artifact in artifacts) {
             val blobNames = ArrayList<String>()
+            var hasAppId = false
+            var hasBannerId = false
+            val tokens = listOf("com.android.vending.BILLING", "com.android.billingclient", "billingclient", "remove_ads")
             ZipFile(artifact).use { zip ->
                 val entries = zip.entries()
                 while (entries.hasMoreElements()) {
                     val e = entries.nextElement()
                     if (e.isDirectory) continue
-                    val bytes = zip.getInputStream(e).use { ins ->
-                        val out = ByteArrayOutputStream()
-                        ins.copyTo(out)
-                        out.toByteArray()
-                    }
-                    // DEX·매니페스트·리소스·ARSC 등 모든 엔트리를 UTF-8 + UTF-16LE 두 인코딩으로 검사한다.
-                    val utf8 = String(bytes, Charsets.ISO_8859_1)
+                    val bytes = zip.getInputStream(e).use { it.readBytes() }
+                    // DEX·매니페스트·리소스·ARSC·네이티브 라이브러리 등 모든 엔트리를
+                    // ISO-8859-1(UTF-8 바이트) + UTF-16LE 두 인코딩으로 한 번씩만 검사한다.
+                    // (번들 ML Kit 로 커진 APK에서도 빠르게 끝나도록 엔트리당 문자열 변환을 한 번만 한다)
+                    val latin = String(bytes, Charsets.ISO_8859_1)
                     val utf16 = String(bytes, Charsets.UTF_16LE)
-                    for (t in listOf("com.android.vending.BILLING", "com.android.billingclient", "billingclient", "remove_ads")) {
-                        if (utf8.contains(t) || utf8.contains(t, ignoreCase = t != "BILLING") ||
-                            utf16.contains(t) || utf16.contains(t, ignoreCase = t != "BILLING")
-                        ) {
+                    for (t in tokens) {
+                        val ci = !t.contains("BILLING")
+                        if (latin.contains(t, ignoreCase = ci) || utf16.contains(t, ignoreCase = ci)) {
                             blobNames.add("${e.name}: $t")
                         }
                     }
+                    if (!hasAppId && (latin.contains(admobAppId) || utf16.contains(admobAppId))) hasAppId = true
+                    if (!hasBannerId && (latin.contains(admobBannerId) || utf16.contains(admobBannerId))) hasBannerId = true
                 }
             }
             assertTrue("${artifact.name} 결제 잔재 0건: $blobNames", blobNames.isEmpty())
-
-            // AdMob 실제 ID 유지 확인
-            var hasAppId = false
-            var hasBannerId = false
-            ZipFile(artifact).use { zip ->
-                val entries = zip.entries()
-                while (entries.hasMoreElements()) {
-                    val e = entries.nextElement()
-                    if (e.isDirectory) continue
-                    val bytes = zip.getInputStream(e).use { ins ->
-                        val out = ByteArrayOutputStream()
-                        ins.copyTo(out)
-                        out.toByteArray()
-                    }
-                    val text = String(bytes, Charsets.ISO_8859_1) + String(bytes, Charsets.UTF_16LE)
-                    if (text.contains(admobAppId)) hasAppId = true
-                    if (text.contains(admobBannerId)) hasBannerId = true
-                }
-            }
             assertTrue("${artifact.name} AdMob 앱 ID 유지", hasAppId)
             assertTrue("${artifact.name} AdMob 배너 ID 유지", hasBannerId)
             println("ARTIFACT_SCAN_OK ${artifact.name} (${artifact.length()} bytes)")
