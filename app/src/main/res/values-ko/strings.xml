@@ -116,7 +116,7 @@
     <string name="settings_privacy">개인정보처리방침</string>
     <string name="privacy_policy">개인정보처리방침</string>
     <string name="settings_version">버전</string>
-    <string name="app_version_label">v1.0.2</string>
+    <string name="app_version_label">v1.0.3</string>
     <string name="settings_local_only">모든 책·메모·독서 시간은 이 기기에만 저장돼요. 로그인이나 구독이 없고, 표지·ISBN 검색을 실행할 때만 검색어·ISBN이 공개 도서 정보 서비스(Google Books, Open Library)로 전송돼요.</string>
     <string name="settings_admob_notice">이 앱은 Google AdMob 하단 배너 광고를 표시해요. 모든 기능은 무료이며, 로그인이나 구독이 없어요.</string>
     <string name="contact_title">문의하기 · 앱 정보</string>
@@ -171,4 +171,21 @@
     <string name="scan_invalid_isbn">ISBN 형식이 아니에요. 숫자를 다시 확인해 주세요.</string>
     <string name="cover_save_failed">사진을 저장하지 못했어요. 다시 시도해 주세요.</string>
     <string name="scan_camera_unavailable">카메라를 열 수 없어요. ISBN을 직접 입력해 주세요.</string>
+    <string name="book_search_section">제목·저자로 책 찾기</string>
+    <string name="book_search_query_hint">책 제목 또는 저자 이름 입력</string>
+    <string name="search_scope_all">전체</string>
+    <string name="search_scope_title">제목</string>
+    <string name="search_scope_author">저자</string>
+    <string name="search_empty_query">검색할 제목이나 저자를 입력해 주세요</string>
+    <string name="btn_search_title_author">제목·저자로 검색</string>
+    <string name="scan_foreign_title">다른 언어 판본을 찾았어요</string>
+    <string name="scan_foreign_msg">%1$s 판본이에요. 제목이나 저자로 한국어판을 찾아볼까요?</string>
+    <string name="btn_search_korean_edition">한국어판 검색</string>
+    <string name="btn_use_this_info">이 정보 사용</string>
+    <string name="settings_section_share">공유 · 더 알아보기</string>
+    <string name="settings_share_app">앱 공유하기</string>
+    <string name="settings_share_app_desc">친구에게 초간단독서기록을 알려 주세요</string>
+    <string name="share_app_text">%1$s — 가입 없이 쓰는 가장 가벼운 독서기록 앱\n%2$s</string>
+    <string name="settings_more_apps">개발자의 다른 앱 보기</string>
+    <string name="settings_more_apps_desc">개발자가 만든 다른 앱을 둘러보세요</string>
 </resources>

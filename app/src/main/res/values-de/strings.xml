@@ -116,7 +116,7 @@
     <string name="settings_privacy">Datenschutzerklärung</string>
     <string name="privacy_policy">Datenschutzerklärung</string>
     <string name="settings_version">Version</string>
-    <string name="app_version_label">v1.0.2</string>
+    <string name="app_version_label">v1.0.3</string>
     <string name="settings_local_only">Alle Bücher, Notizen und Lesezeiten werden nur auf diesem Gerät gespeichert. Kein Login, kein Abo. Nur bei einer Cover- oder ISBN-Suche werden Suchbegriff oder ISBN an öffentliche Buchdienste (Google Books, Open Library) gesendet.</string>
     <string name="settings_admob_notice">Diese App zeigt ein unteres Banner über Google AdMob. Alle Funktionen sind kostenlos – kein Login, kein Abo.</string>
     <string name="contact_title">Kontakt · App-Info</string>
@@ -171,4 +171,21 @@
     <string name="scan_invalid_isbn">Das ist keine gültige ISBN. Bitte prüfe die Ziffern.</string>
     <string name="cover_save_failed">Foto konnte nicht gespeichert werden. Bitte erneut versuchen.</string>
     <string name="scan_camera_unavailable">Kamera konnte nicht geöffnet werden. Bitte gib die ISBN selbst ein.</string>
+    <string name="book_search_section">Online nach Titel oder Autor suchen</string>
+    <string name="book_search_query_hint">Titel oder Autor eingeben</string>
+    <string name="search_scope_all">Alle</string>
+    <string name="search_scope_title">Titel</string>
+    <string name="search_scope_author">Autor</string>
+    <string name="search_empty_query">Bitte Titel oder Autor zum Suchen eingeben</string>
+    <string name="btn_search_title_author">Nach Titel und Autor suchen</string>
+    <string name="scan_foreign_title">Ausgabe in einer anderen Sprache gefunden</string>
+    <string name="scan_foreign_msg">Ausgabe „%1$s“. Nach Titel oder Autor nach einer koreanischen Ausgabe suchen?</string>
+    <string name="btn_search_korean_edition">Koreanische Ausgabe suchen</string>
+    <string name="btn_use_this_info">Diese Infos verwenden</string>
+    <string name="settings_section_share">Teilen &amp; mehr</string>
+    <string name="settings_share_app">App teilen</string>
+    <string name="settings_share_app_desc">Freunden vom Einfachen Lesetagebuch erzählen</string>
+    <string name="share_app_text">%1$s – eine einfache Lesetagebuch-App ohne Anmeldung.\n%2$s</string>
+    <string name="settings_more_apps">Weitere Apps des Entwicklers</string>
+    <string name="settings_more_apps_desc">Andere Apps des Entwicklers entdecken</string>
 </resources>

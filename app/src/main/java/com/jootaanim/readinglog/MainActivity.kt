@@ -28,6 +28,7 @@ import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.MobileAds
+import com.google.android.gms.ads.RequestConfiguration
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
@@ -82,8 +83,8 @@ class MainActivity : AppCompatActivity() {
     // ── 표지 사진 · OCR/ISBN 책 정보 검색 (v1.0.2)
     internal var activeForm: BookFormFields? = null
     internal var activeCoverEditor: CoverEditor? = null
-    /** 공개 도서 API 클라이언트 — 테스트에서는 가짜 구현을 끼워 넣는다. */
-    internal var bookApiClient: BookApiClient = RemoteBookApi()
+    /** 공개 도서 API 클라이언트 — 테스트에서는 가짜 구현을 끼워 넣는다. 앱 언어가 한국어면 한국어판을 먼저 찾는다. */
+    internal var bookApiClient: BookApiClient = RemoteBookApi(koreanUi = { isKoreanUi() })
     /** 온디바이스 OCR 엔진 — 기본은 ML Kit(한국어+라틴). */
     internal var ocrEngineFactory: () -> OcrEngine = { MlKitOcrEngine() }
     /** 표지 이미지(후보 썸네일·공식 표지) 다운로드 */
@@ -232,7 +233,7 @@ class MainActivity : AppCompatActivity() {
         val row = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(22f), dp(14f), dp(18f), dp(8f))
+            setPadding(dp(22f), dp(14f), dp(22f), dp(8f))
             tag = "header_row"
         }
         val titles = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
@@ -248,23 +249,7 @@ class MainActivity : AppCompatActivity() {
             LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(4f) }
         )
         row.addView(titles, LinearLayout.LayoutParams(0, WRAP, 1f))
-
-        val info = TextView(this).apply {
-            text = "i"
-            gravity = Gravity.CENTER
-            setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 17f)
-            setTextColor(col(R.color.brand))
-            typeface = boldTypeface()
-            includeFontPadding = false
-            contentDescription = getString(R.string.header_info_desc)
-            background = rippleBg(col(R.color.brand_soft), 18f)
-            isClickable = true
-            isFocusable = true
-            tag = "header_info"
-            layoutParams = LinearLayout.LayoutParams(dp(36f), dp(36f))
-            setOnClickListener { showContactDialog() }
-        }
-        row.addView(info)
+        // v1.0.3 — 헤더의 ⓘ(문의하기·앱 정보) 버튼을 없애고 더보기(설정) 탭의 '문의하기 · 앱 정보'로 일원화했다.
         return row
     }
 
@@ -654,6 +639,12 @@ class MainActivity : AppCompatActivity() {
     private fun setupBanner() {
         if (isTestEnvironment()) return
         try {
+            // 18세 이상 성인 광고·도박·주류·선정적 광고가 노출되지 않도록 초기화 전에 전체이용가(G) 상한을 전역 적용한다.
+            MobileAds.setRequestConfiguration(
+                RequestConfiguration.Builder()
+                    .setMaxAdContentRating(RequestConfiguration.MAX_AD_CONTENT_RATING_G)
+                    .build()
+            )
             MobileAds.initialize(this) {}
             val widthDp = resources.configuration.screenWidthDp
             val adView = AdView(this).apply {
@@ -703,6 +694,13 @@ class MainActivity : AppCompatActivity() {
     internal fun handleBannerLoaded() {
         bannerLoaded = true
         bannerSlot.visibility = View.VISIBLE
+    }
+
+    /** 현재 앱 UI 언어가 한국어인지 — 도서 검색 시 한국어판을 우선 조회하는 기준. */
+    internal fun isKoreanUi(): Boolean {
+        val locales = resources.configuration.locales
+        val lang = if (locales.size() > 0) locales[0].language else Locale.getDefault().language
+        return lang.equals("ko", ignoreCase = true)
     }
 
     /** Robolectric 같은 테스트 환경인지 — 테스트에서는 광고 SDK 를 초기화하지 않는다. */

@@ -13,7 +13,11 @@ import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 import java.net.URLEncoder
+import java.util.Locale
 import java.util.concurrent.TimeUnit
+
+/** 검색 범위 — 전체(제목·저자 자연 검색) / 제목 / 저자. */
+enum class SearchScope { ALL, TITLE, AUTHOR }
 
 /** 인터넷 도서 정보에서 찾은 책 한 권의 정보. */
 data class BookInfo(
@@ -25,6 +29,10 @@ data class BookInfo(
     val description: String = "",
     val coverUrl: String = "",
     val source: String = "",
+    /** Google Books `volumeInfo.language` / Open Library language (보통 "ko", "en" ….). 모르면 빈 문자열. */
+    val language: String = "",
+    /** 응답의 모든 industryIdentifiers 를 ISBN-13 으로 정규화한 목록(정확 ISBN 일치 판별용). */
+    val identifiers: List<String> = emptyList(),
 )
 
 /** OCR 이 읽은 글자 줄 하나 — boundingBox 높이(heightPx)로 글자 크기를 가늠한다. */
@@ -95,77 +103,131 @@ interface BookApiClient {
     @Throws(IOException::class)
     fun search(query: String): List<BookInfo>
 
+    /** 검색 범위(전체/제목/저자)를 지정한 검색. 기본 구현은 범위 없이 검색한다. */
+    @Throws(IOException::class)
+    fun search(query: String, scope: SearchScope): List<BookInfo> = search(query)
+
     @Throws(IOException::class)
     fun lookupByIsbn(isbn13: String): BookInfo?
 }
 
 class RemoteBookApi(
     private val textFetcher: HttpTextFetcher = HttpTextFetcher { url -> Http.fetchText(url) },
+    /** 앱 UI 언어가 한국어인지 — 한국어 ISBN·한글 검색어가 아니어도 한국어판을 먼저 찾는다. */
+    private val koreanUi: () -> Boolean = { Locale.getDefault().language == "ko" },
 ) : BookApiClient {
 
-    override fun search(query: String): List<BookInfo> {
+    private fun wantsKorean(text: String): Boolean =
+        koreanUi() || BookApi.containsHangul(text) || IsbnUtils.isKoreanIsbn(text)
+
+    override fun search(query: String): List<BookInfo> = search(query, SearchScope.ALL)
+
+    override fun search(query: String, scope: SearchScope): List<BookInfo> {
         val q = query.trim()
         if (q.isEmpty()) return emptyList()
-        var networkError: IOException? = null
-        // 1차: Google Books
-        try {
-            val json = textFetcher.get(BookApi.googleSearchUrl(q))
-            if (json != null) {
-                val list = BookApi.parseGoogleVolumes(json)
-                if (list.isNotEmpty()) return list
-            }
-        } catch (e: IOException) {
-            networkError = e
-        }
-        // 2차: Open Library
-        try {
-            val json = textFetcher.get(BookApi.openLibrarySearchUrl(q))
-            if (json != null) {
-                val list = BookApi.parseOpenLibrarySearch(json)
-                if (list.isNotEmpty()) return list
-            }
-            networkError = null
-        } catch (e: IOException) {
-            if (networkError == null) networkError = e
-        }
-        if (networkError != null) throw networkError
-        return emptyList()
-    }
+        val preferKorean = wantsKorean(q)
 
-    override fun lookupByIsbn(isbn13: String): BookInfo? {
-        val isbn = IsbnUtils.toIsbn13(isbn13) ?: return null
-        var googleThrew: IOException? = null
-        // 1차: Google Books (isbn:{isbn})
-        try {
-            val json = textFetcher.get(BookApi.googleIsbnUrl(isbn))
-            if (json != null) {
-                val list = BookApi.parseGoogleVolumes(json)
-                val exact = list.firstOrNull { it.isbn.isEmpty() || it.isbn == isbn }
-                if (exact != null) {
-                    return exact.copy(
-                        isbn = isbn,
-                        coverUrl = exact.coverUrl.ifBlank { BookApi.openLibraryCoverUrl(isbn) },
-                    )
-                }
-            }
-        } catch (e: IOException) {
-            googleThrew = e
+        // Google Books 시도 순서:
+        //  - 한국어 우선이면 1차 langRestrict=ko → (한국어 후보가 없으면) 2차 언어 제한 해제
+        //  - 범위(제목/저자) 연산자로 결과가 없으면 일반 검색어로 한 번 더 시도
+        val attempts = ArrayList<Pair<SearchScope, String?>>()
+        if (preferKorean) attempts.add(scope to BookApi.LANG_KO)
+        attempts.add(scope to null)
+        if (scope != SearchScope.ALL) {
+            if (preferKorean) attempts.add(SearchScope.ALL to BookApi.LANG_KO)
+            attempts.add(SearchScope.ALL to null)
         }
-        // 2차: Open Library api/books
-        var olThrew: IOException? = null
-        try {
-            val json = textFetcher.get(BookApi.openLibraryIsbnUrl(isbn))
-            if (json != null) {
-                val info = BookApi.parseOpenLibraryIsbn(json, isbn)
-                if (info != null) {
-                    return info.copy(coverUrl = info.coverUrl.ifBlank { BookApi.openLibraryCoverUrl(isbn) })
+
+        val googleResults = ArrayList<BookInfo>()
+        var googleThrew: IOException? = null
+        var googleAnswered = false
+        for ((sc, lang) in attempts) {
+            try {
+                val json = textFetcher.get(BookApi.googleSearchUrl(q, sc, lang))
+                googleAnswered = true
+                val list = if (json != null) BookApi.parseGoogleVolumes(json) else emptyList()
+                googleResults.addAll(list)
+                if (list.isEmpty()) continue
+                if (preferKorean) {
+                    if (list.any { BookApi.isKoreanCandidate(it) }) break
+                } else {
+                    break
                 }
+            } catch (e: IOException) {
+                if (googleThrew == null) googleThrew = e
+            }
+        }
+        var merged = BookApi.koreanFirst(googleResults)
+        if (merged.isNotEmpty() && (!preferKorean || merged.any { BookApi.isKoreanCandidate(it) })) {
+            return merged
+        }
+
+        // Open Library 폴백 — Google 결과가 없거나, 한국어 우선 검색인데 한국어 후보가 없을 때.
+        var olThrew: IOException? = null
+        var olAnswered = false
+        try {
+            val json = textFetcher.get(BookApi.openLibrarySearchUrl(q, scope))
+            olAnswered = true
+            if (json != null) {
+                merged = BookApi.koreanFirst(merged + BookApi.parseOpenLibrarySearch(json))
             }
         } catch (e: IOException) {
             olThrew = e
         }
-        // 두 API 모두 네트워크 오류일 때만 오류로 올린다 — 한쪽이라도 응답했으면 "결과 없음".
-        if (googleThrew != null && olThrew != null) throw googleThrew
+        if (merged.isNotEmpty()) return merged
+        // 모든 시도가 네트워크 오류일 때만 오류로 올린다 — 한 쪽이라도 응답했으면 "결과 없음".
+        if (googleThrew != null && !googleAnswered && olThrew != null && !olAnswered) throw googleThrew
+        return emptyList()
+    }
+
+    private fun finishIsbn(info: BookInfo, isbn: String): BookInfo =
+        info.copy(isbn = isbn, coverUrl = info.coverUrl.ifBlank { BookApi.openLibraryCoverUrl(isbn) })
+
+    override fun lookupByIsbn(isbn13: String): BookInfo? {
+        val isbn = IsbnUtils.toIsbn13(isbn13) ?: return null
+        val preferKorean = wantsKorean(isbn)
+        val collected = ArrayList<BookInfo>()
+        var googleThrew: IOException? = null
+        var googleAnswered = false
+        var olThrew: IOException? = null
+        var olAnswered = false
+
+        fun fetchGoogle(langRestrict: String?): List<BookInfo> {
+            return try {
+                val json = textFetcher.get(BookApi.googleIsbnUrl(isbn, langRestrict))
+                googleAnswered = true
+                if (json != null) BookApi.parseGoogleVolumes(json) else emptyList()
+            } catch (e: IOException) {
+                if (googleThrew == null) googleThrew = e
+                emptyList()
+            }
+        }
+
+        // 1차: 한국어 우선이면 Google Books `isbn:` + langRestrict=ko
+        if (preferKorean) {
+            collected.addAll(fetchGoogle(BookApi.LANG_KO))
+            val korean = BookApi.pickBestIsbnCandidate(collected, isbn)
+            if (korean != null && BookApi.isKoreanCandidate(korean)) return finishIsbn(korean, isbn)
+        }
+        // 2차: Google Books `isbn:` — 언어 제한 없음(폴백)
+        val general = fetchGoogle(null)
+        collected.addAll(general)
+        val best = BookApi.pickBestIsbnCandidate(collected, isbn)
+        if (best != null) return finishIsbn(best, isbn)
+        // 3차: Open Library api/books
+        try {
+            val json = textFetcher.get(BookApi.openLibraryIsbnUrl(isbn))
+            olAnswered = true
+            if (json != null) {
+                BookApi.parseOpenLibraryIsbn(json, isbn)?.let { collected.add(it) }
+            }
+        } catch (e: IOException) {
+            olThrew = e
+        }
+        val bestAll = BookApi.pickBestIsbnCandidate(collected, isbn)
+        if (bestAll != null) return finishIsbn(bestAll, isbn)
+        // 모든 시도가 네트워크 오류일 때만 오류로 올린다 — 한 쪽이라도 응답했으면 "결과 없음".
+        if (googleThrew != null && !googleAnswered && olThrew != null && !olAnswered) throw googleThrew
         return null
     }
 }
@@ -174,18 +236,118 @@ class RemoteBookApi(
 object BookApi {
     const val SOURCE_GOOGLE = "google"
     const val SOURCE_OPENLIBRARY = "openlibrary"
+    const val LANG_KO = "ko"
+
+    private val HANGUL = Regex("[\\uAC00-\\uD7A3\\u1100-\\u11FF\\u3130-\\u318F]")
+
+    /** 한글(가-힣·자모)이 하나라도 들어 있는지. */
+    fun containsHangul(text: String): Boolean = HANGUL.containsMatchIn(text)
+
+    /** Google Books·Open Library 언어 코드를 소문자 ISO 코드(ko, en …)로 맞춘다. */
+    fun normalizeLanguage(raw: String): String {
+        val value = raw.trim().lowercase(Locale.ROOT)
+        if (value.isEmpty()) return ""
+        val core = value.substringAfterLast('/').substringAfterLast(':').trim()
+        return when (core) {
+            "kor", "ko", "korean" -> "ko"
+            "eng", "en", "english" -> "en"
+            "jpn", "ja", "japanese" -> "ja"
+            "chi", "zho", "zh", "chinese" -> "zh"
+            "spa", "es" -> "es"
+            "por", "pt" -> "pt"
+            "ger", "deu", "de" -> "de"
+            "fre", "fra", "fr" -> "fr"
+            "ind", "id" -> "id"
+            "vie", "vi" -> "vi"
+            else -> core
+        }
+    }
+
+    /** 한국어 판본 후보인지 — language 가 ko 이거나 제목·저자·출판사에 한글이 포함. */
+    fun isKoreanCandidate(info: BookInfo): Boolean =
+        info.language.equals(LANG_KO, ignoreCase = true) ||
+            containsHangul(info.title) || containsHangul(info.author) || containsHangul(info.publisher)
+
+    /** 외국어 판본으로 보이는지 — 언어가 한국어가 아닌 것으로 확인되고 한글 표기가 전혀 없음. */
+    fun isForeignEdition(info: BookInfo): Boolean =
+        info.language.isNotBlank() && !info.language.equals(LANG_KO, ignoreCase = true) &&
+            !containsHangul(info.title) && !containsHangul(info.author) && !containsHangul(info.publisher)
+
+    /**
+     * ISBN 이 같은 책의 중복 후보를 정리한다(ISBN 이 있으면 ISBN, 없으면 제목+저자).
+     * 같은 ISBN 에 다른 언어 판본이 섞여 있으면 한국어 판본을 남긴다.
+     */
+    fun dedupeBooks(list: List<BookInfo>): List<BookInfo> {
+        val index = HashMap<String, Int>()
+        val out = ArrayList<BookInfo>()
+        for (b in list) {
+            val key = if (b.isbn.isNotBlank()) "isbn:${b.isbn}"
+            else "t:${b.title.trim().lowercase(Locale.ROOT)}|${b.author.trim().lowercase(Locale.ROOT)}"
+            val at = index[key]
+            if (at == null) {
+                index[key] = out.size
+                out.add(b)
+            } else if (!isKoreanCandidate(out[at]) && isKoreanCandidate(b)) {
+                out[at] = b
+            }
+        }
+        return out
+    }
+
+    /** 한국어 후보(language == ko 또는 한글 포함)를 최우선으로 정렬한다. 같은 순위는 원래 순서를 유지. */
+    fun koreanFirst(list: List<BookInfo>): List<BookInfo> =
+        dedupeBooks(list).sortedByDescending { if (isKoreanCandidate(it)) 1 else 0 }
+
+    /**
+     * ISBN 조회 결과 여러 판본이 섞였을 때 가장 적합한 하나를 고른다.
+     * 1) 요청 ISBN 과 정확히 일치하는 industryIdentifiers 를 가진 항목 우선(없으면 전체)
+     * 2) 그중 한국어 판본 우선
+     */
+    fun pickBestIsbnCandidate(candidates: List<BookInfo>, isbn: String): BookInfo? {
+        if (candidates.isEmpty()) return null
+        val exact = candidates.filter {
+            it.isbn == isbn || it.identifiers.contains(isbn) ||
+                (it.isbn.isEmpty() && it.identifiers.isEmpty())
+        }
+        val pool = if (exact.isNotEmpty()) exact else candidates
+        return koreanFirst(pool).firstOrNull()
+    }
 
     private fun enc(s: String): String = URLEncoder.encode(s, "UTF-8").replace("+", "%20")
 
-    fun googleSearchUrl(query: String): String =
-        "https://www.googleapis.com/books/v1/volumes?q=${enc(query)}&maxResults=8&printType=books"
+    private fun quotePhrase(q: String): String = "\"" + q.replace("\"", "") + "\""
 
-    fun googleIsbnUrl(isbn13: String): String =
-        "https://www.googleapis.com/books/v1/volumes?q=isbn:${enc(isbn13)}&maxResults=5"
+    fun googleSearchUrl(
+        query: String,
+        scope: SearchScope = SearchScope.ALL,
+        langRestrict: String? = null,
+    ): String {
+        val q = when (scope) {
+            SearchScope.ALL -> query.trim()
+            SearchScope.TITLE -> "intitle:" + quotePhrase(query.trim())
+            SearchScope.AUTHOR -> "inauthor:" + quotePhrase(query.trim())
+        }
+        val sb = StringBuilder("https://www.googleapis.com/books/v1/volumes?q=").append(enc(q))
+        if (!langRestrict.isNullOrBlank()) sb.append("&langRestrict=").append(enc(langRestrict))
+        sb.append("&maxResults=8&printType=books")
+        return sb.toString()
+    }
 
-    fun openLibrarySearchUrl(query: String): String =
-        "https://openlibrary.org/search.json?q=${enc(query)}&limit=5"
+    fun googleIsbnUrl(isbn13: String, langRestrict: String? = null): String {
+        val sb = StringBuilder("https://www.googleapis.com/books/v1/volumes?q=isbn:").append(enc(isbn13))
+        if (!langRestrict.isNullOrBlank()) sb.append("&langRestrict=").append(enc(langRestrict))
+        sb.append("&maxResults=5")
+        return sb.toString()
+    }
 
+    fun openLibrarySearchUrl(query: String, scope: SearchScope = SearchScope.ALL): String {
+        val field = when (scope) {
+            SearchScope.TITLE -> "title"
+            SearchScope.AUTHOR -> "author"
+            SearchScope.ALL -> "q"
+        }
+        return "https://openlibrary.org/search.json?${field}=${enc(query.trim())}&limit=5"
+    }
     fun openLibraryIsbnUrl(isbn13: String): String =
         "https://openlibrary.org/api/books?bibkeys=ISBN:${enc(isbn13)}&jscmd=data&format=json"
 
@@ -235,25 +397,19 @@ object BookApi {
             val cover = httpsUrl(imageLinks?.optString("thumbnail", "") ?: "")
                 .ifBlank { httpsUrl(imageLinks?.optString("smallThumbnail", "") ?: "") }
             var isbn13 = ""
+            val identifiers = ArrayList<String>()
             val ids = vi.optJSONArray("industryIdentifiers")
             if (ids != null) {
                 for (j in 0 until ids.length()) {
                     val idObj = ids.optJSONObject(j) ?: continue
                     val type = idObj.optString("type", "")
                     val value = idObj.optString("identifier", "")
-                    if (type == "ISBN_13") {
-                        IsbnUtils.toIsbn13(value)?.let { isbn13 = it }
-                        if (isbn13.isNotEmpty()) break
+                    IsbnUtils.toIsbn13(value)?.let { id13 ->
+                        if (!identifiers.contains(id13)) identifiers.add(id13)
+                        if (type == "ISBN_13" && isbn13.isEmpty()) isbn13 = id13
                     }
                 }
-                if (isbn13.isEmpty()) {
-                    for (j in 0 until ids.length()) {
-                        val idObj = ids.optJSONObject(j) ?: continue
-                        val value = idObj.optString("identifier", "")
-                        IsbnUtils.toIsbn13(value)?.let { isbn13 = it }
-                        if (isbn13.isNotEmpty()) break
-                    }
-                }
+                if (isbn13.isEmpty() && identifiers.isNotEmpty()) isbn13 = identifiers[0]
             }
             out.add(
                 BookInfo(
@@ -265,6 +421,8 @@ object BookApi {
                     description = desc,
                     coverUrl = cover,
                     source = SOURCE_GOOGLE,
+                    language = normalizeLanguage(vi.optString("language", "")),
+                    identifiers = identifiers,
                 )
             )
         }
@@ -291,12 +449,26 @@ object BookApi {
             } else ""
             val pages = doc.optInt("number_of_pages_median", 0).coerceAtLeast(0)
             var isbn13 = ""
+            val identifiers = ArrayList<String>()
             val isbns = doc.optJSONArray("isbn")
             if (isbns != null) {
                 for (j in 0 until isbns.length()) {
                     val v = isbns.optString(j, "")
-                    IsbnUtils.toIsbn13(v)?.let { isbn13 = it }
-                    if (isbn13.isNotEmpty()) break
+                    IsbnUtils.toIsbn13(v)?.let { id13 ->
+                        if (!identifiers.contains(id13)) identifiers.add(id13)
+                        if (isbn13.isEmpty()) isbn13 = id13
+                    }
+                }
+            }
+            val languages = doc.optJSONArray("language")
+            var language = ""
+            if (languages != null) {
+                for (j in 0 until languages.length()) {
+                    val lang = normalizeLanguage(languages.optString(j, ""))
+                    if (lang.isNotEmpty()) {
+                        language = lang
+                        if (lang == LANG_KO) break
+                    }
                 }
             }
             val coverId = doc.optInt("cover_i", -1)
@@ -315,6 +487,8 @@ object BookApi {
                     description = "",
                     coverUrl = cover,
                     source = SOURCE_OPENLIBRARY,
+                    language = language,
+                    identifiers = identifiers,
                 )
             )
         }
@@ -349,6 +523,18 @@ object BookApi {
             .ifBlank { httpsUrl(coverObj?.optString("medium", "") ?: "") }
             .ifBlank { httpsUrl(coverObj?.optString("small", "") ?: "") }
             .ifBlank { openLibraryCoverUrl(isbn) }
+        val languagesArr = obj.optJSONArray("languages")
+        var language = ""
+        if (languagesArr != null) {
+            for (i in 0 until languagesArr.length()) {
+                val raw = languagesArr.optJSONObject(i)?.optString("key", "").orEmpty()
+                val lang = normalizeLanguage(raw)
+                if (lang.isNotEmpty()) {
+                    language = lang
+                    if (lang == LANG_KO) break
+                }
+            }
+        }
         return BookInfo(
             title = title,
             author = authors.joinToString(", "),
@@ -358,6 +544,8 @@ object BookApi {
             description = "",
             coverUrl = cover,
             source = SOURCE_OPENLIBRARY,
+            language = language,
+            identifiers = listOf(isbn),
         )
     }
 }

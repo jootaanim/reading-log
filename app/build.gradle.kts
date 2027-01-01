@@ -42,8 +42,8 @@ android {
         applicationId = "com.jootaanim.readinglog"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.0.2"
+        versionCode = 4
+        versionName = "1.0.3"
         // Google AdMob 앱 ID (초간단독서기록 / Simple Reading Log, pub-4656291081553950).
         // AndroidManifest.xml 의 com.google.android.gms.ads.APPLICATION_ID 로 들어간다.
         // 디버그 빌드는 아래 debug 블록에서 Google 공식 테스트 앱 ID로 덮어쓴다.
@@ -100,8 +100,11 @@ android {
                 // 이 작업 환경(오프라인 캐시)에서만 적용되는 설정 — GitHub Actions 등 일반 환경에서는 건너뛴다.
                 val tmpDir = File("/workspace/tmp/jt")
                 if (tmpDir.isDirectory) test.systemProperty("java.io.tmpdir", tmpDir.absolutePath)
-                val offlineDir = File("/workspace/.m2/repository/org/robolectric/android-all-instrumented/15-robolectric-14663667-2-i7")
-                if (offlineDir.isDirectory && File("/workspace/.m2").isDirectory) {
+                val offlineDir = listOf(
+                    File("/workspace/.m2/repository/org/robolectric/android-all-instrumented/15-robolectric-14663667-2-i7"),
+                    File("/workspace/.toolchain/robolectric-deps"),
+                ).firstOrNull { dir -> dir.isDirectory && dir.listFiles()?.any { it.name.startsWith("android-all-instrumented") } == true }
+                if (offlineDir != null) {
                     test.systemProperty("user.home", "/workspace")
                     test.systemProperty("robolectric.offline", "true")
                     test.systemProperty("robolectric.dependency.dir", offlineDir.absolutePath)

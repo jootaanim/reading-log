@@ -11,6 +11,10 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 const val OPERATOR_NAME = "psdus"
 const val CONTACT_EMAIL = "psdus0331@gmail.com"
+/** 앱 공유 시 함께 보내는 Google Play 링크. */
+const val PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.jootaanim.readinglog"
+/** 개발자가 만든 다른 앱을 모아 둔 안내 페이지. */
+const val DEVELOPER_APPS_URL = "https://jootaanim.github.io/"
 
 internal fun MainActivity.buildMoreScreen(): View {
     val scroll = ScrollView(this).apply {
@@ -89,6 +93,26 @@ internal fun MainActivity.buildMoreScreen(): View {
     )
     column.addView(displayCard)
 
+    // ── 공유 · 개발자의 다른 앱
+    column.addView(sectionTitle(R.string.settings_section_share))
+    val shareCard = sectionCard("share_card")
+    shareCard.addView(
+        actionRow(
+            title = getString(R.string.settings_share_app),
+            desc = getString(R.string.settings_share_app_desc),
+            rowTag = "row_share_app",
+        ) { shareApp() }
+    )
+    shareCard.addView(divider())
+    shareCard.addView(
+        actionRow(
+            title = getString(R.string.settings_more_apps),
+            desc = getString(R.string.settings_more_apps_desc),
+            rowTag = "row_developer_apps",
+        ) { openDeveloperApps() }
+    )
+    column.addView(shareCard)
+
     // ── 안내: 문의하기 · 개인정보처리방침 · 버전
     column.addView(sectionTitle(R.string.settings_section_about))
     val aboutCard = sectionCard("about_card")
@@ -137,6 +161,39 @@ internal fun MainActivity.buildMoreScreen(): View {
         LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(8f); leftMargin = dp(4f); rightMargin = dp(4f) }
     )
     return scroll
+}
+
+/** 앱 공유하기 — 시스템 공유 시트(ACTION_SEND, text/plain)로 앱 이름·소개·Play 링크를 보낸다. */
+internal fun MainActivity.shareApp() {
+    try {
+        val appName = getString(R.string.app_name)
+        val send = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_SUBJECT, appName)
+            putExtra(
+                Intent.EXTRA_TEXT,
+                getString(R.string.share_app_text, appName, PLAY_STORE_URL),
+            )
+        }
+        startActivity(Intent.createChooser(send, getString(R.string.settings_share_app)))
+    } catch (_: android.content.ActivityNotFoundException) {
+        toast(getString(R.string.toast_open_failed))
+    } catch (_: Throwable) {
+        toast(getString(R.string.toast_open_failed))
+    }
+}
+
+/** 개발자의 다른 앱 보기 — 개발자 앱 목록 페이지를 외부 브라우저(ACTION_VIEW)로 연다. */
+internal fun MainActivity.openDeveloperApps() {
+    try {
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(DEVELOPER_APPS_URL))
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        startActivity(intent)
+    } catch (_: android.content.ActivityNotFoundException) {
+        toast(getString(R.string.toast_cant_open_browser))
+    } catch (_: Throwable) {
+        toast(getString(R.string.toast_cant_open_browser))
+    }
 }
 
 private fun MainActivity.sectionTitle(res: Int): TextView =

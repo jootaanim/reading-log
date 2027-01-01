@@ -214,9 +214,12 @@ class BookLookupTest {
         )
         val fb = fallback.search("사피엔스")
         assertEquals("사피엔스", fb.single().title)
-        assertEquals(2, fallbackCalls.size)
-        assertTrue(fallbackCalls[1].contains("openlibrary.org/search.json"))
-        assertTrue(fallbackCalls[1].contains("limit=5"))
+        // v1.0.3 — 한글 검색어는 Google langRestrict=ko 1차 → 제한 해제 2차 → Open Library 순으로 시도한다.
+        assertEquals(3, fallbackCalls.size)
+        assertTrue("1차 langRestrict=ko", fallbackCalls[0].contains("langRestrict=ko"))
+        assertFalse("2차 언어 제한 없음", fallbackCalls[1].contains("langRestrict"))
+        assertTrue(fallbackCalls[2].contains("openlibrary.org/search.json"))
+        assertTrue(fallbackCalls[2].contains("limit=5"))
     }
 
     @Test
@@ -265,8 +268,11 @@ class BookLookupTest {
         val o = olApi.lookupByIsbn("9788934972464")
         assertEquals("사피엔스", o!!.title)
         assertEquals(636, o.totalPages)
-        assertEquals(2, olCalls.size)
-        assertTrue(olCalls[1].contains("bibkeys=ISBN:9788934972464"))
+        // v1.0.3 — 한국 ISBN(97889…)은 Google langRestrict=ko → 제한 없음 → Open Library 순.
+        assertEquals(3, olCalls.size)
+        assertTrue("1차 langRestrict=ko", olCalls[0].contains("langRestrict=ko"))
+        assertFalse("2차 언어 제한 없음", olCalls[1].contains("langRestrict"))
+        assertTrue(olCalls[2].contains("bibkeys=ISBN:9788934972464"))
 
         val none = RemoteBookApi(HttpTextFetcher { """{"totalItems":0}""" })
         assertNull(none.lookupByIsbn("9788934972464"))
@@ -280,6 +286,204 @@ class BookLookupTest {
             threw = true
         }
         assertTrue("둘 다 네트워크 실패면 IOException", threw)
+    }
+
+    // ───────────── v1.0.3: 제목·저자 검색 · 한국어판 우선 ─────────────
+
+    @Test
+    fun isbn_koreanIsbnPrefixDetection() {
+        assertTrue("978-89", IsbnUtils.isKoreanIsbn("9788934972464"))
+        assertTrue("979-11", IsbnUtils.isKoreanIsbn("9791162540640"))
+        assertTrue("하이픈 있어도", IsbnUtils.isKoreanIsbn("979-11-6254-064-0"))
+        assertFalse("영문 ISBN", IsbnUtils.isKoreanIsbn("9780062316097"))
+        assertFalse("ISBN 아님", IsbnUtils.isKoreanIsbn("not-isbn"))
+        assertFalse("일본 ISBN", IsbnUtils.isKoreanIsbn("9784101010014"))
+    }
+
+    @Test
+    fun bookApi_urls_supportScopeAndLangRestrict() {
+        val all = BookApi.googleSearchUrl("아주 작은 습관의 힘")
+        assertTrue(all.contains("maxResults=8"))
+        assertFalse(all.contains("langRestrict"))
+        assertFalse(all.contains("intitle"))
+
+        val title = BookApi.googleSearchUrl("아주 작은 습관의 힘", SearchScope.TITLE, BookApi.LANG_KO)
+        assertTrue("제목 연산자", title.contains("intitle%3A%22"))
+        assertTrue("한국어 제한", title.contains("langRestrict=ko"))
+        assertTrue(title.contains("printType=books"))
+
+        val author = BookApi.googleSearchUrl("제임스 클리어", SearchScope.AUTHOR)
+        assertTrue("저자 연산자", author.contains("inauthor%3A%22"))
+
+        assertTrue(BookApi.googleIsbnUrl("9791162540640", "ko").contains("q=isbn:9791162540640&langRestrict=ko"))
+        assertFalse(BookApi.googleIsbnUrl("9791162540640").contains("langRestrict"))
+
+        assertTrue(BookApi.openLibrarySearchUrl("사피엔스", SearchScope.TITLE).contains("search.json?title="))
+        assertTrue(BookApi.openLibrarySearchUrl("유발 하라리", SearchScope.AUTHOR).contains("search.json?author="))
+        assertTrue(BookApi.openLibrarySearchUrl("사피엔스", SearchScope.ALL).contains("search.json?q="))
+    }
+
+    private fun googleVolume(title: String, author: String, lang: String, isbn: String? = null): String {
+        val ids = if (isbn != null) ""","industryIdentifiers":[{"type":"ISBN_13","identifier":"$isbn"}]""" else ""
+        return """{"volumeInfo":{"title":"$title","authors":["$author"],"language":"$lang"$ids}}"""
+    }
+
+    private fun googleVolumes(vararg volumes: String): String =
+        """{"totalItems":${volumes.size},"items":[${volumes.joinToString(",")}]}"""
+
+    @Test
+    fun search_koreanQuery_requestsLangRestrictKoFirst_andStopsWhenKoreanFound() {
+        val calls = ArrayList<String>()
+        val api = RemoteBookApi(
+            HttpTextFetcher { url ->
+                calls.add(url)
+                when {
+                    url.contains("langRestrict=ko") -> googleKorean
+                    else -> googleVolumes(googleVolume("Atomic Habits", "James Clear", "en"))
+                }
+            },
+            koreanUi = { false },
+        )
+        val res = api.search("아주 작은 습관의 힘")
+        assertEquals("아주 작은 습관의 힘", res.first().title)
+        assertEquals("한국어 판본이 나오면 1차에서 끝난다", 1, calls.size)
+        assertTrue(calls[0].contains("langRestrict=ko"))
+    }
+
+    @Test
+    fun search_koreanFirst_fallsBackToUnrestrictedAndSortsKoreanFirst() {
+        val calls = ArrayList<String>()
+        val mixed = googleVolumes(
+            googleVolume("Sapiens", "Yuval Noah Harari", "en"),
+            googleVolume("사피엔스", "유발 하라리", "ko"),
+            googleVolume("サピエンス全史", "ユヴァル・ノア・ハラリ", "ja"),
+        )
+        val api = RemoteBookApi(
+            HttpTextFetcher { url ->
+                calls.add(url)
+                if (url.contains("langRestrict=ko")) """{"totalItems":0}""" else mixed
+            },
+            koreanUi = { true },
+        )
+        val res = api.search("Sapiens")
+        assertEquals(2, calls.size)
+        assertTrue("1차는 한국어 제한", calls[0].contains("langRestrict=ko"))
+        assertFalse("2차는 제한 해제 폴백", calls[1].contains("langRestrict"))
+        assertEquals("한국어판이 맨 앞", "사피엔스", res.first().title)
+        assertEquals("ko", res.first().language)
+        assertEquals("외국어 판본도 뒤에 남는다", 3, res.size)
+    }
+
+    @Test
+    fun bookApi_koreanFirst_sortsKoreanCandidatesAheadAndDedupes() {
+        val en = BookInfo(title = "Atomic Habits", author = "James Clear", language = "en", isbn = "9780735211292")
+        val ko = BookInfo(title = "아주 작은 습관의 힘", author = "제임스 클리어", publisher = "비즈니스북스", language = "ko", isbn = "9791162540640")
+        val ja = BookInfo(title = "ジェームズ・クリアー式 複利で伸びる1つの習慣", author = "ジェームズ・クリアー", language = "ja")
+        val hangulNoLang = BookInfo(title = "한글 제목만 있는 책", author = "저자", language = "")
+        val sorted = BookApi.koreanFirst(listOf(en, ja, ko, hangulNoLang, ko.copy(title = "중복")))
+        assertEquals(listOf("아주 작은 습관의 힘", "한글 제목만 있는 책", "Atomic Habits", "ジェームズ・クリアー式 複利で伸びる1つの習慣"), sorted.map { it.title })
+        assertTrue(BookApi.isKoreanCandidate(ko))
+        assertTrue("한글 제목이면 language 가 비어도 한국어 후보", BookApi.isKoreanCandidate(hangulNoLang))
+        assertFalse(BookApi.isKoreanCandidate(en))
+        assertTrue(BookApi.isForeignEdition(en))
+        assertFalse(BookApi.isForeignEdition(ko))
+        assertFalse("언어를 모르면 외국어 판본으로 단정하지 않는다", BookApi.isForeignEdition(BookInfo(title = "Book")))
+    }
+
+    @Test
+    fun search_scopeTitle_usesIntitle_andFallsBackToPlainQueryWhenEmpty() {
+        val calls = ArrayList<String>()
+        val api = RemoteBookApi(
+            HttpTextFetcher { url ->
+                calls.add(url)
+                when {
+                    url.contains("intitle") -> """{"totalItems":0}"""
+                    url.contains("langRestrict=ko") -> googleKorean
+                    else -> """{"totalItems":0}"""
+                }
+            },
+            koreanUi = { false },
+        )
+        val res = api.search("아주 작은 습관의 힘", SearchScope.TITLE)
+        assertEquals("아주 작은 습관의 힘", res.single().title)
+        assertEquals(3, calls.size)
+        assertTrue(calls[0].contains("intitle") && calls[0].contains("langRestrict=ko"))
+        assertTrue(calls[1].contains("intitle") && !calls[1].contains("langRestrict"))
+        assertTrue("연산자로 결과가 없으면 일반 검색어로 재시도", calls[2].contains("langRestrict=ko") && !calls[2].contains("intitle"))
+    }
+
+    @Test
+    fun parseOpenLibrarySearch_readsLanguage_andKoreanFirstRanksKoreanDocs() {
+        val json = """{"docs":[
+            {"title":"Atomic Habits","author_name":["James Clear"],"language":["eng"],"isbn":["9780735211292"]},
+            {"title":"아주 작은 습관의 힘","author_name":["제임스 클리어"],"language":["kor"],"isbn":["9791162540640"]}
+        ]}"""
+        val list = BookApi.parseOpenLibrarySearch(json)
+        assertEquals(2, list.size)
+        assertEquals("en", list[0].language)
+        assertEquals("ko", list[1].language)
+        assertEquals("아주 작은 습관의 힘", BookApi.koreanFirst(list).first().title)
+    }
+
+    @Test
+    fun lookupByIsbn_picksKoreanEditionAmongSameIsbnDuplicates() {
+        val calls = ArrayList<String>()
+        val dup = googleVolumes(
+            googleVolume("Atomic Habits (English edition)", "James Clear", "en", "9791162540640"),
+            googleVolume("아주 작은 습관의 힘", "제임스 클리어", "ko", "9791162540640"),
+        )
+        val api = RemoteBookApi(
+            HttpTextFetcher { url ->
+                calls.add(url)
+                if (url.contains("langRestrict=ko")) dup else """{"totalItems":0}"""
+            },
+            koreanUi = { false },
+        )
+        val info = api.lookupByIsbn("9791162540640")
+        assertNotNull(info)
+        assertEquals("아주 작은 습관의 힘", info!!.title)
+        assertEquals("ko", info.language)
+        assertEquals("한국어 판본을 찾으면 추가 조회 없이 끝낸다", 1, calls.size)
+        assertTrue(calls[0].contains("langRestrict=ko"))
+    }
+
+    @Test
+    fun lookupByIsbn_prefersExactIsbnIdentifierOverOtherEditions() {
+        val exact = BookInfo(
+            title = "사피엔스", author = "유발 하라리", language = "en",
+            isbn = "9788934972464", identifiers = listOf("9788934972464"),
+        )
+        val otherKorean = BookInfo(
+            title = "다른 판본", author = "유발 하라리", language = "ko",
+            isbn = "9780000000002", identifiers = listOf("9780000000002"),
+        )
+        val picked = BookApi.pickBestIsbnCandidate(listOf(otherKorean, exact), "9788934972464")
+        assertEquals("요청 ISBN 과 정확히 일치하는 항목 우선", "사피엔스", picked!!.title)
+        // 정확 일치 항목이 하나도 없으면 받은 후보 중 한국어 판본
+        val otherEnglish = BookInfo(
+            title = "Other English edition", author = "Yuval Noah Harari", language = "en",
+            isbn = "9780000000005", identifiers = listOf("9780000000005"),
+        )
+        val byKorean = BookApi.pickBestIsbnCandidate(listOf(otherEnglish, otherKorean), "9788934972464")
+        assertEquals("다른 판본", byKorean!!.title)
+    }
+
+    @Test
+    fun lookupByIsbn_englishIsbn_inKoreanUi_triesLangRestrictKoThenFallsBack() {
+        val calls = ArrayList<String>()
+        val api = RemoteBookApi(
+            HttpTextFetcher { url ->
+                calls.add(url)
+                if (url.contains("langRestrict=ko")) """{"totalItems":0}""" else googleEnglish
+            },
+            koreanUi = { true },
+        )
+        val info = api.lookupByIsbn("9780062316097")
+        assertEquals("Sapiens", info!!.title)
+        assertEquals(2, calls.size)
+        assertTrue(calls[0].contains("langRestrict=ko"))
+        assertTrue(calls[0].contains("q=isbn:9780062316097"))
+        assertFalse(calls[1].contains("langRestrict"))
     }
 
     // ───────────── OCR 검색어 추출 ─────────────

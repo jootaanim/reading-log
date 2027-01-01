@@ -116,7 +116,7 @@
     <string name="settings_privacy">隱私權政策</string>
     <string name="privacy_policy">隱私權政策</string>
     <string name="settings_version">版本</string>
-    <string name="app_version_label">v1.0.2</string>
+    <string name="app_version_label">v1.0.3</string>
     <string name="settings_local_only">所有書籍、備註與閱讀時間只儲存在本裝置。不需登入、沒有訂閱。只有執行封面或 ISBN 搜尋時，搜尋字詞或 ISBN 才會傳送到公開書籍服務（Google Books、Open Library）。</string>
     <string name="settings_admob_notice">本應用程式透過 Google AdMob 顯示底部橫幅廣告。所有功能皆免費，無須登入或訂閱。</string>
     <string name="contact_title">聯絡我們・應用資訊</string>
@@ -171,4 +171,21 @@
     <string name="scan_invalid_isbn">這不是有效的 ISBN。請再確認數字。</string>
     <string name="cover_save_failed">無法儲存照片。請再試一次。</string>
     <string name="scan_camera_unavailable">無法開啟相機。請直接輸入 ISBN。</string>
+    <string name="book_search_section">用書名或作者找書</string>
+    <string name="book_search_query_hint">輸入書名或作者</string>
+    <string name="search_scope_all">全部</string>
+    <string name="search_scope_title">書名</string>
+    <string name="search_scope_author">作者</string>
+    <string name="search_empty_query">請輸入要搜尋的書名或作者</string>
+    <string name="btn_search_title_author">用書名·作者搜尋</string>
+    <string name="scan_foreign_title">找到其他語言的版本</string>
+    <string name="scan_foreign_msg">這是「%1$s」版本。要用書名或作者尋找韓文版嗎？</string>
+    <string name="btn_search_korean_edition">尋找韓文版</string>
+    <string name="btn_use_this_info">使用此資訊</string>
+    <string name="settings_section_share">分享·更多</string>
+    <string name="settings_share_app">分享應用程式</string>
+    <string name="settings_share_app_desc">告訴朋友這款簡易閱讀紀錄</string>
+    <string name="share_app_text">%1$s — 免註冊的簡易閱讀紀錄應用程式\n%2$s</string>
+    <string name="settings_more_apps">查看開發者的其他應用程式</string>
+    <string name="settings_more_apps_desc">瀏覽開發者的其他作品</string>
 </resources>

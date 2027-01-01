@@ -6,8 +6,11 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
 import android.provider.Settings
+import android.text.InputType
+import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
+import android.view.inputmethod.EditorInfo
 import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.ImageView
@@ -21,6 +24,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.IOException
+import java.util.Locale
 
 /** 책 추가·수정 다이얼로그의 입력칸 묶음 — 온라인 책 정보를 한 번에 채워 넣는다. */
 internal class BookFormFields(
@@ -40,6 +44,156 @@ internal class BookFormFields(
         isbnEt.setText(info.isbn)
         if (info.description.isNotBlank()) description = info.description
     }
+}
+
+/** 검색 범위 선택 칩 — 전체 · 제목 · 저자. */
+internal class ScopeChipRow(
+    private val activity: MainActivity,
+    private val tagPrefix: String,
+    initial: SearchScope,
+    private val onChanged: (SearchScope) -> Unit = {},
+) {
+    val view: LinearLayout
+    var scope: SearchScope = initial
+        private set
+    private val chips = LinkedHashMap<SearchScope, TextView>()
+
+    init {
+        val ctx = activity
+        view = LinearLayout(ctx).apply { orientation = LinearLayout.HORIZONTAL }
+        val entries = listOf(
+            SearchScope.ALL to R.string.search_scope_all,
+            SearchScope.TITLE to R.string.search_scope_title,
+            SearchScope.AUTHOR to R.string.search_scope_author,
+        )
+        for ((i, entry) in entries.withIndex()) {
+            val tv = ctx.pillButton(
+                text = ctx.getString(entry.second),
+                textColor = ctx.col(R.color.text_secondary),
+                bg = ctx.col(R.color.fill),
+                tag = tagPrefix + "_" + entry.first.name.lowercase(Locale.ROOT),
+                heightDp = 36f,
+                radiusDp = 12f,
+                sizeSp = 12.5f,
+                hPadDp = 8f,
+            )
+            tv.setOnClickListener { select(entry.first) }
+            chips[entry.first] = tv
+            view.addView(
+                tv,
+                LinearLayout.LayoutParams(0, ctx.dp(36f), 1f).apply {
+                    if (i > 0) marginStart = ctx.dp(6f)
+                }
+            )
+        }
+        refresh()
+    }
+
+    fun select(sc: SearchScope) {
+        scope = sc
+        refresh()
+        onChanged(sc)
+    }
+
+    private fun refresh() {
+        for ((sc, tv) in chips) {
+            val selected = sc == scope
+            tv.setTextColor(activity.col(if (selected) R.color.white else R.color.text_secondary))
+            tv.background = activity.rippleBg(activity.col(if (selected) R.color.brand else R.color.fill), 12f)
+        }
+    }
+}
+
+/**
+ * 책 추가 다이얼로그의 '제목·저자로 책 찾기' 검색 영역.
+ * - 검색어 입력창 + 검색 버튼 + 범위 칩(전체·제목·저자).
+ * - 입력이 비어 있으면 안내만 보여 주고 검색을 보내지 않는다.
+ * - 책 제목을 이미 입력했으면 검색어가 비어 있을 때 그 제목을 검색어로 쓴다.
+ */
+internal fun MainActivity.buildOnlineSearchSection(
+    editor: CoverEditor,
+    form: BookFormFields,
+): View {
+    val box = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        background = rounded(col(R.color.fill), 18f)
+        setPadding(dp(14f), dp(12f), dp(14f), dp(12f))
+        tag = "add_search_section"
+    }
+    box.addView(
+        styledText(getString(R.string.book_search_section), 12.5f, col(R.color.text_secondary), medium = true).apply {
+            tag = "add_search_label"
+        },
+        LinearLayout.LayoutParams(MATCH, WRAP).apply { bottomMargin = dp(8f) }
+    )
+
+    val row = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL
+    }
+    val queryEt = EditText(this).apply {
+        hint = getString(R.string.book_search_query_hint)
+        setSingleLine(true)
+        inputType = InputType.TYPE_CLASS_TEXT
+        imeOptions = EditorInfo.IME_ACTION_SEARCH
+        setTextSize(TypedValue.COMPLEX_UNIT_SP, 14.5f)
+        setTextColor(col(R.color.text_primary))
+        setHintTextColor(col(R.color.text_muted))
+        background = rounded(col(R.color.card), 12f, 1f, col(R.color.card_stroke))
+        setPadding(dp(12f), 0, dp(12f), 0)
+        includeFontPadding = false
+        tag = "add_search_query"
+    }
+    val searchBtn = pillButton(
+        text = getString(R.string.btn_search),
+        textColor = col(R.color.white),
+        bg = col(R.color.brand),
+        tag = "add_search_btn",
+        heightDp = 46f,
+        radiusDp = 12f,
+        sizeSp = 13.5f,
+        hPadDp = 14f,
+    )
+    row.addView(queryEt, LinearLayout.LayoutParams(0, dp(46f), 1f))
+    row.addView(searchBtn, LinearLayout.LayoutParams(WRAP, dp(46f)).apply { marginStart = dp(6f) })
+    box.addView(row, LinearLayout.LayoutParams(MATCH, WRAP))
+
+    val scopeChips = ScopeChipRow(this, "add_search_scope", SearchScope.ALL)
+    box.addView(
+        scopeChips.view,
+        LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(8f) }
+    )
+
+    val status = styledText("", 12f, col(R.color.text_secondary)).apply {
+        tag = "add_search_status"
+        visibility = View.GONE
+    }
+    box.addView(
+        status,
+        LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(8f) }
+    )
+
+    fun startSearch() {
+        val typed = queryEt.text?.toString()?.trim().orEmpty()
+        val q = typed.ifEmpty { form.titleEt.text?.toString()?.trim().orEmpty() }
+        if (q.isEmpty()) {
+            status.text = getString(R.string.search_empty_query)
+            status.visibility = View.VISIBLE
+            return
+        }
+        status.text = ""
+        status.visibility = View.GONE
+        showBookCandidatesDialog(editor, form, q, null, scopeChips.scope)
+    }
+
+    searchBtn.setOnClickListener { startSearch() }
+    queryEt.setOnEditorActionListener { _, actionId, _ ->
+        if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+            startSearch()
+            true
+        } else false
+    }
+    return box
 }
 
 /**
@@ -488,12 +642,13 @@ private fun MainActivity.runQuerySearch(editor: CoverEditor, form: BookFormField
     }
 }
 
-/** OCR 검색어 + 후보 목록 다이얼로그. 검색어를 고쳐 다시 검색할 수 있다. */
+/** 검색어 + 후보 목록 다이얼로그. 검색어·범위(전체/제목/저자)를 고쳐 다시 검색할 수 있다. */
 internal fun MainActivity.showBookCandidatesDialog(
     editor: CoverEditor,
     form: BookFormFields,
     initialQuery: String,
     initialResults: List<BookInfo>?,
+    initialScope: SearchScope = SearchScope.ALL,
 ) {
     val col = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
@@ -505,6 +660,7 @@ internal fun MainActivity.showBookCandidatesDialog(
         gravity = Gravity.CENTER_VERTICAL
     }
     val queryEt = buildInputField(getString(R.string.cover_search_hint), "candidate_query", initial = initialQuery)
+    queryEt.imeOptions = EditorInfo.IME_ACTION_SEARCH
     val searchBtn = pillButton(
         text = getString(R.string.btn_search),
         textColor = col(R.color.white),
@@ -518,6 +674,13 @@ internal fun MainActivity.showBookCandidatesDialog(
     queryRow.addView(queryEt, LinearLayout.LayoutParams(0, dp(46f), 1f))
     queryRow.addView(searchBtn, LinearLayout.LayoutParams(WRAP, dp(46f)).apply { marginStart = dp(6f) })
     col.addView(queryRow, LinearLayout.LayoutParams(MATCH, WRAP))
+
+    var onScopeChanged: () -> Unit = {}
+    val scopeChips = ScopeChipRow(this, "candidate_scope", initialScope) { onScopeChanged() }
+    col.addView(
+        scopeChips.view,
+        LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(8f) }
+    )
 
     val statusTv = styledText("", 12.5f, col(R.color.text_secondary)).apply {
         setLineSpacing(dp(2f).toFloat(), 1f)
@@ -578,7 +741,7 @@ internal fun MainActivity.showBookCandidatesDialog(
             val letter = TextView(this).apply {
                 text = info.title.trim().firstOrNull()?.toString() ?: "📖"
                 gravity = Gravity.CENTER
-                setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 17f)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 17f)
                 setTextColor(col(R.color.white))
                 typeface = boldTypeface()
                 includeFontPadding = false
@@ -622,6 +785,16 @@ internal fun MainActivity.showBookCandidatesDialog(
                     LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(2f) }
                 )
             }
+            if (info.language.isNotBlank()) {
+                texts.addView(
+                    styledText(info.language.uppercase(Locale.ROOT), 10.5f, col(R.color.brand_deep), bold = true).apply {
+                        setPadding(dp(6f), dp(2f), dp(6f), dp(2f))
+                        background = rounded(col(R.color.brand_soft), 6f)
+                        tag = "candidate_lang_$i"
+                    },
+                    LinearLayout.LayoutParams(WRAP, WRAP).apply { topMargin = dp(4f) }
+                )
+            }
             row.addView(texts, LinearLayout.LayoutParams(0, WRAP, 1f).apply { marginStart = dp(10f) })
             list.addView(
                 row,
@@ -631,16 +804,18 @@ internal fun MainActivity.showBookCandidatesDialog(
         }
     }
 
-    searchBtn.setOnClickListener {
-        val q = queryEt.text?.toString()?.trim().orEmpty()
-        if (q.isEmpty()) {
-            statusTv.text = getString(R.string.search_no_results)
-            return@setOnClickListener
+    fun runSearch(q: String, sc: SearchScope) {
+        val query = q.trim()
+        if (query.isEmpty()) {
+            list.removeAllViews()
+            statusTv.text = getString(R.string.search_empty_query)
+            return
         }
         statusTv.text = getString(R.string.isbn_looking_up)
+        list.removeAllViews()
         lookupScope.launch {
             try {
-                val res = withContext(ioDispatcher) { bookApiClient.search(q) }
+                val res = withContext(ioDispatcher) { bookApiClient.search(query, sc) }
                 render(res, false)
             } catch (e: CancellationException) {
                 throw e
@@ -650,8 +825,21 @@ internal fun MainActivity.showBookCandidatesDialog(
         }
     }
 
-    render(initialResults, false)
+    searchBtn.setOnClickListener { runSearch(queryEt.text?.toString().orEmpty(), scopeChips.scope) }
+    queryEt.setOnEditorActionListener { _, actionId, _ ->
+        if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+            runSearch(queryEt.text?.toString().orEmpty(), scopeChips.scope)
+            true
+        } else false
+    }
+    onScopeChanged = {
+        val q = queryEt.text?.toString()?.trim().orEmpty()
+        if (q.isNotEmpty()) runSearch(q, scopeChips.scope)
+    }
+
+    if (initialResults != null) render(initialResults, false)
     dialog.show()
+    if (initialResults == null) runSearch(initialQuery, scopeChips.scope)
 }
 
 private fun MainActivity.loadThumbnail(url: String, imageView: ImageView, letter: TextView?) {
@@ -741,12 +929,17 @@ internal fun MainActivity.onIsbnScanned(raw: String) {
                     .setTitle(R.string.cover_search_title)
                     .setMessage(R.string.isbn_not_found)
                     .setPositiveButton(R.string.btn_ok, null)
+                    .setNeutralButton(R.string.btn_search_title_author) { _, _ ->
+                        val q = form.titleEt.text?.toString()?.trim().orEmpty()
+                        showBookCandidatesDialog(editor, form, q, null, SearchScope.ALL)
+                    }
                     .setNegativeButton(R.string.btn_manual_input, null)
                     .show()
             } else {
                 form.applyInfo(info)
                 if (info.coverUrl.isNotBlank()) downloadOfficialCover(editor, info)
                 toast(getString(R.string.toast_book_info_applied))
+                if (BookApi.isForeignEdition(info)) showForeignEditionDialog(editor, form, info)
             }
         } catch (e: CancellationException) {
             throw e
@@ -760,6 +953,22 @@ internal fun MainActivity.onIsbnScanned(raw: String) {
                 .show()
         }
     }
+}
+
+/**
+ * ISBN 으로 찾은 책이 외국어 판본뿐일 때 — 적용한 정보는 그대로 두고,
+ * 제목·저자로 한국어판을 바로 다시 찾아볼 수 있게 후보 검색으로 연결한다.
+ */
+internal fun MainActivity.showForeignEditionDialog(editor: CoverEditor, form: BookFormFields, info: BookInfo) {
+    val lang = info.language.uppercase(Locale.ROOT)
+    MaterialAlertDialogBuilder(this)
+        .setTitle(R.string.scan_foreign_title)
+        .setMessage(getString(R.string.scan_foreign_msg, lang))
+        .setPositiveButton(R.string.btn_search_korean_edition) { _, _ ->
+            showBookCandidatesDialog(editor, form, info.title, null, SearchScope.TITLE)
+        }
+        .setNegativeButton(R.string.btn_use_this_info, null)
+        .show()
 }
 
 /** 테스트·미리보기에서 쓰는 결과 코드 상수 재노출. */

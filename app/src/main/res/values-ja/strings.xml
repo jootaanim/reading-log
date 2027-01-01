@@ -116,7 +116,7 @@
     <string name="settings_privacy">プライバシーポリシー</string>
     <string name="privacy_policy">プライバシーポリシー</string>
     <string name="settings_version">バージョン</string>
-    <string name="app_version_label">v1.0.2</string>
+    <string name="app_version_label">v1.0.3</string>
     <string name="settings_local_only">本・メモ・読書時間はすべてこの端末にのみ保存されます。ログインもサブスクもありません。表紙・ISBN検索を実行したときだけ、検索語やISBNが公開書籍サービス（Google Books、Open Library）に送信されます。</string>
     <string name="settings_admob_notice">このアプリは Google AdMob の下部バナー広告を表示します。すべての機能は無料で、ログインやサブスクはありません。</string>
     <string name="contact_title">お問い合わせ・アプリ情報</string>
@@ -171,4 +171,21 @@
     <string name="scan_invalid_isbn">ISBNの形式ではありません。数字を確認してください。</string>
     <string name="cover_save_failed">写真を保存できませんでした。もう一度お試しください。</string>
     <string name="scan_camera_unavailable">カメラを開けませんでした。ISBNを直接入力してください。</string>
+    <string name="book_search_section">書名・著者で本を検索</string>
+    <string name="book_search_query_hint">書名または著者名を入力</string>
+    <string name="search_scope_all">すべて</string>
+    <string name="search_scope_title">書名</string>
+    <string name="search_scope_author">著者</string>
+    <string name="search_empty_query">検索する書名または著者を入力してください</string>
+    <string name="btn_search_title_author">書名・著者で検索</string>
+    <string name="scan_foreign_title">別言語の版が見つかりました</string>
+    <string name="scan_foreign_msg">「%1$s」の版です。書名や著者で韓国語版を探しますか？</string>
+    <string name="btn_search_korean_edition">韓国語版を検索</string>
+    <string name="btn_use_this_info">この情報を使う</string>
+    <string name="settings_section_share">共有・もっと見る</string>
+    <string name="settings_share_app">アプリを共有</string>
+    <string name="settings_share_app_desc">友達にシンプル読書記録を紹介</string>
+    <string name="share_app_text">%1$s — 登録不要のシンプルな読書記録アプリ\n%2$s</string>
+    <string name="settings_more_apps">開発者の他のアプリを見る</string>
+    <string name="settings_more_apps_desc">開発者が作った他のアプリを見てみましょう</string>
 </resources>

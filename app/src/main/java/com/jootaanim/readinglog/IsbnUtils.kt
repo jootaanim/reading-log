@@ -62,6 +62,15 @@ object IsbnUtils {
         return core + check
     }
 
+    /**
+     * 한국 도서 ISBN 여부 — ISBN-13 으로 맞췄을 때 978-89(97889…) 또는 979-11(97911…) 접두사.
+     * 예: 9788934972464 → true, 9791162540640 → true, 9780062316097 → false
+     */
+    fun isKoreanIsbn(raw: String): Boolean {
+        val s = toIsbn13(raw) ?: return false
+        return s.startsWith("97889") || s.startsWith("97911")
+    }
+
     private val PLAIN_RUN = Regex("(?<![0-9X])(?:97[89][0-9]{10}|[0-9]{9}[0-9X])(?![0-9X])")
     private val SPACED_RUN = Regex("[0-9][0-9\\- ]{8,18}[0-9X]")
 

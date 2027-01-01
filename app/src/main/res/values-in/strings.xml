@@ -116,7 +116,7 @@
     <string name="settings_privacy">Kebijakan Privasi</string>
     <string name="privacy_policy">Kebijakan Privasi</string>
     <string name="settings_version">Versi</string>
-    <string name="app_version_label">v1.0.2</string>
+    <string name="app_version_label">v1.0.3</string>
     <string name="settings_local_only">Semua buku, catatan, dan waktu baca hanya tersimpan di perangkat ini. Tanpa login atau langganan. Hanya saat mencari lewat sampul atau ISBN, kata kunci atau ISBN dikirim ke layanan buku publik (Google Books, Open Library).</string>
     <string name="settings_admob_notice">Aplikasi ini menampilkan banner bawah melalui Google AdMob. Semua fitur gratis — tanpa login atau langganan.</string>
     <string name="contact_title">Kontak · Info aplikasi</string>
@@ -171,4 +171,21 @@
     <string name="scan_invalid_isbn">Bukan ISBN yang valid. Periksa kembali angkanya.</string>
     <string name="cover_save_failed">Gagal menyimpan foto. Silakan coba lagi.</string>
     <string name="scan_camera_unavailable">Gagal membuka kamera. Silakan isi ISBN manual.</string>
+    <string name="book_search_section">Cari buku online dengan judul atau penulis</string>
+    <string name="book_search_query_hint">Masukkan judul atau penulis</string>
+    <string name="search_scope_all">Semua</string>
+    <string name="search_scope_title">Judul</string>
+    <string name="search_scope_author">Penulis</string>
+    <string name="search_empty_query">Masukkan judul atau penulis untuk dicari</string>
+    <string name="btn_search_title_author">Cari judul dan penulis</string>
+    <string name="scan_foreign_title">Ditemukan edisi berbahasa lain</string>
+    <string name="scan_foreign_msg">Ini edisi「%1$s」. Cari edisi Korea lewat judul atau penulis?</string>
+    <string name="btn_search_korean_edition">Cari edisi Korea</string>
+    <string name="btn_use_this_info">Pakai info ini</string>
+    <string name="settings_section_share">Bagikan &amp; lainnya</string>
+    <string name="settings_share_app">Bagikan aplikasi</string>
+    <string name="settings_share_app_desc">Beri tahu teman tentang Catatan Baca Sederhana</string>
+    <string name="share_app_text">%1$s — aplikasi catatan baca sederhana tanpa daftar.\n%2$s</string>
+    <string name="settings_more_apps">Lihat aplikasi lain dari pengembang</string>
+    <string name="settings_more_apps_desc">Jelajahi aplikasi lain buatan pengembang</string>
 </resources>

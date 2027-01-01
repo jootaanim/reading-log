@@ -116,7 +116,7 @@
     <string name="settings_privacy">Chính sách quyền riêng tư</string>
     <string name="privacy_policy">Chính sách quyền riêng tư</string>
     <string name="settings_version">Phiên bản</string>
-    <string name="app_version_label">v1.0.2</string>
+    <string name="app_version_label">v1.0.3</string>
     <string name="settings_local_only">Toàn bộ sách, ghi chú và thời gian đọc chỉ lưu trên thiết bị này. Không cần đăng nhập hay đăng ký. Chỉ khi tìm bằng ảnh bìa hoặc ISBN, từ khóa hoặc ISBN mới được gửi đến dịch vụ sách công khai (Google Books, Open Library).</string>
     <string name="settings_admob_notice">Ứng dụng hiển thị biểu ngữ dưới cùng qua Google AdMob. Mọi tính năng đều miễn phí — không cần đăng nhập hay đăng ký.</string>
     <string name="contact_title">Liên hệ · Thông tin ứng dụng</string>
@@ -171,4 +171,21 @@
     <string name="scan_invalid_isbn">Không phải ISBN hợp lệ. Hãy kiểm tra lại các chữ số.</string>
     <string name="cover_save_failed">Không lưu được ảnh. Vui lòng thử lại.</string>
     <string name="scan_camera_unavailable">Không mở được máy ảnh. Vui lòng nhập ISBN thủ công.</string>
+    <string name="book_search_section">Tìm sách trực tuyến theo tên sách hoặc tác giả</string>
+    <string name="book_search_query_hint">Nhập tên sách hoặc tác giả</string>
+    <string name="search_scope_all">Tất cả</string>
+    <string name="search_scope_title">Tên sách</string>
+    <string name="search_scope_author">Tác giả</string>
+    <string name="search_empty_query">Hãy nhập tên sách hoặc tác giả để tìm</string>
+    <string name="btn_search_title_author">Tìm theo tên sách và tác giả</string>
+    <string name="scan_foreign_title">Đã tìm thấy bản ngôn ngữ khác</string>
+    <string name="scan_foreign_msg">Đây là bản「%1$s」. Tìm bản tiếng Hàn theo tên sách hoặc tác giả nhé?</string>
+    <string name="btn_search_korean_edition">Tìm bản tiếng Hàn</string>
+    <string name="btn_use_this_info">Dùng thông tin này</string>
+    <string name="settings_section_share">Chia sẻ &amp; thêm</string>
+    <string name="settings_share_app">Chia sẻ ứng dụng</string>
+    <string name="settings_share_app_desc">Giới thiệu Sổ Đọc Sách Đơn Giản cho bạn bè</string>
+    <string name="share_app_text">%1$s — ứng dụng ghi chép đọc sách đơn giản, không cần đăng ký.\n%2$s</string>
+    <string name="settings_more_apps">Xem các ứng dụng khác của nhà phát triển</string>
+    <string name="settings_more_apps_desc">Khám phá các ứng dụng khác của nhà phát triển</string>
 </resources>

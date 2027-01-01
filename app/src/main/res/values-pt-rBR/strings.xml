@@ -116,7 +116,7 @@
     <string name="settings_privacy">Política de privacidade</string>
     <string name="privacy_policy">Política de privacidade</string>
     <string name="settings_version">Versão</string>
-    <string name="app_version_label">v1.0.2</string>
+    <string name="app_version_label">v1.0.3</string>
     <string name="settings_local_only">Todos os livros, notas e tempo de leitura ficam apenas neste aparelho. Sem login nem assinatura. Só ao buscar por capa ou ISBN o termo ou ISBN é enviado a serviços públicos de livros (Google Books, Open Library).</string>
     <string name="settings_admob_notice">Este app mostra um banner inferior via Google AdMob. Todos os recursos são grátis, sem login nem assinatura.</string>
     <string name="contact_title">Contato · Sobre o app</string>
@@ -171,4 +171,21 @@
     <string name="scan_invalid_isbn">Não é um ISBN válido. Confira os dígitos.</string>
     <string name="cover_save_failed">Não foi possível salvar a foto. Tente novamente.</string>
     <string name="scan_camera_unavailable">Não foi possível abrir a câmera. Digite o ISBN manualmente.</string>
+    <string name="book_search_section">Buscar online por título ou autor</string>
+    <string name="book_search_query_hint">Digite o título ou o autor</string>
+    <string name="search_scope_all">Tudo</string>
+    <string name="search_scope_title">Título</string>
+    <string name="search_scope_author">Autor</string>
+    <string name="search_empty_query">Digite um título ou autor para buscar</string>
+    <string name="btn_search_title_author">Buscar por título e autor</string>
+    <string name="scan_foreign_title">Encontrada uma edição em outro idioma</string>
+    <string name="scan_foreign_msg">É a edição「%1$s」. Quer procurar uma edição em coreano por título ou autor?</string>
+    <string name="btn_search_korean_edition">Buscar edição em coreano</string>
+    <string name="btn_use_this_info">Usar estas informações</string>
+    <string name="settings_section_share">Compartilhar e mais</string>
+    <string name="settings_share_app">Compartilhar o app</string>
+    <string name="settings_share_app_desc">Conte aos amigos sobre o Registro de Leitura Simples</string>
+    <string name="share_app_text">%1$s — um app simples de registro de leitura sem cadastro.\n%2$s</string>
+    <string name="settings_more_apps">Ver outros apps do desenvolvedor</string>
+    <string name="settings_more_apps_desc">Veja outros apps feitos pelo desenvolvedor</string>
 </resources>

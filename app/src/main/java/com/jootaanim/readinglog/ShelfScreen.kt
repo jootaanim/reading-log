@@ -495,23 +495,26 @@ internal fun MainActivity.showAddBookDialog() {
 
     // ── 표지 사진(촬영·앨범·바코드 스캔·표지로 검색)
     val editor = CoverEditor(this, "add", "")
-    col.addView(editor.root, matchWrap())
 
+    // 입력칸을 먼저 만들어 두고, 표지 영역 아래에 '제목·저자로 책 찾기' 검색 영역을 놓는다.
     val titleEt = buildInputField(getString(R.string.field_title_hint), "add_title")
-    col.addView(labeledField(R.string.field_title, titleEt), matchWrap().apply { topMargin = dp(12f) })
-
     val authorEt = buildInputField(getString(R.string.field_author_hint), "add_author")
-    col.addView(labeledField(R.string.field_author, authorEt), matchWrap().apply { topMargin = dp(10f) })
-
     val publisherEt = buildInputField(getString(R.string.field_publisher_hint), "add_publisher")
-    col.addView(labeledField(R.string.field_publisher, publisherEt), matchWrap().apply { topMargin = dp(10f) })
-
     val isbnEt = buildInputField(getString(R.string.field_isbn_hint), "add_isbn")
+    val totalEt = buildInputField(getString(R.string.field_total_pages_hint), "add_total_pages", number = true)
+    val currentEt = buildInputField(getString(R.string.field_current_page_hint), "add_current_page", number = true)
+    val form = BookFormFields(titleEt, authorEt, publisherEt, totalEt, currentEt, isbnEt)
+
+    col.addView(editor.root, matchWrap())
+    // ── 온라인 책 검색(제목·저자) → 후보 선택 시 입력칸·공식 표지 자동 채움
+    col.addView(buildOnlineSearchSection(editor, form), matchWrap().apply { topMargin = dp(12f) })
+
+    col.addView(labeledField(R.string.field_title, titleEt), matchWrap().apply { topMargin = dp(12f) })
+    col.addView(labeledField(R.string.field_author, authorEt), matchWrap().apply { topMargin = dp(10f) })
+    col.addView(labeledField(R.string.field_publisher, publisherEt), matchWrap().apply { topMargin = dp(10f) })
     col.addView(labeledField(R.string.field_isbn, isbnEt), matchWrap().apply { topMargin = dp(10f) })
 
     val pagesRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-    val totalEt = buildInputField(getString(R.string.field_total_pages_hint), "add_total_pages", number = true)
-    val currentEt = buildInputField(getString(R.string.field_current_page_hint), "add_current_page", number = true)
     pagesRow.addView(labeledField(R.string.field_total_pages, totalEt), LinearLayout.LayoutParams(0, WRAP, 1f))
     pagesRow.addView(
         labeledField(R.string.field_current_page, currentEt),
@@ -550,7 +553,6 @@ internal fun MainActivity.showAddBookDialog() {
         .setPositiveButton(R.string.btn_save, null)
         .setNegativeButton(R.string.btn_cancel, null)
         .create()
-    val form = BookFormFields(titleEt, authorEt, publisherEt, totalEt, currentEt, isbnEt)
     dialog.setOnShowListener {
         activeForm = form
         activeCoverEditor = editor

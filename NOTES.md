@@ -1,3 +1,22 @@
+# 초간단독서기록 v1.0.3 — 제목·저자 검색 · 한국어판 우선 ISBN 조회 · 앱 공유/개발자 앱 (2027-01-01)
+
+- 버전: **`1.0.3` (versionCode 4)** — 무료 + AdMob 배너 광고 전용 (인앱 결제 없음)
+- 패키지명: `com.jootaanim.readinglog` · minSdk 26 / targetSdk 36
+- 변경 요약
+  1. **책 추가 다이얼로그 → 제목·저자로 책 찾기**: 검색어 입력 + `전체·제목·저자` 범위 칩 + 검색 버튼. 빈 검색어는 인라인 안내(`검색할 제목이나 저자를 입력해 주세요`)만 보여 주고 API를 호출하지 않음. 제목칸이 이미 채워져 있으면 그 제목으로 검색.
+  2. **후보 다이얼로그 공통화**: 검색어 수정 + 범위 칩 재검색, 후보마다 제목·저자·출판사·쪽수·언어 배지(KO/EN/JA)·표지 썸네일 표시. 후보 선택 시 제목·저자·출판사·ISBN·총 페이지·책 소개 + 공식 표지 자동 적용(기존 표지가 있으면 사용/유지 선택). 결과 없음·네트워크 오류·빈 검색어 안내, `CancellationException` 재전파 가드 유지.
+  3. **ISBN 한국어판 우선 조회**: `IsbnUtils.isKoreanIsbn`(97889·97911), `BookApi.containsHangul`/`normalizeLanguage`/`isKoreanCandidate`/`koreanFirst`/`pickBestIsbnCandidate`(정확 ISBN 일치 우선 → 한국어 판본 우선). Google Books `isbn:`/검색에 `langRestrict=ko` 1차 → 결과가 없거나 한국어 후보가 없을 때만 언어 제한 해제 폴백 → Open Library 폴백. ISBN 스캔이 외국어 판본만 찾으면 ‘다른 언어 판본을 찾았어요’ 안내에서 `한국어판 검색`(제목 검색)으로 연결, 결과 없음 안내에는 `제목·저자로 검색` 추가.
+  4. **더보기 탭 공유·더 알아보기**: `앱 공유하기`(ACTION_SEND + ACTION_CHOOSER, 앱 이름·소개·Play 링크 `https://play.google.com/store/apps/details?id=com.jootaanim.readinglog`), `개발자의 다른 앱 보기`(ACTION_VIEW → `https://jootaanim.github.io/`).
+  5. **AdMob 연령 등급**: `MobileAds.initialize` 직전 `RequestConfiguration.setMaxAdContentRating(MAX_AD_CONTENT_RATING_G)` 전역 적용(성인 광고 제외).
+  6. **헤더 ⓘ 버튼 제거**: 상단 헤더의 문의하기·앱 정보 ⓘ 아이콘을 없애고 `문의하기 · 앱 정보`(운영자·이메일·문의 페이지·개인정보처리방침·버전)와 `앱 공유하기`·`개발자의 다른 앱 보기`를 모두 더보기(설정) 탭에서만 접근하도록 일원화.
+  7. 문자열 10개 언어 **188키**(`tools/gen_strings.py`, v1.0.3), docs/privacy-policy·contact·index 버전 1.0.3 갱신.
+- 검수 스크린샷: `downloads/reading-log-v1.0.3-screenshots/` (04_add_book_search.png · 05_search_candidates.png · 06_isbn_foreign.png · 07_more_share.png, 1080×1920 Robolectric NATIVE 렌더)
+- 테스트: `BookLookupTest`(한국 ISBN 판별·범위/`langRestrict` URL·한국어 우선 정렬·폴백·중복 ISBN 한국어 선택), `SearchFlowTest`, `MoreShareTest`, `SearchScreenshotTest` 신규 + 기존 전체 통과.
+- 빌드 산출물(디버그): `downloads/reading-log-v1.0.3-debug.apk` — 76,772,218 B · SHA-256 `591cfbc09fdf33b72c72b2134353be911d620af11fa15d7f4a3a6d9b9df2ff2b` · MD5 `3118bd3abb35d331b9178355834d5037` (Google 공식 테스트 광고 ID, 미서명).
+- 미검증: 실기기 UI·실제 네트워크에서의 Google Books/Open Library 응답(이 작업 환경에서 Google Books API는 무키 429 할당량 초과), `https://jootaanim.github.io/` 루트 페이지는 현재 HTTP 404(저장소 `jootaanim.github.io`에 index.html 없음 → 공개 전 페이지 게시 또는 링크 상수 변경 필요). 릴리스 APK/AAB·서명·Drive 업로드·GitHub 푸시는 메인에서 수행.
+
+---
+
 # 초간단독서기록 v1.0.2 — 기능 추가 · Play Console 입력값 · 산출물 노트
 
 ## 1. 앱 정보

@@ -630,9 +630,13 @@ class MainActivityTest {
     }
 
     @Test
-    fun headerInfo_opensContactDialog_withOperatorAndEmail() {
+    fun settingsContactRow_opensContactDialog_withOperatorAndEmail_andHeaderHasNoInfoButton() {
         val act = launch().get()
-        clickTag(act.window.decorView, "header_info")
+        // v1.0.3 — 상단 헤더의 ⓘ 버튼은 없고, 더보기(설정) 탭의 '문의하기 · 앱 정보' 행에서만 연다.
+        assertNull("헤더 ⓘ 버튼 제거", find(act.window.decorView, "header_info"))
+        clickTag(act.window.decorView, "tab_more")
+        assertNull("더보기에서도 헤더 ⓘ 없음", find(act.window.decorView, "header_info"))
+        clickTag(act.window.decorView, "row_contact")
         val dialog = ShadowDialog.getLatestDialog()
         assertNotNull(dialog)
         assertTrue(dialog.isShowing)
@@ -680,7 +684,7 @@ class MainActivityTest {
         val act = launch().get()
         clickTag(act.window.decorView, "tab_more")
         val texts = textsOf(act.window.decorView)
-        assertTrue(texts.contains("v1.0.2"))
+        assertTrue(texts.contains("v1.0.3"))
         assertTrue(texts.any { it.contains("이 기기에만 저장") })
         assertTrue(texts.any { it.contains("Google AdMob") })
         assertTrue(texts.contains("psdus"))

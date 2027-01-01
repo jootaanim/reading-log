@@ -116,7 +116,7 @@
     <string name="settings_privacy">Privacy Policy</string>
     <string name="privacy_policy">Privacy Policy</string>
     <string name="settings_version">Version</string>
-    <string name="app_version_label">v1.0.2</string>
+    <string name="app_version_label">v1.0.3</string>
     <string name="settings_local_only">All books, notes and reading time are stored only on this device. No login or subscription. Only when you run a cover or ISBN search is the search term or ISBN sent to public book services (Google Books, Open Library).</string>
     <string name="settings_admob_notice">This app shows a bottom banner ad via Google AdMob. All features are free — no login, no subscription.</string>
     <string name="contact_title">Contact · App info</string>
@@ -171,4 +171,21 @@
     <string name="scan_invalid_isbn">That isn’t a valid ISBN. Please check the digits.</string>
     <string name="cover_save_failed">Couldn’t save the photo. Please try again.</string>
     <string name="scan_camera_unavailable">Couldn’t open the camera. Please enter the ISBN manually.</string>
+    <string name="book_search_section">Search online by title or author</string>
+    <string name="book_search_query_hint">Enter a book title or author</string>
+    <string name="search_scope_all">All</string>
+    <string name="search_scope_title">Title</string>
+    <string name="search_scope_author">Author</string>
+    <string name="search_empty_query">Please enter a title or author to search</string>
+    <string name="btn_search_title_author">Search by title·author</string>
+    <string name="scan_foreign_title">Foreign-language edition found</string>
+    <string name="scan_foreign_msg">%1$s edition. Search by title or author to find a Korean edition.</string>
+    <string name="btn_search_korean_edition">Find Korean edition</string>
+    <string name="btn_use_this_info">Use this info</string>
+    <string name="settings_section_share">Share &amp; more</string>
+    <string name="settings_share_app">Share this app</string>
+    <string name="settings_share_app_desc">Tell friends about Simple Reading Log</string>
+    <string name="share_app_text">%1$s — a simple reading log app with no sign-up.\n%2$s</string>
+    <string name="settings_more_apps">More apps by the developer</string>
+    <string name="settings_more_apps_desc">Browse other apps made by the developer</string>
 </resources>

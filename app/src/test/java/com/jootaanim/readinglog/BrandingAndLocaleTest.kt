@@ -193,7 +193,7 @@ class BrandingAndLocaleTest {
         val baseKeys = keys(File(res, "values/strings.xml"))
         val untranslated = setOf("privacy_policy_url", "contact_url", "admob_banner_unit_id")
         val translatable = baseKeys - untranslated
-        assertEquals(171, baseKeys.size)
+        assertEquals(188, baseKeys.size)
         for (d in listOf("values-ko", "values-ja", "values-zh-rTW", "values-es", "values-pt-rBR", "values-de", "values-fr", "values-in", "values-vi")) {
             val k = keys(File(res, "$d/strings.xml"))
             assertEquals("$d same keys as default", translatable, k - untranslated)

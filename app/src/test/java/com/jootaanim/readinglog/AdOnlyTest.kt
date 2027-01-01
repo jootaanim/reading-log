@@ -124,11 +124,11 @@ class AdOnlyTest {
     // ───────────── 버전 · 의존성 ─────────────
 
     @Test
-    fun version_is1_0_2_code3_adOnly() {
-        assertEquals("1.0.2", BuildConfig.VERSION_NAME)
-        assertEquals(3, BuildConfig.VERSION_CODE)
+    fun version_is1_0_3_code4_adOnly() {
+        assertEquals("1.0.3", BuildConfig.VERSION_NAME)
+        assertEquals(4, BuildConfig.VERSION_CODE)
         val ko = localized("ko")
-        assertEquals("v1.0.2", ko.getString(R.string.app_version_label))
+        assertEquals("v1.0.3", ko.getString(R.string.app_version_label))
     }
 
     @Test
@@ -236,7 +236,7 @@ class AdOnlyTest {
         assertNotNull(findTagIn(act.window.decorView, "backup_card"))
         assertNotNull(findTagIn(act.window.decorView, "about_card"))
         assertTrue(texts.any { it.contains("Google AdMob") })
-        assertTrue(texts.contains("v1.0.2"))
+        assertTrue(texts.contains("v1.0.3"))
         act.finish()
     }
 
@@ -276,7 +276,8 @@ class AdOnlyTest {
         val downloads = File("/workspace/downloads")
         if (downloads.isDirectory) {
             downloads.listFiles()
-                ?.filter { it.name.startsWith("reading-log-v1.0.2") && !it.name.contains("verify") && (it.name.endsWith(".apk") || it.name.endsWith(".aab")) }
+                // 디버그 빌드는 Google 공식 테스트 광고 ID를 쓰므로 검사 대상에서 뺀다(릴리스 산출물만 검사).
+                ?.filter { it.name.startsWith("reading-log-v1.0.3") && !it.name.contains("verify") && !it.name.contains("debug") && (it.name.endsWith(".apk") || it.name.endsWith(".aab")) }
                 ?.forEach { artifacts.add(it) }
         }
 
@@ -320,6 +321,16 @@ class AdOnlyTest {
         }
     }
 
+    @Test
+    fun admob_requestConfiguration_capsContentRatingAtG_beforeInitialize() {
+        val src = File(projectRoot(), "app/src/main/java/com/jootaanim/readinglog/MainActivity.kt").readText(Charsets.UTF_8)
+        assertTrue("전역 광고 요청 설정", src.contains("RequestConfiguration.Builder()"))
+        assertTrue("전체이용가 G 상한", src.contains("setMaxAdContentRating(RequestConfiguration.MAX_AD_CONTENT_RATING_G)"))
+        val configIdx = src.indexOf("setMaxAdContentRating")
+        val initIdx = src.indexOf("MobileAds.initialize(this)")
+        assertTrue("MobileAds.initialize 전에 설정", configIdx in 0 until initIdx)
+    }
+
     // ───────────── 공개 문서 ─────────────
 
     @Test
@@ -331,19 +342,19 @@ class AdOnlyTest {
         assertFalse("privacy 인앱 결제 0건", privacy.contains("인앱 결제"))
         assertFalse("privacy 2,900 0건", privacy.contains("2,900"))
         assertTrue("privacy AdMob 고지 유지", privacy.contains("Google AdMob"))
-        assertTrue("privacy 1.0.2", privacy.contains("1.0.2"))
+        assertTrue("privacy 1.0.3", privacy.contains("1.0.3"))
         assertTrue("privacy 운영자", privacy.contains("psdus"))
 
         val contact = File(root, "docs/contact.html").readText(Charsets.UTF_8)
         assertFalse("contact remove_ads 0건", contact.contains("remove_ads"))
         assertFalse("contact 2,900 0건", contact.contains("2,900"))
         assertFalse("contact 인앱 결제 0건", contact.contains("인앱 결제"))
-        assertTrue("contact 1.0.2", contact.contains("1.0.2"))
+        assertTrue("contact 1.0.3", contact.contains("1.0.3"))
 
         val index = File(root, "docs/index.html").readText(Charsets.UTF_8)
         assertFalse("index remove_ads 0건", index.contains("remove_ads"))
         assertFalse("index 2,900 0건", index.contains("2,900"))
-        assertTrue("index 1.0.2", index.contains("1.0.2"))
+        assertTrue("index 1.0.3", index.contains("1.0.3"))
 
         // 1.0.0 시절 광고 제거 스크린샷 파일이 남아 있지 않다(작업 환경 한정)
         val shots = File("/workspace/downloads/reading-log-store-v1.0.0/screenshots")
