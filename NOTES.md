@@ -1,3 +1,24 @@
+# 초간단독서기록 v1.0.5 — 가이드 13·14·15·16번 일괄 적용 (2027-01-02)
+
+- 버전: **`1.0.5` (versionCode 6)** — 무료 + AdMob 배너 광고 전용 (인앱 결제 없음)
+- 패키지명: `com.jootaanim.readinglog` · minSdk 26 / targetSdk 36
+- **가이드 13번 (성인 광고 제외)**: `MainActivity.adRequestConfiguration()` = `RequestConfiguration.Builder().setMaxAdContentRating(RequestConfiguration.MAX_AD_CONTENT_RATING_G).build()` 를 분리하고 `setupBanner()` 에서 `MobileAds.setRequestConfiguration(adRequestConfiguration())` 를 `MobileAds.initialize(this) {}` **바로 직전**에 전역 호출. `Rule13To16Test` 가 `RequestConfiguration` 객체의 `maxAdContentRating == "G"` 와 소스 호출 순서를 함께 검증.
+- **가이드 14번 (공유·다른 앱, 설정 제일 위)**: 더보기(설정) 탭 **헤더 바로 아래 첫 카드**(`share_card`, 구역 제목 `공유 · 더 알아보기`)로 이동 — `앱 공유하기`(`row_share_app`, `Intent.ACTION_SEND` text/plain + `ACTION_CHOOSER`, 앱 이름·소개·`https://play.google.com/store/apps/details?id=com.jootaanim.readinglog`, `ActivityNotFoundException` 안전 처리), `개발자의 다른 앱 보기`(`row_developer_apps`, `Intent.ACTION_VIEW` → `https://jootaanim.github.io/`). 10개 언어 문자열 기존 키 그대로 사용(`settings_share_app`·`settings_more_apps`·`share_app_text`·`settings_section_share`).
+- **가이드 15번 (헤더 i·문의 버튼 제거)**: v1.0.3에서 헤더 ⓘ 를 없앤 상태를 유지 — 전 탭 헤더는 제목 묶음(앱 이름 + 태그라인) 하나뿐, `header_info` 태그·`header_info_desc` 문자열 참조 0건. `문의하기 · 앱 정보` 다이얼로그는 더보기 탭 `row_contact` 행에서만 열림.
+- **가이드 16번 (불필요한 회색 부제 제거)**: 더보기의 `앱 공유하기`·`개발자의 다른 앱 보기` 행과 `CSV 내보내기`·`JSON 백업`·`CSV 가져오기`·`JSON 복원` 행에서 회색 부제(`settings_share_app_desc`, `settings_more_apps_desc`, `backup_*_desc`)를 표시하지 않고 제목+화살표 한 줄(`menuRow`)로 정리. 기기 저장 안내(`settings_local_only`)·AdMob 고지(`settings_admob_notice`)·`문의하기 · 앱 정보`·`개인정보처리방침`·버전·헤더 태그라인 `1탭 완독 기록과 독서 타이머` 는 유지. 문자열 키는 10개 언어 키 일치를 위해 그대로 보존.
+- 버전 `1.0.5` (versionCode `6`), `app_version_label` 10개 언어 `v1.0.5`(`tools/gen_strings.py`, 199키), docs(index·contact·privacy-policy) 버전 1.0.5 · 광고 G 등급 상한 고지 · 시행일 2027-01-02, README 갱신.
+- **테스트**: 신규 `Rule13To16Test` 9건(규칙 13~16 + 버전·광고 전용·브랜드 위생) · `MoreShareTest` 5건(공유 카드 첫 카드 위치·부제 없음으로 갱신) · `MainActivityTest` 29건 · `BrandingAndLocaleTest` 9건 · `AdOnlyTest` 11건 · `CoverLookupFlowTest` · `ScreenshotRenderTest` 1건(더보기 화면 `04_more_settings.png` 추가) 모두 통과. GitHub Actions CI `android` run **`53267293664`** (commit `450828e`) **success** (debug + release 테스트·Debug APK·Release assemble/bundle). Pages run `53267292429` success.
+- **서명 산출물**: `downloads/reading-log-v1.0.5.apk` (74,837,639 B · MD5 `5b7d5ccee77e80b3a0c788ce8f47dc57` · SHA-256 `4b6c5588da5cf556cdf2fed40fab3aacac9a5bada02e8cbb66abacd31ea270d9`) · `downloads/reading-log-v1.0.5.aab` (37,720,900 B · MD5 `afdac79b0a896d18f8d7b665e7037e51` · SHA-256 `238446ed98f5eb9d8fcfc2ea278016fa5e311931b17a3cf76abae37b93456768`).
+  - 서명: 고정 업로드 키 `reading-log-upload.jks` — `apksigner verify --print-certs` SHA-256 `21:E0:36:B0:6E:B1:C3:39:AC:9D:79:22:2E:EA:99:C8:55:E2:27:CB:22:79:72:CB:37:04:31:85:36:BB:79:B2` 일치, `zipalign -c -p 4` OK, AAB `jarsigner -verify` → `jar verified.`
+  - `aapt2 dump badging`: `com.jootaanim.readinglog` versionCode `6` / versionName `1.0.5` · AdMob 앱 ID `ca-app-pub-4656291081553950~9545147943` · 배너 `ca-app-pub-4656291081553950/5561194574` · Google 테스트 ID 0건 · `BILLING`·`billingclient`·`remove_ads` 0건(APK 1,064 엔트리 · AAB 1,070 엔트리).
+- **Google Drive `피클/apps`** (`1m373pkIvKEvweg5TpLSdfMegD_zxqo8k`):
+  - `reading-log-v1.0.5.apk` — Drive ID `11lV-Rwfig2HteopTirengqtk9jpOBSdt` · Drive `md5Checksum` `5b7d5ccee77e80b3a0c788ce8f47dc57`·`sha256Checksum` `4b6c5588…10d9` 로컬과 일치(74.8 MB > 64 MiB 라 gog 재다운로드 생략, 서버 체크섬으로 검증) https://drive.google.com/file/d/11lV-Rwfig2HteopTirengqtk9jpOBSdt/view
+  - `reading-log-v1.0.5.aab` — Drive ID `1JeSRVI_OFU6x_bcut6zPCjje8B4KIONt` · 재다운로드 `downloads/reading-log-v1.0.5-drive-verify.aab` MD5 `afdac79b0a896d18f8d7b665e7037e51` 일치 https://drive.google.com/file/d/1JeSRVI_OFU6x_bcut6zPCjje8B4KIONt/view
+  - **규칙 11**: 이전 릴리스 `reading-log-v1.0.2.apk`(`1ct6u5m9LpsKDjBOc_z32tfw_mHOrtwb-`)·`reading-log-v1.0.2.aab`(`13kcwmQL8avwBurmmP8rOCsSigEGMaqEv`) → `gog drive delete --force` 휴지통 이동(`trashed: true`). 디버그 파일 `reading-log-v1.0.4-arm64-debug.apk`(`1qi7yjSaoFwSVLeBlYgkcP_HejDG36tYM`)는 그대로 둠.
+- **검수 스크린샷**(1080×1920 Robolectric NATIVE): `downloads/reading-log-v1.0.5-screenshots/` — `01_bookshelf.png`(헤더 i 버튼 없음) · `02_timer.png` · `03_stats.png` · `04_more_settings.png`(더보기 맨 위 `공유 · 더 알아보기` 카드 — `앱 공유하기`·`개발자의 다른 앱 보기` 부제 없음 → `백업·복원` 4행 제목만 → `화면`)· 직접 확인.
+
+---
+
 # 초간단독서기록 v1.0.4 — 한글 ISBN 로마자 버그 수정 · 국립중앙도서관/알라딘 한글 조회 · 태그라인 정리 (2027-01-02)
 
 - 버전: **`1.0.4` (versionCode 5)** — 무료 + AdMob 배너 광고 전용 (인앱 결제 없음)

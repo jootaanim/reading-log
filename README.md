@@ -109,8 +109,9 @@ export GRADLE_USER_HOME=/workspace/tools/gradle-home
 ## 배포 정보 (v1.0.5 · 광고 전용)
 - GitHub: https://github.com/jootaanim/reading-log · Actions CI(`android.yml`) + GitHub Pages(`/docs`)
 - Pages: https://jootaanim.github.io/reading-log/ · [개인정보처리방침](https://jootaanim.github.io/reading-log/privacy-policy.html) · [문의하기](https://jootaanim.github.io/reading-log/contact.html)
-- Drive `apps`: APK https://drive.google.com/file/d/1ct6u5m9LpsKDjBOc_z32tfw_mHOrtwb-/view · AAB https://drive.google.com/file/d/13kcwmQL8avwBurmmP8rOCsSigEGMaqEv/view
-- MD5: APK `a06dc69bdeb7eac372a0fd19a8c3cde5` (74,794,769 B) · AAB `bb9785bebc00ae14cb6f576e2285d42e` (37,703,183 B)
-- v1.0.3 디버그 APK: `downloads/reading-log-v1.0.3-debug.apk` (검수용 · Google 공식 테스트 광고 ID) · 검수 스크린샷 `downloads/reading-log-v1.0.3-screenshots/`
-- 이전 v1.0.2 파일: `downloads/reading-log-v1.0.2.apk` / `downloads/reading-log-v1.0.2.aab` (v1.0.3 릴리스 업로드 후 Drive 휴지통 이동 예정)
+- Drive `apps`: APK https://drive.google.com/file/d/11lV-Rwfig2HteopTirengqtk9jpOBSdt/view · AAB https://drive.google.com/file/d/1JeSRVI_OFU6x_bcut6zPCjje8B4KIONt/view
+- MD5: APK `5b7d5ccee77e80b3a0c788ce8f47dc57` (74,837,639 B) · AAB `afdac79b0a896d18f8d7b665e7037e51` (37,720,900 B)
+- 검수 스크린샷(v1.0.5 렌더): `downloads/reading-log-v1.0.5-screenshots/` (`01_bookshelf.png` 헤더 i 없음 · `04_more_settings.png` 더보기 맨 위 공유 카드)
+- v1.0.3·v1.0.4 디버그 APK: `downloads/reading-log-v1.0.4-arm64-debug.apk` (Drive `reading-log-v1.0.4-arm64-debug.apk`, 검수용 · Google 공식 테스트 광고 ID — 규칙 11 대상 아님)
+- 이전 v1.0.2 릴리스 파일: Drive `apps`에서 휴지통으로 이동(규칙 #11, `reading-log-v1.0.2.apk`·`reading-log-v1.0.2.aab`) — 로컬 사본은 `downloads/reading-log-v1.0.2.apk` / `.aab`
 - v1.0.1(versionCode 2)은 Drive `apps` 폴더에서 휴지통으로 이동(규칙 #11). v1.0.0(versionCode 1, 인앱 결제 포함)의 구 산출물은 `downloads/reading-log-v1.0.0.apk` / `.aab`에 그대로 남아 있으며 Play Console에는 등록하지 않았다.
