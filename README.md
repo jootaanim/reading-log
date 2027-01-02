@@ -4,10 +4,10 @@
 로그인·회원가입·구독 없이 모든 책·메모·독서 시간을 **기기 내 SQLite 데이터베이스(`reading_log.db`)에만 영구 보관**합니다. CSV·JSON 백업과 복원은 무료입니다.
 
 - 패키지명: `com.jootaanim.readinglog`
-- 버전: `1.0.4` (versionCode 5) — 무료 · AdMob 광고 전용(인앱 결제 없음)
+- 버전: `1.0.5` (versionCode 6) — 무료 · AdMob 광고 전용(인앱 결제 없음)
 - 최소 지원: Android 8.0 (API 26) / targetSdk 36
 - 언어: 한국어·영어·일본어·중국어 번체·스페인어·포르투갈어(브라질)·독일어·프랑스어·인도네시아어·베트남어 (10개 언어 + 영어 폴백)
-- 광고: 하단 **Google AdMob 배너**만 표시 (릴리스 앱 ID `ca-app-pub-4656291081553950~9545147943` · `banner_main` `ca-app-pub-4656291081553950/5561194574` / 디버그 빌드는 Google 공식 테스트 ID). **인앱 결제·구독·광고 제거 상품이 없습니다** — `com.android.vending.BILLING` 권한, `billingclient`, `remove_ads`는 소스·리소스·APK/AAB 어디에도 없습니다.
+- 광고: 하단 **Google AdMob 배너**만 표시 · `MobileAds.initialize` 직전 전역 `RequestConfiguration`으로 **전체이용가(G 등급) 상한**을 적용해 18세 이상 성인·도박·주류·데이팅 광고 제외 (릴리스 앱 ID `ca-app-pub-4656291081553950~9545147943` · `banner_main` `ca-app-pub-4656291081553950/5561194574` / 디버그 빌드는 Google 공식 테스트 ID). **인앱 결제·구독·광고 제거 상품이 없습니다** — `com.android.vending.BILLING` 권한, `billingclient`, `remove_ads`는 소스·리소스·APK/AAB 어디에도 없습니다.
 - 저장: 책·메모·독서 세션·설정·표지 사진은 **기기 내부에만 저장** — 계정·로그인·서버 없음
 - 권한: `INTERNET` · `ACCESS_NETWORK_STATE` · `AD_ID` · `CAMERA`(표지 촬영·ISBN 바코드 스캔에만 · 런타임 요청) — 카메라 권한이 없어도 앨범 선택·ISBN 직접 입력으로 모든 기능 사용 가능
 
@@ -36,11 +36,11 @@
   - 월별: 최근 6개월, 연별: 최근 5년 (`BarChartView` 커스텀 뷰)
 - 데이터가 없으면 안내 문구 표시
 
-### 4) 더보기 (`더보기` 탭 · 헤더 ⓘ)
+### 4) 더보기 (`더보기` 탭 = 설정)
+- **공유 · 더 알아보기 (맨 위 첫 카드)**: `앱 공유하기`(시스템 공유 시트 `ACTION_SEND` text/plain — 앱 이름·짧은 소개·Google Play 링크 `https://play.google.com/store/apps/details?id=com.jootaanim.readinglog`) · `개발자의 다른 앱 보기`(`ACTION_VIEW`로 `https://jootaanim.github.io/` 열기)
 - **백업·복원 (무료)**: `CSV 내보내기` · `JSON 백업` · `CSV 가져오기` · `JSON 복원` — 기기 파일 선택기(SAF)로 저장소 권한 없이 동작
   - CSV: UTF-8 BOM, 스프레드시트에서 열 수 있는 12열(`id,title,author,status,total_pages,current_page,rating,cover_color,started_at,finished_at,memo`)
   - JSON: `{"app":"reading-log","version":1, ... books, notes, sessions}` 전체 백업(복원 시 확인 후 현재 기록 교체)
-- **공유 · 더 알아보기**: `앱 공유하기`(시스템 공유 시트 `ACTION_SEND` text/plain — 앱 이름·짧은 소개·Google Play 링크 `https://play.google.com/store/apps/details?id=com.jootaanim.readinglog`) · `개발자의 다른 앱 보기`(`ACTION_VIEW`로 `https://jootaanim.github.io/` 열기)
 - **도서 검색 API 인증키(선택)**: `국립중앙도서관 ISBN API 인증키` — 설정 시 한국어 책 조회에서 국립중앙도서관 ISBN 서지정보를 먼저 사용. 입력한 인증키는 기기 SharedPreferences에만 저장(빌드타임 키는 gitignore 된 `local.properties`의 `nl.cert.key=...` → `BuildConfig.NL_CERT_KEY`, 기본 빈 문자열 · 저장소에 어떤 키도 하드코딩하지 않음)
 - 언어(시스템 + 10개 언어, `attachBaseContext`로 즉시 적용), 테마(시스템·라이트·다크)
 - `문의하기 · 앱 정보`(운영자 `psdus`, `psdus0331@gmail.com` 메일 열기/복사, 문의 페이지·개인정보처리방침 링크) — v1.0.3부터 상단 헤더 ⓘ 버튼을 없애고 **더보기(설정) 탭에서만** 열림
@@ -79,13 +79,14 @@ app/src/test/java/com/jootaanim/readinglog/
   BackupCodecTest.kt        CSV 이스케이프/파싱·JSON 왕복·잘못된 파일 처리
   MainActivityTest.kt       3단 비겹침·4탭·책장(추가/완독/검색/필터/상세·메모/삭제)·타이머(취소 가드·저장)·통계·백업·문의·다크
   BrandingAndLocaleTest.kt  10개 언어 앱 이름·키 완전성·locales_config·브랜드 표기 0건·언어별 화면
-  AdOnlyTest.kt             광고 전용 검증 — BILLING·billingclient·remove_ads 0건(소스·리소스·APK/AAB/DEX), AdMob ID 유지, 배너 동작, 10개 언어 공지, AdMob 전체이용가(G) 상한, 버전 1.0.4
+  AdOnlyTest.kt             광고 전용 검증 — BILLING·billingclient·remove_ads 0건(소스·리소스·APK/AAB/DEX), AdMob ID 유지, 배너 동작, 10개 언어 공지, AdMob 전체이용가(G) 상한, 버전 1.0.5
   ScreenshotRenderTest.kt   1080×1920 스토어 스크린샷 3장 실제 렌더
   BookLookupTest.kt         ISBN 검증·정규화·추출, 국립중앙도서관/알라딘/Google Books/Open Library 파싱·폴백, 로마자 차단·한글 우선, OCR 검색어 추출, 표지 저장소, DB v2 마이그레이션
   CoverLookupFlowTest.kt    표지 OCR→후보 선택→자동 입력, ISBN 스캔→자동 입력·결과 없음·네트워크 오류 안내, 카메라 권한 다이얼로그, 매니페스트/개인정보처리방침
   CoverScreenshotTest.kt    v1.0.2 검수 스크린샷 4장 실제 렌더(책 추가·후보 선택·ISBN 자동 입력·표지 적용 서재)
   SearchFlowTest.kt         v1.0.3 제목·저자 검색·범위 칩·빈 검색어 안내·후보 선택 자동 입력·재검색·오류·ISBN 외국어 판본→한국어판 검색
-  MoreShareTest.kt          v1.0.3 더보기 탭 앱 공유하기(ACTION_SEND/ACTION_CHOOSER)·개발자의 다른 앱 보기(ACTION_VIEW) 검증
+  MoreShareTest.kt          더보기 탭 앱 공유하기(ACTION_SEND/ACTION_CHOOSER)·개발자의 다른 앱 보기(ACTION_VIEW) 검증
+  Rule13To16Test.kt         v1.0.5 가이드 13·14·15·16번 일괄 검증(광고 G 등급 상한·더보기 맨 위 공유 카드·헤더 i/문의 제거·불필요 부제 제거)
   SearchScreenshotTest.kt   v1.0.3 검수 스크린샷 4장 실제 렌더(검색 영역·후보 목록·외국어 판본 안내·공유 설정)
 tools/
   gen_strings.py            10개 언어 문자열 리소스 생성기(199키)
@@ -105,7 +106,7 @@ export GRADLE_USER_HOME=/workspace/tools/gradle-home
 ```
 서명은 `RELEASE_SIGNING_PROPERTIES`(또는 환경 변수 `RELEASE_KEYSTORE_FILE`, `RELEASE_KEYSTORE_PASSWORD`, `RELEASE_KEY_ALIAS`, `RELEASE_KEY_PASSWORD`)로만 주입하며 키·비밀번호는 저장소에 커밋하지 않습니다.
 
-## 배포 정보 (v1.0.4 · 광고 전용)
+## 배포 정보 (v1.0.5 · 광고 전용)
 - GitHub: https://github.com/jootaanim/reading-log · Actions CI(`android.yml`) + GitHub Pages(`/docs`)
 - Pages: https://jootaanim.github.io/reading-log/ · [개인정보처리방침](https://jootaanim.github.io/reading-log/privacy-policy.html) · [문의하기](https://jootaanim.github.io/reading-log/contact.html)
 - Drive `apps`: APK https://drive.google.com/file/d/1ct6u5m9LpsKDjBOc_z32tfw_mHOrtwb-/view · AAB https://drive.google.com/file/d/13kcwmQL8avwBurmmP8rOCsSigEGMaqEv/view

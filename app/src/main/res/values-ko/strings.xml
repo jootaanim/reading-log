@@ -116,7 +116,7 @@
     <string name="settings_privacy">개인정보처리방침</string>
     <string name="privacy_policy">개인정보처리방침</string>
     <string name="settings_version">버전</string>
-    <string name="app_version_label">v1.0.4</string>
+    <string name="app_version_label">v1.0.5</string>
     <string name="settings_local_only">모든 책·메모·독서 시간은 이 기기에만 저장돼요. 로그인이나 구독이 없고, 표지·ISBN 검색을 실행할 때만 검색어·ISBN이 공개 도서 정보 서비스(Google Books, Open Library, Aladin, National Library of Korea)로 전송돼요.</string>
     <string name="settings_admob_notice">이 앱은 Google AdMob 하단 배너 광고를 표시해요. 모든 기능은 무료이며, 로그인이나 구독이 없어요.</string>
     <string name="contact_title">문의하기 · 앱 정보</string>

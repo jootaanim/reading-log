@@ -116,7 +116,7 @@
     <string name="settings_privacy">Chính sách quyền riêng tư</string>
     <string name="privacy_policy">Chính sách quyền riêng tư</string>
     <string name="settings_version">Phiên bản</string>
-    <string name="app_version_label">v1.0.4</string>
+    <string name="app_version_label">v1.0.5</string>
     <string name="settings_local_only">Toàn bộ sách, ghi chú và thời gian đọc chỉ lưu trên thiết bị này. Không cần đăng nhập hay đăng ký. Chỉ khi tìm bằng ảnh bìa hoặc ISBN, từ khóa hoặc ISBN mới được gửi đến dịch vụ sách công khai (Google Books, Open Library, Aladin, National Library of Korea).</string>
     <string name="settings_admob_notice">Ứng dụng hiển thị biểu ngữ dưới cùng qua Google AdMob. Mọi tính năng đều miễn phí — không cần đăng nhập hay đăng ký.</string>
     <string name="contact_title">Liên hệ · Thông tin ứng dụng</string>

@@ -21,11 +21,12 @@ import java.io.File
 import java.io.FileOutputStream
 
 /**
- * Robolectric API 35 · 360×640dp xxhdpi(1080×1920) 환경에서 핵심 화면 3장을 실제로 렌더해 PNG 로 저장한다.
+ * Robolectric API 35 · 360×640dp xxhdpi(1080×1920) 환경에서 핵심 화면 4장을 실제로 렌더해 PNG 로 저장한다.
  * 저장 위치: downloads/reading-log-store-v1.0.0/screenshots/ (광고 없음 — 테스트에서는 배너 슬롯 GONE)
- *  01_bookshelf.png  책장(읽는 중/완독/읽고 싶은 + 진행률 카드 + 1탭 완독)
- *  02_timer.png      독서 타이머(오늘 읽은 시간 · 타이머 · 최근 기록)
- *  03_stats.png      월별/연별 독서 통계 막대 그래프
+ *  01_bookshelf.png      책장(읽는 중/완독/읽고 싶은 + 진행률 카드 + 1탭 완독 · v1.0.5 헤더 i 버튼 없음)
+ *  02_timer.png          독서 타이머(오늘 읽은 시간 · 타이머 · 최근 기록)
+ *  03_stats.png          월별/연별 독서 통계 막대 그래프
+ *  04_more_settings.png  더보기(설정) 탭 맨 위 — 앱 공유하기 · 개발자의 다른 앱 보기(부제 없음) + 백업 · 화면
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "ko-w360dp-h640dp-xxhdpi")
@@ -141,6 +142,11 @@ class ScreenshotRenderTest {
         findTagIn(act.window.decorView, "tab_stats")!!.performClick()
         idle()
         save(captureBase(act), "03_stats.png")
+
+        // 04 더보기(설정) — 맨 위 앱 공유 · 더 알아보기 카드(부제 없음) → 백업·복원 → 화면 → 안내
+        findTagIn(act.window.decorView, "tab_more")!!.performClick()
+        idle()
+        save(captureBase(act), "04_more_settings.png")
 
         // 배너 슬롯은 테스트(광고 없음)에서 GONE → 스크린샷에 광고 없음
         assertEquals(View.GONE, act.bannerSlot.visibility)

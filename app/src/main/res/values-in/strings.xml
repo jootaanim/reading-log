@@ -116,7 +116,7 @@
     <string name="settings_privacy">Kebijakan Privasi</string>
     <string name="privacy_policy">Kebijakan Privasi</string>
     <string name="settings_version">Versi</string>
-    <string name="app_version_label">v1.0.4</string>
+    <string name="app_version_label">v1.0.5</string>
     <string name="settings_local_only">Semua buku, catatan, dan waktu baca hanya tersimpan di perangkat ini. Tanpa login atau langganan. Hanya saat mencari lewat sampul atau ISBN, kata kunci atau ISBN dikirim ke layanan buku publik (Google Books, Open Library, Aladin, National Library of Korea).</string>
     <string name="settings_admob_notice">Aplikasi ini menampilkan banner bawah melalui Google AdMob. Semua fitur gratis — tanpa login atau langganan.</string>
     <string name="contact_title">Kontak · Info aplikasi</string>

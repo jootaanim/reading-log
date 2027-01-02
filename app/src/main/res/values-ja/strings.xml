@@ -116,7 +116,7 @@
     <string name="settings_privacy">プライバシーポリシー</string>
     <string name="privacy_policy">プライバシーポリシー</string>
     <string name="settings_version">バージョン</string>
-    <string name="app_version_label">v1.0.4</string>
+    <string name="app_version_label">v1.0.5</string>
     <string name="settings_local_only">本・メモ・読書時間はすべてこの端末にのみ保存されます。ログインもサブスクもありません。表紙・ISBN検索を実行したときだけ、検索語やISBNが公開書籍サービス（Google Books、Open Library）に送信されます。</string>
     <string name="settings_admob_notice">このアプリは Google AdMob の下部バナー広告を表示します。すべての機能は無料で、ログインやサブスクはありません。</string>
     <string name="contact_title">お問い合わせ・アプリ情報</string>

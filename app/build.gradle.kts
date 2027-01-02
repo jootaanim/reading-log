@@ -51,8 +51,8 @@ android {
         applicationId = "com.jootaanim.readinglog"
         minSdk = 26
         targetSdk = 36
-        versionCode = 5
-        versionName = "1.0.4"
+        versionCode = 6
+        versionName = "1.0.5"
         buildConfigField("String", "NL_CERT_KEY", "\"$nlCertKeyLiteral\"")
         // Google AdMob 앱 ID (초간단독서기록 / Simple Reading Log, pub-4656291081553950).
         // AndroidManifest.xml 의 com.google.android.gms.ads.APPLICATION_ID 로 들어간다.

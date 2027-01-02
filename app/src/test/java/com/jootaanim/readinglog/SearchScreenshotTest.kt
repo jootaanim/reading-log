@@ -31,7 +31,7 @@ import java.io.FileOutputStream
  * - 04_add_book_search.png  : 책 추가 다이얼로그의 '제목·저자로 책 찾기' 검색 영역
  * - 05_search_candidates.png: 제목·저자 검색 후보 목록(한국어/영어/일본어 판본 배지 포함)
  * - 06_isbn_foreign.png     : ISBN 스캔이 외국어 판본만 찾았을 때 한국어판 검색 안내
- * - 07_more_share.png       : 더보기 탭의 앱 공유하기 · 개발자의 다른 앱 보기
+ * - 07_more_share.png       : 더보기 탭 맨 위의 앱 공유하기 · 개발자의 다른 앱 보기
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "ko-w360dp-h640dp-xxhdpi")
@@ -45,7 +45,7 @@ class SearchScreenshotTest {
             val env = System.getenv("SCREENSHOT_OUT_DIR")?.takeIf { it.isNotBlank() }?.let { File(it) }
             val candidates = listOfNotNull(
                 env,
-                File("/workspace/downloads/reading-log-v1.0.4-screenshots").takeIf { File("/workspace/downloads").isDirectory },
+                File("/workspace/downloads/reading-log-v1.0.5-screenshots").takeIf { File("/workspace/downloads").isDirectory },
                 File("build/screenshots"),
             )
             for (dir in candidates) if (dir.isDirectory || dir.mkdirs()) return dir

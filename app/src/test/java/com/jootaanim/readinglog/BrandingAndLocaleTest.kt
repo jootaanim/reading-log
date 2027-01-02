@@ -146,7 +146,7 @@ class BrandingAndLocaleTest {
             assertEquals("app_name $tag", expectedNames[tag], c.getString(R.string.app_name))
             assertTrue("tagline $tag", c.getString(R.string.header_tagline).isNotBlank())
             assertFalse(
-                "v1.0.4 — 태그라인에 광고·구독 문구 없음 ($tag)",
+                "태그라인에 광고·구독 문구 없음 ($tag)",
                 c.getString(R.string.header_tagline).contains("전면광고") ||
                     c.getString(R.string.header_tagline).contains("구독 없이") ||
                     c.getString(R.string.header_tagline).contains("광고·구독"),

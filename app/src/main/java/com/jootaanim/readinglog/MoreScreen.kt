@@ -30,37 +30,52 @@ internal fun MainActivity.buildMoreScreen(): View {
     }
     scroll.addView(column, android.widget.FrameLayout.LayoutParams(MATCH, WRAP))
 
+    // ── 앱 공유 · 더 알아보기 (가이드 14번 — 더보기(설정) 탭 제일 위, 헤더 바로 아래 첫 카드)
+    column.addView(sectionTitle(R.string.settings_section_share))
+    val shareCard = sectionCard("share_card")
+    // 가이드 16번 — 제목만 봐도 기능을 아는 행에는 회색 부제를 넣지 않는다.
+    shareCard.addView(
+        menuRow(
+            title = getString(R.string.settings_share_app),
+            rowTag = "row_share_app",
+        ) { shareApp() }
+    )
+    shareCard.addView(divider())
+    shareCard.addView(
+        menuRow(
+            title = getString(R.string.settings_more_apps),
+            rowTag = "row_developer_apps",
+        ) { openDeveloperApps() }
+    )
+    column.addView(shareCard)
+
     // ── 백업 · 복원 (CSV / JSON, 무료)
     column.addView(sectionTitle(R.string.settings_section_backup))
     val backupCard = sectionCard("backup_card")
     backupCard.addView(
-        actionRow(
+        menuRow(
             title = getString(R.string.backup_csv_export),
-            desc = getString(R.string.backup_csv_export_desc),
             rowTag = "row_csv_export",
         ) { openCsvExport() }
     )
     backupCard.addView(divider())
     backupCard.addView(
-        actionRow(
+        menuRow(
             title = getString(R.string.backup_json_export),
-            desc = getString(R.string.backup_json_export_desc),
             rowTag = "row_json_export",
         ) { openJsonExport() }
     )
     backupCard.addView(divider())
     backupCard.addView(
-        actionRow(
+        menuRow(
             title = getString(R.string.backup_csv_import),
-            desc = getString(R.string.backup_csv_import_desc),
             rowTag = "row_csv_import",
         ) { openCsvImport() }
     )
     backupCard.addView(divider())
     backupCard.addView(
-        actionRow(
+        menuRow(
             title = getString(R.string.backup_json_import),
-            desc = getString(R.string.backup_json_import_desc),
             rowTag = "row_json_import",
         ) { openJsonImport() }
     )
@@ -106,26 +121,6 @@ internal fun MainActivity.buildMoreScreen(): View {
         ) { showNlKeyDialog() }
     )
     column.addView(searchKeyCard)
-
-    // ── 공유 · 개발자의 다른 앱
-    column.addView(sectionTitle(R.string.settings_section_share))
-    val shareCard = sectionCard("share_card")
-    shareCard.addView(
-        actionRow(
-            title = getString(R.string.settings_share_app),
-            desc = getString(R.string.settings_share_app_desc),
-            rowTag = "row_share_app",
-        ) { shareApp() }
-    )
-    shareCard.addView(divider())
-    shareCard.addView(
-        actionRow(
-            title = getString(R.string.settings_more_apps),
-            desc = getString(R.string.settings_more_apps_desc),
-            rowTag = "row_developer_apps",
-        ) { openDeveloperApps() }
-    )
-    column.addView(shareCard)
 
     // ── 안내: 문의하기 · 개인정보처리방침 · 버전
     column.addView(sectionTitle(R.string.settings_section_about))
@@ -308,43 +303,35 @@ private fun MainActivity.valueRow(
     return row
 }
 
-private fun MainActivity.actionRow(
+/** 제목 한 줄짜리 링크 행 — 회색 부제 없이 제목과 화살표만 둔다(가이드 16번). */
+private fun MainActivity.menuRow(
     title: String,
-    desc: String,
     rowTag: String,
     onClick: () -> Unit,
 ): View {
     val row = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
-        setPadding(dp(16f), dp(13f), dp(14f), dp(13f))
+        setPadding(dp(16f), dp(15f), dp(16f), dp(15f))
         this.tag = rowTag
         isClickable = true
         isFocusable = true
         setOnClickListener { onClick() }
     }
-    val texts = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-    texts.addView(
+    row.addView(
         styledText(title, 15.5f, col(R.color.text_primary), medium = true).apply {
             tag = rowTag + "_title"
+            layoutParams = LinearLayout.LayoutParams(0, WRAP, 1f)
         }
     )
-    texts.addView(
-        styledText(desc, 12.5f, col(R.color.text_secondary)).apply {
-            setLineSpacing(dp(2f).toFloat(), 1f)
-            tag = rowTag + "_desc"
-        },
-        LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(3f) }
-    )
-    row.addView(texts, LinearLayout.LayoutParams(0, WRAP, 1f))
     row.addView(
         styledText("›", 19f, col(R.color.text_faint), bold = true),
-        LinearLayout.LayoutParams(WRAP, WRAP).apply { marginStart = dp(8f) }
+        LinearLayout.LayoutParams(WRAP, WRAP).apply { leftMargin = dp(6f) }
     )
     return row
 }
 
-/** 헤더 ⓘ · 더보기에서 여는 문의하기 · 앱 정보 내용. */
+/** 더보기(설정) 탭의 '문의하기 · 앱 정보' 행에서 여는 문의하기 다이얼로그 내용. */
 internal fun MainActivity.buildContactDialogView(): View {
     val column = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL

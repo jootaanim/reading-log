@@ -116,7 +116,7 @@
     <string name="settings_privacy">Datenschutzerklärung</string>
     <string name="privacy_policy">Datenschutzerklärung</string>
     <string name="settings_version">Version</string>
-    <string name="app_version_label">v1.0.4</string>
+    <string name="app_version_label">v1.0.5</string>
     <string name="settings_local_only">Alle Bücher, Notizen und Lesezeiten werden nur auf diesem Gerät gespeichert. Kein Login, kein Abo. Nur bei einer Cover- oder ISBN-Suche werden Suchbegriff oder ISBN an öffentliche Buchdienste (Google Books, Open Library, Aladin, National Library of Korea) gesendet.</string>
     <string name="settings_admob_notice">Diese App zeigt ein unteres Banner über Google AdMob. Alle Funktionen sind kostenlos – kein Login, kein Abo.</string>
     <string name="contact_title">Kontakt · App-Info</string>

@@ -639,15 +639,21 @@ class MainActivity : AppCompatActivity() {
 
     // ───────────────────────── 하단 광고 (Google AdMob) ─────────────────────────
 
+    /**
+     * 가이드 13번 — 18세 이상 성인 광고 제외.
+     * 모든 광고 요청의 최대 광고 콘텐츠 등급을 전체이용가(`MAX_AD_CONTENT_RATING_G`)로 잠근다.
+     * 반드시 `MobileAds.initialize(...)` 호출 ‘직전’에 전역으로 설정한다.
+     */
+    internal fun adRequestConfiguration(): RequestConfiguration =
+        RequestConfiguration.Builder()
+            .setMaxAdContentRating(RequestConfiguration.MAX_AD_CONTENT_RATING_G)
+            .build()
+
     private fun setupBanner() {
         if (isTestEnvironment()) return
         try {
-            // 18세 이상 성인 광고·도박·주류·선정적 광고가 노출되지 않도록 초기화 전에 전체이용가(G) 상한을 전역 적용한다.
-            MobileAds.setRequestConfiguration(
-                RequestConfiguration.Builder()
-                    .setMaxAdContentRating(RequestConfiguration.MAX_AD_CONTENT_RATING_G)
-                    .build()
-            )
+            // 가이드 13번 — initialize 직전에 전역 RequestConfiguration(G 등급 상한)을 적용한다.
+            MobileAds.setRequestConfiguration(adRequestConfiguration())
             MobileAds.initialize(this) {}
             val widthDp = resources.configuration.screenWidthDp
             val adView = AdView(this).apply {

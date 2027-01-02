@@ -547,8 +547,8 @@ class CoverLookupFlowTest {
         assertTrue(gradle.contains("com.google.mlkit:text-recognition-korean:16.0.1"))
         assertTrue(gradle.contains("com.google.mlkit:barcode-scanning:17.3.0"))
         assertTrue(gradle.contains("androidx.camera:camera-view:1.4.2"))
-        assertTrue(gradle.contains("versionName = \"1.0.4\""))
-        assertTrue(gradle.contains("versionCode = 5"))
+        assertTrue(gradle.contains("versionName = \"1.0.5\""))
+        assertTrue(gradle.contains("versionCode = 6"))
     }
 
     @Test
@@ -560,7 +560,7 @@ class CoverLookupFlowTest {
         assertTrue("Google Books", privacy.contains("Google Books"))
         assertTrue("Open Library", privacy.contains("Open Library"))
         assertTrue("온디바이스 처리", privacy.contains("기기") && privacy.contains("온디바이스") || privacy.contains("기기 안에서"))
-        assertTrue("버전 1.0.4", privacy.contains("1.0.4"))
+        assertTrue("버전 1.0.5", privacy.contains("1.0.5"))
     }
 
     private fun projectRoot(): File {

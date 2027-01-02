@@ -25,7 +25,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowDialog
 
 /**
- * v1.0.3 — 더보기(설정) 탭의 '앱 공유하기' · '개발자의 다른 앱 보기'.
+ * 더보기(설정) 탭의 '앱 공유하기' · '개발자의 다른 앱 보기' — v1.0.5: 탭 제일 위 첫 카드, 부제 없음.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "ko-w360dp-h640dp-xxhdpi")
@@ -78,8 +78,11 @@ class MoreShareTest {
         val texts = textsOf(root)
         assertTrue(texts.contains("앱 공유하기"))
         assertTrue(texts.contains("개발자의 다른 앱 보기"))
-        assertTrue(texts.any { it.contains("친구에게 초간단독서기록을 알려 주세요") })
-        assertTrue(texts.any { it.contains("개발자가 만든 다른 앱을 둘러보세요") })
+        // v1.0.5 — 규칙 14: 더보기(설정) 탭 제일 위 첫 카드, 규칙 16: 회색 부제 없음
+        val col = findTagIn(root, "more_screen") as ViewGroup
+        assertEquals("첫 카드가 공유 카드", "share_card", col.getChildAt(1).tag)
+        assertFalse(texts.any { it.contains("친구에게 초간단독서기록을 알려 주세요") })
+        assertFalse(texts.any { it.contains("개발자가 만든 다른 앱을 둘러보세요") })
         // 기존 백업·화면·안내 카드는 그대로
         assertNotNull(findTagIn(root, "backup_card"))
         assertNotNull(findTagIn(root, "about_card"))

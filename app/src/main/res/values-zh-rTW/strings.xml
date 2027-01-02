@@ -116,7 +116,7 @@
     <string name="settings_privacy">隱私權政策</string>
     <string name="privacy_policy">隱私權政策</string>
     <string name="settings_version">版本</string>
-    <string name="app_version_label">v1.0.4</string>
+    <string name="app_version_label">v1.0.5</string>
     <string name="settings_local_only">所有書籍、備註與閱讀時間只儲存在本裝置。不需登入、沒有訂閱。只有執行封面或 ISBN 搜尋時，搜尋字詞或 ISBN 才會傳送到公開書籍服務（Google Books、Open Library）。</string>
     <string name="settings_admob_notice">本應用程式透過 Google AdMob 顯示底部橫幅廣告。所有功能皆免費，無須登入或訂閱。</string>
     <string name="contact_title">聯絡我們・應用資訊</string>

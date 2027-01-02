@@ -684,7 +684,7 @@ class MainActivityTest {
         val act = launch().get()
         clickTag(act.window.decorView, "tab_more")
         val texts = textsOf(act.window.decorView)
-        assertTrue(texts.contains("v1.0.4"))
+        assertTrue(texts.contains("v1.0.5"))
         assertTrue(texts.any { it.contains("이 기기에만 저장") })
         assertTrue(texts.any { it.contains("Google AdMob") })
         assertTrue(texts.contains("psdus"))
